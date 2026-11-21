@@ -8102,7 +8102,7 @@
     "href": "lectures/17/slides.html#proof-2",
     "title": "Heuristic Search",
     "section": "Proof",
-    "text": "Proof\n3. That frontier entry has a lower bound no larger than C^\\star.\nCall the entry n and its state s. Its stored g(n) is the optimal prefix cost. By admissibility,\n\nf(n)=g(n)+h(s)\n\\le g(n)+h^\\star(s)\n=C^\\star.\n\nThe prefix and the cheapest remaining continuation together form an optimal solution."
+    "text": "Proof\n3. That frontier entry has a lower bound no larger than C^\\star.\nLet n be the frontier entry from Step 2. Its path is a prefix of an optimal solution, and h^\\star(n) is the true minimum remaining cost from its state. By admissibility,\n\nf(n)=g(n)+h(n)\n\\le g(n)+h^\\star(n)\n=C^\\star.\n\nThe last equality holds because the prefix and the remaining part of the optimal path together cost C^\\star."
   },
   {
     "objectID": "lectures/17/slides.html#proof-3",
@@ -8347,7 +8347,7 @@
     "href": "lectures/19/index.html",
     "title": "Local Search",
     "section": "",
-    "text": "Important\n\n\n\nDeadline: Assignment 4 must be submitted no later than December 9, 2026, at 11 PM. Please refer to the assignment description available on Brightspace.\nFor Assignment 4, it is necessary to register for a group on the Brightspace platform, whether you choose to work individually or in pairs. This registration is required to access the assignment instructions."
+    "text": "Important\n\n\n\nDeadline: Assignment 4 must be submitted no later than December 9, 2026, at 11 PM. Please refer to the assignment description available on Brightspace.\nAssignment 4 is individual. Follow the submission and access instructions on Brightspace. This lecture introduces the simulated-annealing methods used in the assignment."
   },
   {
     "objectID": "lectures/19/index.html#prepare",
@@ -8368,49 +8368,49 @@
     "href": "lectures/19/slides.html#message-of-the-day",
     "title": "Local Search",
     "section": "Message of the Day",
-    "text": "Message of the Day\n\n\n\n\n\n\n\nUniversities are embracing AI: will students get smarter or stop thinking?, Nature News, 2025-10-21."
+    "text": "Message of the Day\n\n\n\n\n\n\n\nThis AI ‘mechanic’ can peer inside the black box of other neural networks, Nature News, 2026-11-13."
   },
   {
     "objectID": "lectures/19/slides.html#learning-objectives",
     "href": "lectures/19/slides.html#learning-objectives",
     "title": "Local Search",
     "section": "Learning Objectives",
-    "text": "Learning Objectives\n\nUnderstand the concept and application of local search algorithms in optimization problems.\nImplement and analyze the hill-climbing algorithm, recognizing its limitations such as local maxima and plateaus.\nApply effective state representation strategies in problems like the 8-Queens to enhance search efficiency.\nExplain how simulated annealing overcomes local optima by allowing probabilistic acceptance of worse states.\nAnalyze the influence of temperature and energy difference on the acceptance probability in simulated annealing.\nRecognize the application of simulated annealing in solving complex optimization problems like the Travelling Salesman Problem (TSP).\n\n\nIn this presentation, we will analyze two local search algorithms: hill climbing and simulated annealing. Our goal is to explain the concept of local search and examine methods for avoiding local optima. We will briefly discuss hill climbing, given its simplicity, and spend more time on simulated annealing, a very useful algorithm."
+    "text": "Learning Objectives\n\nDistinguish an optimization problem, its candidate states, and the search trajectory used to improve them.\nImplement and analyze the hill-climbing algorithm, recognizing its limitations such as local maxima and plateaus.\nApply effective state representation strategies in problems like the 8-Queens to enhance search efficiency.\nExplain how simulated annealing can escape local optima by accepting some worse states.\nAnalyze the influence of temperature and energy difference on the acceptance probability in simulated annealing.\nApply simulated annealing to TSP tours using permutation-preserving moves and a best-so-far solution.\nExplain temperature calibration from observed cost changes and the need for controlled, repeated experiments.\n\n\nHill climbing provides a simple starting point for understanding local search. Simulated annealing extends this idea by permitting worsening moves. The N-Queens and TSP examples connect the choice of representation, neighborhood, and objective function to the behavior of these algorithms."
   },
   {
     "objectID": "lectures/19/slides.html#context",
     "href": "lectures/19/slides.html#context",
     "title": "Local Search",
     "section": "Context",
-    "text": "Context\n\nFocus has been on finding paths in state space.\nSome problems prioritize the goal state over the path.\n\nIntegrated-circuit design\nJob shop scheduling\nAutomatic programming\n\n\n\nThe importance of the path versus the goal state hinges on the problem’s nature. For instance, in a routing problem, the path is the critical piece of information sought."
+    "text": "Context\n\nFocus has been on finding paths in state space.\nSome problems prioritize the goal state over the path.\n\nIntegrated-circuit design\nJob shop scheduling\nAutomatic programming\n\n\n\nIn the 8-puzzle, a solution is a sequence of legal moves from the initial board to a goal board. In optimization, the desired output can instead be one good configuration. A TSP tour is itself a candidate state: it stores a route through the cities. The sequence of candidate tours examined during optimization is the search trajectory, and is not the route we want to return."
   },
   {
     "objectID": "lectures/19/slides.html#queens-problem",
     "href": "lectures/19/slides.html#queens-problem",
     "title": "Local Search",
     "section": "8-Queens Problem",
-    "text": "8-Queens Problem\n\n\nCode\nimport matplotlib.pyplot as plt\nfrom matplotlib.colors import ListedColormap\nimport numpy as np\n\ndef display_n_queens(board, width):\n    n = len(board)\n\n    # Create a checkerboard pattern\n    board_matrix = np.zeros((n, n))\n    for row in range(n):\n        for col in range(n):\n            if (row + col) % 2 == 0:\n                board_matrix[row, col] = 1  # White tiles\n            else:\n                board_matrix[row, col] = 0.5\n\n    # Create custom colormap: gray for 0.5 and white for 1\n    cmap = ListedColormap(['lightgray', 'white'])\n\n    # Create the plot\n    fig, ax = plt.subplots(figsize=(width, width))\n    ax.imshow(board_matrix, cmap=cmap, extent=(0, n, 0, n))\n\n    # Add the queen markers\n    for col in range(n):\n        row = board[col]\n        ax.text(col + 0.5, n - row - 0.5, '♛', fontsize=32, ha='center', va='center', color='black')\n\n    # Add grid lines\n    ax.set_xticks(np.arange(n+1), minor=True)\n    ax.set_yticks(np.arange(n+1), minor=True)\n    ax.grid(which='minor', color='black', linestyle='-', linewidth=2)\n\n    # Remove axis labels and ticks\n    ax.set_xticks([])\n    ax.set_yticks([])\n    ax.tick_params(axis='both', which='both', length=0)  # Ensure ticks are completely disabled\n\n    plt.title(f\"{n}-Queens Problem\")\n    plt.show()"
+    "text": "8-Queens Problem\n\n\nCode\nimport matplotlib.pyplot as plt\nfrom matplotlib.colors import ListedColormap\nimport numpy as np\n\ndef display_n_queens(board, width):\n    n = len(board)\n\n    # Create a checkerboard pattern\n    board_matrix = np.zeros((n, n))\n    for row in range(n):\n        for col in range(n):\n            if (row + col) % 2 == 0:\n                board_matrix[row, col] = 1  # White tiles\n            else:\n                board_matrix[row, col] = 0.5\n\n    # Create custom colormap: gray for 0.5 and white for 1\n    cmap = ListedColormap(['lightgray', 'white'])\n\n    # Create the plot\n    fig, ax = plt.subplots(figsize=(width, width))\n    ax.imshow(board_matrix, cmap=cmap, extent=(0, n, 0, n))\n\n    # Add the queen markers\n    for col in range(n):\n        row = board[col]\n        ax.text(col + 0.5, n - row - 0.5, '♛', fontsize=32, ha='center', va='center', color='black')\n\n    # Add grid lines\n    ax.set_xticks(np.arange(n+1), minor=True)\n    ax.set_yticks(np.arange(n+1), minor=True)\n    ax.grid(which='minor', color='black', linestyle='-', linewidth=2)\n\n    # Remove axis labels and ticks\n    ax.set_xticks([])\n    ax.set_yticks([])\n    ax.tick_params(axis='both', which='both', length=0)  # Ensure ticks are completely disabled\n\n    plt.title(f\"{n}-Queens Problem\")\n    plt.show()\n\n\n\n\nCode\n# Example board for the 8-queens problem\n# Represents one valid solution\nboard = [0, 4, 7, 5, 2, 6, 1, 3]  \n\ndisplay_n_queens(board, 5)\n\n\n\n\n\n\n\n\n\n\n\nThere are 92 solutions on an 8 \\times 8 chessboard, or 12 fundamental solutions when rotations and reflections are identified.\n\n\nThe 8-Queens problem involves placing eight queens on an 8 \\times 8 chessboard such that no two queens threaten each other, meaning no two queens share the same row, column, or diagonal."
   },
   {
     "objectID": "lectures/19/slides.html#queens-problem-1",
     "href": "lectures/19/slides.html#queens-problem-1",
     "title": "Local Search",
     "section": "8-Queens Problem",
-    "text": "8-Queens Problem\n\n\n\nCode\n# Example board for the 8-queens problem\n# Represents one valid solution\nboard = [0, 4, 7, 5, 2, 6, 1, 3]  \n\ndisplay_n_queens(board, 5)\n\n\n\n\n\n\n\n\n\n\n\n\nFor an 8 \\times 8 chessboard, there exist precisely 92 distinct solutions. Eliminating symmetry, one finds 12 fondamental solutions. In the more general scenario of an n \\times n chessboard, the exact number of solutions has been determined for all n values up to and including 27.\n\n\nThe 8-Queens problem involves placing eight queens on an 8 \\times 8 chessboard such that no two queens threaten each other, meaning no two queens share the same row, column, or diagonal."
+    "text": "8-Queens Problem\n\n\n\nCode\n# Example board for the 8-queens problem\n# Represents one valid solution\nboard = [0, 4, 7, 5, 2, 6, 1, 3]  \n\ndisplay_n_queens(board, 5)\n\n\n\n\n\n\n\n\n\n\n\n\nThere are 92 solutions on an 8 \\times 8 chessboard, or 12 fundamental solutions when rotations and reflections are identified.\n\n\nThe 8-Queens problem involves placing eight queens on an 8 \\times 8 chessboard such that no two queens threaten each other, meaning no two queens share the same row, column, or diagonal."
   },
   {
     "objectID": "lectures/19/slides.html#definition",
     "href": "lectures/19/slides.html#definition",
     "title": "Local Search",
     "section": "Definition",
-    "text": "Definition\n\n\n\n (Russell and Norvig 2020, 110)\n\n\nLocal search algorithms operate by searching from a start state to neighboring states, without keeping track of the paths, nor the set of states that have been reached.\n\n\n\n\n\nThis algorithm lacks a systematic approach and does not ensure the discovery of an optimal solution.\n\n\nOptimizes memory utilization while effectively solving problems in extensive or infinite state spaces."
+    "text": "Definition\n\n\n\n (Russell and Norvig 2020, 110)\n\n\nLocal search algorithms operate by searching from a start state to neighboring states, without keeping track of the paths, nor the set of states that have been reached.\n\n\n\n\n\nKeeping only the current candidate uses little memory, but local search does not systematically enumerate the state space. A finite run need not find a global optimum. The traces recorded later are for understanding the examples; they are not a frontier or a reached-state set.\n\n\nOptimizes memory utilization while effectively solving problems in extensive or infinite state spaces."
   },
   {
     "objectID": "lectures/19/slides.html#problem-definition",
     "href": "lectures/19/slides.html#problem-definition",
     "title": "Local Search",
     "section": "Problem Definition",
-    "text": "Problem Definition\nFind the “best” state according to an objective function, thereby locating the global maximum.\n\n\nThis optimization problem is commonly referred to as hill climbing."
+    "text": "Problem Definition\nFind a feasible state that maximizes or minimizes an objective function.\n\n\nHill climbing is one algorithm for this problem. It may stop at a local optimum."
   },
   {
     "objectID": "lectures/19/slides.html#hill-climbing-1",
@@ -8424,21 +8424,21 @@
     "href": "lectures/19/slides.html#hill-climbing-2",
     "title": "Local Search",
     "section": "Hill-Climbing",
-    "text": "Hill-Climbing\nGiven as in input a problem\n\ncurrent is the initial state of problem\nwhile not done do\n\nnighbour is the highest-valued successor state of current\nif value(neighbour) \\le value(current) the return current\nset current to neighbour\n\n\n\nHill climbing neither records previously visited states nor anticipates beyond its immediate neighbors. It keeps track of one current state moves in the direction of the steepest ascent.\nNotably, by inverting the sign of the objective function, the algorithm can be adapted to seek a local minimum instead."
+    "text": "Hill-Climbing\nGiven a maximization problem:\n\ncurrent is the initial state of problem\nrepeat\n\nneighbour is a highest-valued neighbor of current\nif value(neighbour) \\le value(current) then return current\nset current to neighbour\n\n\n\nHill climbing neither records previously visited states nor looks beyond its immediate neighbors. This steepest-ascent version keeps one current state and selects a neighbor with the largest objective value. It returns the current state when no strictly better neighbor exists.\nNotably, by inverting the sign of the objective function, the algorithm can be adapted to seek a local minimum instead."
   },
   {
     "objectID": "lectures/19/slides.html#queens",
     "href": "lectures/19/slides.html#queens",
     "title": "Local Search",
     "section": "8-Queens",
-    "text": "8-Queens\nHow would you represent the current state?\n\nWhy is using a grid to represent the current state suboptimal?\n\n\nA grid representation permits the illegal placement of two queens in the same column.\n\n\nInstead, we can represent the state as a list (\\mathrm{state}), where each element corresponds to the row position of the queen in its respective column.\nIn other words, \\mathrm{state}[i] is the row of the queen is column i."
+    "text": "8-Queens\nHow would you represent the current state?\n\nWhat constraints could the representation enforce for us?\n\n\nA grid can represent the board, but does not itself enforce one queen per column.\n\n\nInstead, we can represent the state as a list (\\mathrm{state}), where each element corresponds to the row position of the queen in its respective column.\nIn other words, \\mathrm{state}[i] is the row of the queen in column i."
   },
   {
     "objectID": "lectures/19/slides.html#state-representation",
     "href": "lectures/19/slides.html#state-representation",
     "title": "Local Search",
     "section": "State Representation",
-    "text": "State Representation\n\n\n# Example board for the 8-queens problem\nboard = [0, 4, 7, 5, 2, 6, 1, 3]  # Represents one valid solution for 8-queens\n\ndisplay_n_queens(board, 5)\n\n\n\n\n\n\n\n\n\n\n\n\nstate = [0, 4, 7, 5, 2, 6, 1, 3]"
+    "text": "State Representation\n\n\n# Example board for the 8-queens problem\nboard = [0, 4, 7, 5, 2, 6, 1, 3]  # Represents one valid solution for 8-queens\n\ndisplay_n_queens(board, 5)\n\n\n\n\n\n\n\n\n\n\n\nstate = [0, 4, 7, 5, 2, 6, 1, 3]"
   },
   {
     "objectID": "lectures/19/slides.html#create_initial_state",
@@ -8452,7 +8452,7 @@
     "href": "lectures/19/slides.html#create_initial_state-1",
     "title": "Local Search",
     "section": "create_initial_state",
-    "text": "create_initial_state\n\n\nstate = create_initial_state(8)\ndisplay_n_queens(state, 5)\n\n\n\n\n\n\n\n\n\n\nstate \n\n[5, 2, 6, 0, 1, 1, 5, 0]\n\n\n\nPermits two queens in the same row? How can this be resolved?"
+    "text": "create_initial_state\n\nstate = create_initial_state(8)\ndisplay_n_queens(state, 5)\n\n\n\n\n\n\n\n\n\nstate \n\n[5, 2, 6, 0, 1, 1, 5, 0]\n\n\n\nPermits two queens in the same row? How can this be resolved?"
   },
   {
     "objectID": "lectures/19/slides.html#representation-of-8-queens",
@@ -8466,7 +8466,7 @@
     "href": "lectures/19/slides.html#create_initial_state-2",
     "title": "Local Search",
     "section": "create_initial_state",
-    "text": "create_initial_state\n\nimport random\nrandom.seed(7)\n\ndef create_initial_state(n):\n\n    \"\"\"Generates a permutation of numbers from 0 to n-1 as the initial state.\"\"\"\n\n    state = list(range(n))\n    random.shuffle(state)\n\n    return state"
+    "text": "create_initial_state\n\nrandom.seed(7)\n\ndef create_initial_state(n):\n\n    \"\"\"Generates a permutation of numbers from 0 to n-1 as the initial state.\"\"\"\n\n    state = list(range(n))\n    random.shuffle(state)\n\n    return state"
   },
   {
     "objectID": "lectures/19/slides.html#create_initial_state-3",
@@ -8487,21 +8487,21 @@
     "href": "lectures/19/slides.html#calculate_conflicts-1",
     "title": "Local Search",
     "section": "calculate_conflicts",
-    "text": "calculate_conflicts\n\n\nCode\ndisplay_n_queens(state, 5)\n\n\n\n\n\n\n\n\n\n\n\n\n\n5"
+    "text": "calculate_conflicts\n\n\nCode\ndisplay_n_queens(state, 5)\n\n\n\n\n\n\n\n\n\n\n\nCode\nprint(\"Number of conflicts: \", calculate_conflicts(state))\n\n\nNumber of conflicts:  5"
   },
   {
     "objectID": "lectures/19/slides.html#get_neighbors_rn",
     "href": "lectures/19/slides.html#get_neighbors_rn",
     "title": "Local Search",
     "section": "get_neighbors_rn",
-    "text": "get_neighbors_rn\n\ndef get_neighbors_rn(state):\n\n    \"\"\"Generates neighboring states by moving on queen at a time to a new row.\"\"\"\n\n    neighbors = []\n    n = len(state)\n\n    for col in range(n):\n        for row in range(n):\n            if (state[col] != row):\n              new_state = state[:] # create a copy of the state\n              new_state[col] = row\n              neighbors.append(new_state)\n\n    return neighbors\n\n\n\nRussell and Norvig (2020), 8 \\times 7 = 56 neighbours"
+    "text": "get_neighbors_rn\n\ndef get_neighbors_rn(state):\n\n    \"\"\"Move one queen to another row, keeping one queen per column.\"\"\"\n\n    neighbors = []\n    n = len(state)\n\n    for col in range(n):\n        for row in range(n):\n            if (state[col] != row):\n              new_state = state[:] # create a copy of the state\n              new_state[col] = row\n              neighbors.append(new_state)\n\n    return neighbors\n\n\n\nRussell and Norvig (2020), 8 \\times 7 = 56 neighbours"
   },
   {
     "objectID": "lectures/19/slides.html#get_neighbors_rn-1",
     "href": "lectures/19/slides.html#get_neighbors_rn-1",
     "title": "Local Search",
     "section": "get_neighbors_rn",
-    "text": "get_neighbors_rn\n\n\nCode\netat = create_initial_state(8)\ndisplay_n_queens(etat, 5)"
+    "text": "get_neighbors_rn\n\n\nCode\nstate = create_initial_state(8)\ndisplay_n_queens(state, 5)\n\n\n\n\n\n\n\n\n\n\ninitial_state_8 = create_initial_state(8)\nprint(initial_state_8)\nfor s in get_neighbors_rn(initial_state_8):\n  print(f\"{s} -&gt; # of conflicts = {calculate_conflicts(s)}\")\n\n[7, 4, 2, 5, 1, 0, 3, 6]\n[0, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[1, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 5\n[2, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[3, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[4, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[5, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 8\n[6, 4, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 5\n[7, 0, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 1, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 2, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 3, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 5\n[7, 5, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 6, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 7, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 0, 5, 1, 0, 3, 6] -&gt; # of conflicts = 5\n[7, 4, 1, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 3, 5, 1, 0, 3, 6] -&gt; # of conflicts = 8\n[7, 4, 4, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 5, 5, 1, 0, 3, 6] -&gt; # of conflicts = 7\n[7, 4, 6, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 7, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 0, 1, 0, 3, 6] -&gt; # of conflicts = 7\n[7, 4, 2, 1, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 2, 1, 0, 3, 6] -&gt; # of conflicts = 9\n[7, 4, 2, 3, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 4, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 6, 1, 0, 3, 6] -&gt; # of conflicts = 7\n[7, 4, 2, 7, 1, 0, 3, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 0, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 2, 0, 3, 6] -&gt; # of conflicts = 2\n[7, 4, 2, 5, 3, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 4, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 5, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 6, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 7, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 1, 1, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 1, 2, 3, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 1, 3, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 1, 4, 3, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 5, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 1, 6, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 1, 7, 3, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 1, 0, 0, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 1, 0, 1, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 1, 0, 2, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 4, 6] -&gt; # of conflicts = 4\n[7, 4, 2, 5, 1, 0, 5, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 6, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 7, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 3, 0] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 1, 0, 3, 1] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 1, 0, 3, 2] -&gt; # of conflicts = 7\n[7, 4, 2, 5, 1, 0, 3, 3] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 3, 4] -&gt; # of conflicts = 7\n[7, 4, 2, 5, 1, 0, 3, 5] -&gt; # of conflicts = 5\n[7, 4, 2, 5, 1, 0, 3, 7] -&gt; # of conflicts = 6"
   },
   {
     "objectID": "lectures/19/slides.html#get_neighbors_rn-2",
@@ -8515,14 +8515,14 @@
     "href": "lectures/19/slides.html#get_neighbors",
     "title": "Local Search",
     "section": "get_neighbors",
-    "text": "get_neighbors\n\ndef get_neighbors(state):\n\n    \"\"\"Generates neighboring states by swapping two rows.\"\"\"\n\n    neighbors = []\n    n = len(state)\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            new_state = state[:]\n            new_state[i], new_state[j] = new_state[j], new_state[i]\n            neighbors.append(new_state)\n\n    return neighbors\n\n\n\n\\frac{8 \\times 7}{2} = 28 neighbours"
+    "text": "get_neighbors\n\ndef get_neighbors(state):\n\n    \"\"\"Swap the rows of two queens, preserving the permutation.\"\"\"\n\n    neighbors = []\n    n = len(state)\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            new_state = state[:]\n            new_state[i], new_state[j] = new_state[j], new_state[i]\n            neighbors.append(new_state)\n\n    return neighbors\n\n\n\n\\frac{8 \\times 7}{2} = 28 neighbours"
   },
   {
     "objectID": "lectures/19/slides.html#get_neighbors-1",
     "href": "lectures/19/slides.html#get_neighbors-1",
     "title": "Local Search",
     "section": "get_neighbors",
-    "text": "get_neighbors\n\n\nCode\netat = create_initial_state(8)\ndisplay_n_queens(etat, 5)"
+    "text": "get_neighbors\n\n\nCode\nstate = create_initial_state(8)\ndisplay_n_queens(state, 4)\n\n\n\n\n\n\n\n\n\n\nprint(initial_state_8)\nfor s in get_neighbors(initial_state_8):\n  print(f\"{s} -&gt; # of conflicts = {calculate_conflicts(s)}\")\n\n[7, 4, 2, 5, 1, 0, 3, 6]\n[4, 7, 2, 5, 1, 0, 3, 6] -&gt; # of conflicts = 4\n[2, 4, 7, 5, 1, 0, 3, 6] -&gt; # of conflicts = 6\n[5, 4, 2, 7, 1, 0, 3, 6] -&gt; # of conflicts = 7\n[1, 4, 2, 5, 7, 0, 3, 6] -&gt; # of conflicts = 2\n[0, 4, 2, 5, 1, 7, 3, 6] -&gt; # of conflicts = 4\n[3, 4, 2, 5, 1, 0, 7, 6] -&gt; # of conflicts = 5\n[6, 4, 2, 5, 1, 0, 3, 7] -&gt; # of conflicts = 5\n[7, 2, 4, 5, 1, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 5, 2, 4, 1, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 1, 2, 5, 4, 0, 3, 6] -&gt; # of conflicts = 4\n[7, 0, 2, 5, 1, 4, 3, 6] -&gt; # of conflicts = 5\n[7, 3, 2, 5, 1, 0, 4, 6] -&gt; # of conflicts = 3\n[7, 6, 2, 5, 1, 0, 3, 4] -&gt; # of conflicts = 5\n[7, 4, 5, 2, 1, 0, 3, 6] -&gt; # of conflicts = 10\n[7, 4, 1, 5, 2, 0, 3, 6] -&gt; # of conflicts = 2\n[7, 4, 0, 5, 1, 2, 3, 6] -&gt; # of conflicts = 5\n[7, 4, 3, 5, 1, 0, 2, 6] -&gt; # of conflicts = 7\n[7, 4, 6, 5, 1, 0, 3, 2] -&gt; # of conflicts = 7\n[7, 4, 2, 1, 5, 0, 3, 6] -&gt; # of conflicts = 3\n[7, 4, 2, 0, 1, 5, 3, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 3, 1, 0, 5, 6] -&gt; # of conflicts = 5\n[7, 4, 2, 6, 1, 0, 3, 5] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 0, 1, 3, 6] -&gt; # of conflicts = 2\n[7, 4, 2, 5, 3, 0, 1, 6] -&gt; # of conflicts = 6\n[7, 4, 2, 5, 6, 0, 3, 1] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 1, 3, 0, 6] -&gt; # of conflicts = 2\n[7, 4, 2, 5, 1, 6, 3, 0] -&gt; # of conflicts = 3\n[7, 4, 2, 5, 1, 0, 6, 3] -&gt; # of conflicts = 4"
   },
   {
     "objectID": "lectures/19/slides.html#get_neighbors-2",
@@ -8536,49 +8536,49 @@
     "href": "lectures/19/slides.html#hill_climbing",
     "title": "Local Search",
     "section": "hill_climbing",
-    "text": "hill_climbing\n\ndef hill_climbing(current_state):\n\n    current_conflicts = calculate_conflicts(current_state)\n\n    while True:\n\n        if current_conflicts == 0:\n          return curent_state\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(neighbor) for neighbor in neighbors]\n\n        if (min(conflicts)) &gt; current_conflicts:\n          return None # No improvement found, stuck at local minimum\n\n        arg_best = np.argmin(conflicts)\n        curent_state = neighbors[arg_best]\n        current_conflicts = conflicts[arg_best]\n\n\nThe program above presents a major issue. What exactly is it?\nIt is important to note that, in this particular context, the problem is defined such that the sought solution is free of any conflict. However, in some optimization problems, the minimum value of the objective function is not predetermined.\nThe main issue is that the algorithm might enter an infinite loop if the condition min(conflicts == current_conflicts) is satisfied.\nTwo scenarios may arise: either the plateau is followed by an ascending slope, or it represents a local maximum. In the first case, the algorithm could potentially exit the plateau, although this is not guaranteed. To prevent infinite loops, it would be wise to implement an appropriate mechanism."
+    "text": "hill_climbing\ndef hill_climbing(current_state):\n\n    current_conflicts = calculate_conflicts(current_state)\n\n    while True:\n\n        if current_conflicts == 0:\n          return current_state\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(neighbor) for neighbor in neighbors]\n\n        if (min(conflicts)) &gt; current_conflicts:\n          return None # No improvement found, stuck at local minimum\n\n        arg_best = np.argmin(conflicts)\n        current_state = neighbors[arg_best]\n        current_conflicts = conflicts[arg_best]\n\n\nIt is important to note that, in this particular context, the problem is defined such that the sought solution is free of any conflict. However, in some optimization problems, the minimum value of the objective function is not predetermined.\nThe main issue is that the algorithm can cycle when min(conflicts) == current_conflicts: equal-cost moves are allowed without a limit. This version is an explanatory excerpt; the executable version below adds a stopping rule.\nEqual-cost neighbors form a plateau. Some plateaus lead to lower-conflict states; others do not. Allowing a limited number of sideways moves may help, but does not guarantee escape. Here we minimize conflicts, so an improving move goes downhill.\n\n\nThe program above presents a major issue. What exactly is it?"
   },
   {
     "objectID": "lectures/19/slides.html#hill_climbing-take-2",
     "href": "lectures/19/slides.html#hill_climbing-take-2",
     "title": "Local Search",
     "section": "hill_climbing (take 2)",
-    "text": "hill_climbing (take 2)\n\nMAX_SIDE_MOVES = 100\n\ndef hill_climbing(current_state):\n\n    conflicts_current_state = calculate_conflicts(current_state)\n    side_moves = 0\n\n    while True:\n\n        if conflicts_current_state == 0:\n          return current_state\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(voisin) for voisin in neighbors]\n\n        if (min(conflicts)) &gt; conflicts_current_state:\n          return None  # No improvement, local maxima\n\n        if (min(conflicts)) == conflicts_current_state:\n          side_moves += 1  # Plateau\n\n        if side_moves &gt; MAX_SIDE_MOVES:\n          return None\n\n        arg_best = np.argmin(conflicts)\n        current_state = neighbors[arg_best]\n        conflicts_current_state = conflicts[arg_best]"
+    "text": "hill_climbing (take 2)\n\nMAX_SIDE_MOVES = 100\n\ndef hill_climbing(current_state):\n\n    current_conflicts = calculate_conflicts(current_state)\n    side_moves = 0\n\n    while True:\n\n        if current_conflicts == 0:\n            return current_state\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(neighbor) for neighbor in neighbors]\n        best_conflicts = min(conflicts)\n\n        if best_conflicts &gt; current_conflicts:\n            return None  # Strict local minimum with nonzero conflicts\n\n        if best_conflicts == current_conflicts:\n            side_moves += 1\n        else:\n            side_moves = 0  # Count consecutive sideways moves\n\n        if side_moves &gt; MAX_SIDE_MOVES:\n            return None\n\n        best_neighbors = [neighbor for neighbor, cost in zip(neighbors, conflicts)\n                          if cost == best_conflicts]\n        current_state = random.choice(best_neighbors)\n        current_conflicts = best_conflicts\n\n\nThis version stops after at most 100 consecutive sideways moves and resets the counter after an improvement. Ties among the best neighbors are broken randomly. Returning None means that this run stopped without finding a zero-conflict board; it does not mean that the problem has no solution."
   },
   {
     "objectID": "lectures/19/slides.html#solve",
     "href": "lectures/19/slides.html#solve",
     "title": "Local Search",
     "section": "Solve",
-    "text": "Solve\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nfor i in range(10):\n  state = create_initial_state(8)\n\n  new_state = hill_climbing(state)\n\n  if (new_state != None):\n    display_n_queens(new_state, 6)\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    solutions += 1\n\nprint(f\"10 runs, number of solutions = {solutions}, {nb_duplicates} duplicate(s)\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n10 runs, number of solutions = 9, 0 duplicate(s)"
+    "text": "Solve\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nfor i in range(10):\n  state = create_initial_state(8)\n\n  new_state = hill_climbing(state)\n\n  if new_state is not None:\n    display_n_queens(new_state, 6)\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n    solutions += 1\n\nprint(f\"10 runs, number of solutions = {solutions}, {nb_duplicates} duplicate(s)\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n10 runs, number of solutions = 10, 1 duplicate(s)"
   },
   {
     "objectID": "lectures/19/slides.html#solve-2",
     "href": "lectures/19/slides.html#solve-2",
     "title": "Local Search",
     "section": "Solve (2)",
-    "text": "Solve (2)\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(8)\n\n  new_state = hill_climbing(state)\n\n  if (new_state != None):\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 704, 92 unique solutions"
+    "text": "Solve (2)\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(8)\n\n  new_state = hill_climbing(state)\n\n  if new_state is not None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 1000, 92 unique solutions\n\n\n\n\nBy 1850, the eight-queens problem was known to have 92 solutions (Bell and Stevens 2009)."
   },
   {
     "objectID": "lectures/19/slides.html#solve-40-queens",
     "href": "lectures/19/slides.html#solve-40-queens",
     "title": "Local Search",
     "section": "Solve 40-Queens",
-    "text": "Solve 40-Queens\n40! = 8.1591528325 \\times 10^{47}\n\n\n\nCode\nimport time\n\nstart_time = time.time()  # Record the start time\n\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 10\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(40)\n\n  new_state = hill_climbing(state)\n\n  if (new_state != None):\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\none_board = next(iter(explored))\ndisplay_n_queens(one_board, 12)\n\nend_time = time.time()  # Record the end time\nelapsed_time = end_time - start_time  # Calculate the elapsed time\n\nprint(f\"Elapsed time: {elapsed_time:.4f} seconds\")\n\n\n10 runs, number of solutions = 6, 6 unique solutions\n\n\n\n\n\n\n\n\n\nElapsed time: 14.1233 seconds"
+    "text": "Solve 40-Queens\n40! = 8.1591528325 \\times 10^{47}\n\n\n\nCode\nimport time\n\nstart_time = time.time()  # Record the start time\n\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 10\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(40)\n\n  new_state = hill_climbing(state)\n\n  if new_state is not None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\nif explored:\n    one_board = next(iter(explored))\n    display_n_queens(one_board, 12)\n\nend_time = time.time()  # Record the end time\nelapsed_time = end_time - start_time  # Calculate the elapsed time\n\nprint(f\"Elapsed time: {elapsed_time:.4f} seconds\")\n\n\n10 runs, number of solutions = 10, 10 unique solutions\n\n\n\n\n\n\n\n\n\nElapsed time: 3.4125 seconds"
   },
   {
     "objectID": "lectures/19/slides.html#iterations-and-side-moves",
     "href": "lectures/19/slides.html#iterations-and-side-moves",
     "title": "Local Search",
     "section": "Iterations and Side Moves",
-    "text": "Iterations and Side Moves\n\n\nCode\nMAX_SIDE_MOVES = 100\n\ndef hill_climbing_counts(current_state):\n\n    conflicts_current_state = calculate_conflicts(current_state)\n    side_moves = 0\n    iterations = 0\n\n    while True:\n\n        if conflicts_current_state == 0:\n          return (iterations, side_moves, current_state)\n\n        iterations += 1\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(voisin) for voisin in neighbors]\n\n        if (min(conflicts)) &gt; conflicts_current_state:\n          return (iterations, side_moves, None)  # No improvement, local maxima\n\n        if (min(conflicts)) == conflicts_current_state:\n          side_moves += 1  # Plateau\n\n        if side_moves &gt; MAX_SIDE_MOVES:\n          return (iterations, side_moves, None)\n\n        arg_best = np.argmin(conflicts)\n        current_state = neighbors[arg_best]\n        conflicts_current_state = conflicts[arg_best]\n\n\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\niterations = []\nsides = []\n\niterations_none = []\nsides_none = []\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(8)\n\n  (i, s, new_state) = hill_climbing_counts(state)\n\n  if new_state != None:\n    iterations.append(i)\n    sides.append(s)\n  else:\n    iterations_none.append(i)\n    sides_none.append(s)\n\n  if new_state != None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 704, 92 unique solutions"
+    "text": "Iterations and Side Moves\n\n\nCode\nMAX_SIDE_MOVES = 100\n\ndef hill_climbing_counts(current_state):\n\n    current_conflicts = calculate_conflicts(current_state)\n    consecutive_side_moves = 0\n    total_side_moves = 0\n    iterations = 0\n\n    while True:\n\n        if current_conflicts == 0:\n            return (iterations, total_side_moves, current_state)\n\n        neighbors = get_neighbors(current_state)\n\n        conflicts = [calculate_conflicts(neighbor) for neighbor in neighbors]\n        best_conflicts = min(conflicts)\n\n        if best_conflicts &gt; current_conflicts:\n            return (iterations, total_side_moves, None)\n\n        if best_conflicts == current_conflicts:\n            consecutive_side_moves += 1\n        else:\n            consecutive_side_moves = 0\n\n        if consecutive_side_moves &gt; MAX_SIDE_MOVES:\n            return (iterations, total_side_moves, None)\n\n        best_neighbors = [neighbor for neighbor, cost in zip(neighbors, conflicts)\n                          if cost == best_conflicts]\n        if best_conflicts == current_conflicts:\n            total_side_moves += 1\n        current_state = random.choice(best_neighbors)\n        current_conflicts = best_conflicts\n        iterations += 1\n\n\n\nThe counters report accepted moves and the total number of sideways moves within them. The stopping rule still uses consecutive sideways moves. These examples use the same tie-breaking and stopping rules as hill_climbing.\n\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\niterations = []\nsides = []\n\niterations_none = []\nsides_none = []\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(8)\n\n  (i, s, new_state) = hill_climbing_counts(state)\n\n  if new_state is not None:\n    iterations.append(i)\n    sides.append(s)\n  else:\n    iterations_none.append(i)\n    sides_none.append(s)\n\n  if new_state is not None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 1000, 92 unique solutions\n\n\n\n\nCode\nimport seaborn as sns\n\n# Compare accepted moves and sideways moves among successful runs.\nfig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)\n\n# Accepted moves\nsns.histplot(iterations, kde=True, color='green', ax=axes[0], edgecolor='black')\naxes[0].set_title(\"Histogram of Iterations\")\naxes[0].set_xlabel(\"Iterations\")\naxes[0].set_ylabel(\"Frequency\")\n\n# Sideways moves\nsns.histplot(sides, kde=True, color='blue', ax=axes[1], edgecolor='black')\n\naxes[1].set_title(\"Histogram of Side Moves\")\naxes[1].set_xlabel(\"# Side Moves\")\n\nplt.tight_layout()\nplt.show()"
   },
   {
     "objectID": "lectures/19/slides.html#iterations-and-side-moves-1",
     "href": "lectures/19/slides.html#iterations-and-side-moves-1",
     "title": "Local Search",
     "section": "Iterations and Side Moves",
-    "text": "Iterations and Side Moves\n\n\nCode\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n# Configurer la structure des sous-graphiques\nfig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)\n\n# Tracer l'histogramme pour `iterations`\nsns.histplot(iterations, kde=True, color='green', ax=axes[0], edgecolor='black')\naxes[0].set_title(\"Histogram of Iterations\")\naxes[0].set_xlabel(\"Iterations\")\naxes[0].set_ylabel(\"Frequency\")\n\n# Tracer l'histogramme pour `sides`\nsns.histplot(sides, kde=True, color='blue', ax=axes[1], edgecolor='black')\n\naxes[1].set_title(\"Histogram of Side Moves\")\naxes[1].set_xlabel(\"# Side Moves\")\n\n# Afficher le graphique\nplt.legend()\nplt.tight_layout()\nplt.show()"
+    "text": "Iterations and Side Moves\n\n\nCode\nimport seaborn as sns\n\n# Compare accepted moves and sideways moves among successful runs.\nfig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)\n\n# Accepted moves\nsns.histplot(iterations, kde=True, color='green', ax=axes[0], edgecolor='black')\naxes[0].set_title(\"Histogram of Iterations\")\naxes[0].set_xlabel(\"Iterations\")\naxes[0].set_ylabel(\"Frequency\")\n\n# Sideways moves\nsns.histplot(sides, kde=True, color='blue', ax=axes[1], edgecolor='black')\n\naxes[1].set_title(\"Histogram of Side Moves\")\naxes[1].set_xlabel(\"# Side Moves\")\n\nplt.tight_layout()\nplt.show()"
   },
   {
     "objectID": "lectures/19/slides.html#iterations-and-side-moves-1-output",
@@ -8592,7 +8592,7 @@
     "href": "lectures/19/slides.html#queens-1",
     "title": "Local Search",
     "section": "20-Queens",
-    "text": "20-Queens\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\niterations = []\nsides = []\n\niterations_none = []\nsides_none = []\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(20)\n\n  (i, s, new_state) = hill_climbing_counts(state)\n\n  if new_state != None:\n    iterations.append(i)\n    sides.append(s)\n  else:\n    iterations_none.append(i)\n    sides_none.append(s)\n\n  if new_state != None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 566, 566 unique solutions\n\n\n\n\nCode\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n# Configurer la structure des sous-graphiques\nfig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)\n\n# Tracer l'histogramme pour `iterations`\nsns.histplot(iterations, kde=True, color='green', ax=axes[0], edgecolor='black')\naxes[0].set_title(\"Histogram of Iterations\")\naxes[0].set_xlabel(\"Iterations\")\naxes[0].set_ylabel(\"Frequency\")\n\n# Tracer l'histogramme pour `sides`\nsns.histplot(sides, kde=True, color='blue', ax=axes[1], edgecolor='black')\n\naxes[1].set_title(\"Histogram of Side Moves\")\naxes[1].set_xlabel(\"# Side Moves\")\n\n# Afficher le graphique\nplt.legend()\nplt.tight_layout()\nplt.show()"
+    "text": "20-Queens\n\n\nCode\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 1000\n\niterations = []\nsides = []\n\niterations_none = []\nsides_none = []\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(20)\n\n  (i, s, new_state) = hill_climbing_counts(state)\n\n  if new_state is not None:\n    iterations.append(i)\n    sides.append(s)\n  else:\n    iterations_none.append(i)\n    sides_none.append(s)\n\n  if new_state is not None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\n\n1000 runs, number of solutions = 1000, 1000 unique solutions\n\n\n\n\nCode\n# Compare accepted moves and sideways moves among successful runs.\nfig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)\n\n# Accepted moves\nsns.histplot(iterations, kde=True, color='green', ax=axes[0], edgecolor='black')\naxes[0].set_title(\"Histogram of Iterations\")\naxes[0].set_xlabel(\"Iterations\")\naxes[0].set_ylabel(\"Frequency\")\n\n# Sideways moves\nsns.histplot(sides, kde=True, color='blue', ax=axes[1], edgecolor='black')\n\naxes[1].set_title(\"Histogram of Side Moves\")\naxes[1].set_xlabel(\"# Side Moves\")\n\nplt.tight_layout()\nplt.show()"
   },
   {
     "objectID": "lectures/19/slides.html#queens-1-output",
@@ -8606,63 +8606,63 @@
     "href": "lectures/19/slides.html#russell-norvig",
     "title": "Local Search",
     "section": "Russell & Norvig",
-    "text": "Russell & Norvig\n\nHill climbing gets stuck 86% of the time.\n\nSuccessful attempts average 4 steps to a solution.\n\nPermitting 100 lateral moves boosts success rate from 14% to 94%.\nThe problem space comprises 8^8 = 16,777,216 states.\n\nImplementation from Russell & Norvig\n\n\n\n\nIn the implementation I proposed, there do not appear to be any local minima. However, this requires further verification.\n\n\nHas many variants, including random-restart hill climbing."
+    "text": "Russell & Norvig\n\nFor the textbook 8-Queens setup, hill climbing gets stuck 86% of the time.\n\nSuccessful attempts average 4 steps to a solution.\n\nPermitting 100 consecutive sideways moves boosts success rate from 14% to 94%.\nThe problem space comprises 8^8 = 16,777,216 states.\n\nImplementation from Russell & Norvig\n\n\n\n\nThese textbook results concern the 8^8 representation and its 56 single-queen row moves. Our main implementation uses 8! permutation states and 28 swaps. These define different search landscapes, so their success rates should not be compared as though only the sideways-move limit had changed.\n\n\nHas many variants, including random-restart hill climbing."
   },
   {
     "objectID": "lectures/19/slides.html#escaping-a-local-optimum",
     "href": "lectures/19/slides.html#escaping-a-local-optimum",
     "title": "Local Search",
     "section": "Escaping a Local Optimum",
-    "text": "Escaping a Local Optimum\nWhat mechanisms would enable the hill climbing algorithm to escape from a local optimum, whether it be a local minimum or maximum?\n\nIt needs to accept going downhill.\nA random walk approach, which disregards the value of the objective function, could theoretically locate the global maximum. However, this method is highly impractical due to its extreme inefficiency."
+    "text": "Escaping a Local Optimum\nWhat mechanisms would enable the hill climbing algorithm to escape from a local optimum, whether it be a local minimum or maximum?\n\nFor maximization, escape may require accepting a downhill move; for minimization, it may require an uphill move. Restarting from another initial state is another possibility.\nA random walk ignores objective values and may explore many unhelpful states. Simulated annealing instead controls how readily worsening moves are accepted."
   },
   {
     "objectID": "lectures/19/slides.html#remark",
     "href": "lectures/19/slides.html#remark",
     "title": "Local Search",
     "section": "Remark",
-    "text": "Remark\nAssume the optimization problem is a minimization task, where the goal is to find a solution with the minimum cost.\n\n\nDownhill, gradient descent."
+    "text": "Remark\nAssume the optimization problem is a minimization task, where the goal is to find a solution with the minimum cost.\n\n\nLower cost is better. These discrete moves do not require a gradient."
   },
   {
     "objectID": "lectures/19/slides.html#definition-1",
     "href": "lectures/19/slides.html#definition-1",
     "title": "Local Search",
     "section": "Definition",
-    "text": "Definition\nSimulated annealing is an optimization algorithm inspired by the annealing process in metallurgy. It probabilistically explores the solution space by allowing occasional uphill moves, which helps escape local optima. The algorithm gradually reduces the probability of accepting worse solutions by lowering a “temperature” parameter, ultimately converging towards an optimal or near-optimal solution."
+    "text": "Definition\nSimulated annealing is a local search algorithm inspired by annealing in metallurgy. For minimization, it accepts improvements and allows some uphill moves to escape local optima. Lowering a temperature parameter makes a worsening move of a given size less likely to be accepted."
   },
   {
     "objectID": "lectures/19/slides.html#annealing",
     "href": "lectures/19/slides.html#annealing",
     "title": "Local Search",
     "section": "Annealing",
-    "text": "Annealing\n\n\n\n (Russell and Norvig 2020, 114)\n\n\nIn metallurgy, annealing is the process used to temper or harden metals and glass by heating them to a high temperature and then gradually cooling them, thus allowing the material to reach a low-energy crystalline state.\n\n\n\n\nThe solid is heated to its melting point, causing the particles to become randomly distributed.\nSubsequently, the material is gradually cooled, allowing the particles to reorganize into a low-energy state."
+    "text": "Annealing\nThe analogy is heating followed by controlled cooling: particles can rearrange, then settle into lower-energy configurations as temperature falls (Russell and Norvig 2020, 114).\n\nThe algorithm borrows the ideas of energy, temperature, and probabilistic rearrangement. Its temperature is a numerical parameter, and its energy is the objective value. The analogy motivates the method; it does not establish that a finite optimization run finds the best configuration."
   },
   {
     "objectID": "lectures/19/slides.html#algorithm",
     "href": "lectures/19/slides.html#algorithm",
     "title": "Local Search",
     "section": "Algorithm",
-    "text": "Algorithm\n\n\n\n\n\n\n\n\nThis algorithm resembles hill climbing but differs by randomly selecting the next state rather than choosing the optimal move.\nIf the move results in a lower objective function value, it is accepted unconditionally.\nOtherwise, acceptance is probabilistic, contingent on both \\Delta E and T.\n\n\n\nAttribution: (Russell and Norvig 2020, 115)"
+    "text": "Algorithm\n\n\n\n\n\n\n\nThe textbook image uses a maximization convention. From here onward, our examples minimize a cost C and define \\Delta E = C_{\\text{candidate}} - C_{\\text{current}}.\n\nPropose a random neighbor rather than enumerate and rank all neighbors.\nIf \\Delta E \\le 0, accept the move.\nOtherwise, accept it with probability e^{-\\Delta E/T}, for T&gt;0.\n\nThe current cost may increase after an accepted move. Retain the best solution encountered separately.\n\n\nAttribution: (Russell and Norvig 2020, 115)"
   },
   {
     "objectID": "lectures/19/slides.html#varying-delta-e",
     "href": "lectures/19/slides.html#varying-delta-e",
     "title": "Local Search",
     "section": "Varying \\Delta E",
-    "text": "Varying \\Delta E\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define a fixed temperature, T\nT = 1.0  # You can adjust this value as needed\n\n# Define a range of energy changes, ΔE\ndelta_E = np.linspace(0, 5, 500)\n\n# Compute the function e^(-ΔE/T)\ny = np.exp(-delta_E / T)\n\n# Plot the function\nplt.figure(figsize=(8, 5))\nplt.plot(delta_E, y, label=r'$e^{-\\frac{\\Delta E}{T}}$', color='blue')\nplt.title(r'Plot of $e^{-\\Delta E / T}$')\nplt.xlabel(r'Energy Change ($\\Delta E$)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\nMoves resulting in significant negative changes (worse) to the objective function are less likely to be accepted."
+    "text": "Varying \\Delta E\n\n\nCode\n# Define a fixed temperature, T\nT = 1.0  # You can adjust this value as needed\n\n# Define a range of energy changes, ΔE\ndelta_E = np.linspace(0, 5, 500)\n\n# Compute the function e^(-ΔE/T)\ny = np.exp(-delta_E / T)\n\n# Plot the function\nplt.figure(figsize=(8, 5))\nplt.plot(delta_E, y, label=r'$e^{-\\frac{\\Delta E}{T}}$', color='blue')\nplt.title(r'Plot of $e^{-\\Delta E / T}$')\nplt.xlabel(r'Energy Change ($\\Delta E$)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\nFor minimization, positive \\Delta E means a worse candidate. At fixed T, larger increases are less likely to be accepted."
   },
   {
     "objectID": "lectures/19/slides.html#varying-the-temperature-t",
     "href": "lectures/19/slides.html#varying-the-temperature-t",
     "title": "Local Search",
     "section": "Varying the temperature, T",
-    "text": "Varying the temperature, T\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define the energy change, ΔE\ndelta_E = 0.1  # You can adjust this value as needed\n\n# Define a range of temperatures, T\nT = np.linspace(0.1, 5, 500)  # Avoid T=0 to prevent division by zero\n\n# Compute the function e^(-ΔE/T)\ny = np.exp(-delta_E / T)\n\n# Plot the function\nplt.figure(figsize=(8, 5))\nplt.plot(T, y, label=r'$e^{-\\frac{\\Delta E}{T}}$', color='blue')\nplt.title(r'Plot of $e^{-\\Delta E / T}$')\nplt.xlabel('Temperature (T)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\nFor a fixed \\Delta E (here 0.1), changes are more likely to be accepted whe T is high, at the start of the algorithm."
+    "text": "Varying the temperature, T\n\n\nCode\n# Define the energy change, ΔE\ndelta_E = 0.1  # You can adjust this value as needed\n\n# Define a range of temperatures, T\nT = np.linspace(0.1, 5, 500)  # Avoid T=0 to prevent division by zero\n\n# Compute the function e^(-ΔE/T)\ny = np.exp(-delta_E / T)\n\n# Plot the function\nplt.figure(figsize=(8, 5))\nplt.plot(T, y, label=r'$e^{-\\frac{\\Delta E}{T}}$', color='blue')\nplt.title(r'Plot of $e^{-\\Delta E / T}$')\nplt.xlabel('Temperature (T)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\nFor a fixed positive \\Delta E (here 0.1), worsening moves are more likely to be accepted when T is high."
   },
   {
     "objectID": "lectures/19/slides.html#varying-the-temperature-and-delta-e",
     "href": "lectures/19/slides.html#varying-the-temperature-and-delta-e",
     "title": "Local Search",
     "section": "Varying the temperature and \\Delta E",
-    "text": "Varying the temperature and \\Delta E\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define a range of temperatures, T\nT = np.linspace(0.1, 5, 500)  # Avoid T=0 to prevent division by zero\n\n# Define specific values for energy change, ΔE\ndelta_E_values = [0.001, 0.01, 0.1, 1.0, 2.0]\n\n# Plot the function for each ΔE\nplt.figure(figsize=(10, 6))\nfor delta_E in delta_E_values:\n    y = np.exp(-delta_E / T)\n    plt.plot(T, y, label=r'$\\Delta E = {:.3f}$'.format(delta_E))\n\n# Customize the plot\nplt.title(r'Plot of $e^{-\\Delta E / T}$ for Different $\\Delta E$ Values')\nplt.xlabel('Temperature (T)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\nBad moves are more likely to be accepted at the start when T is high, and less likely as T decreases."
+    "text": "Varying the temperature and \\Delta E\n\n\nCode\n# Define a range of temperatures, T\nT = np.linspace(0.1, 5, 500)  # Avoid T=0 to prevent division by zero\n\n# Define specific values for energy change, ΔE\ndelta_E_values = [0.001, 0.01, 0.1, 1.0, 2.0]\n\n# Plot the function for each ΔE\nplt.figure(figsize=(10, 6))\nfor delta_E in delta_E_values:\n    y = np.exp(-delta_E / T)\n    plt.plot(T, y, label=r'$\\Delta E = {:.3f}$'.format(delta_E))\n\n# Customize the plot\nplt.title(r'Plot of $e^{-\\Delta E / T}$ for Different $\\Delta E$ Values')\nplt.xlabel('Temperature (T)')\nplt.ylabel(r'$e^{-\\Delta E / T}$')\nplt.ylim(0, 1.1)\nplt.xlim(0, 5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\nBad moves are more likely to be accepted at the start when T is high, and less likely as T decreases."
   },
   {
     "objectID": "lectures/19/slides.html#varying-the-temperature-and-delta-e-1",
@@ -8690,7 +8690,7 @@
     "href": "lectures/19/slides.html#traveling-salesman",
     "title": "Local Search",
     "section": "Traveling Salesman",
-    "text": "Traveling Salesman\n\n\nCode\n# Ensure we always generate the same coordinates\n\nnp.random.seed(42)\n\n# Generate random coordinates for the cities\n\nnum_cities = 20\ncoordinates = np.random.rand(num_cities, 2) * 100\n\n# Calculate the distance matrix\n\ndistance_matrix = np.sqrt(((coordinates[:, np.newaxis] - coordinates[np.newaxis, :]) ** 2).sum(axis=2))\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\ndef plot_cities(coordinates, title=\"Cities of the Traveling Salesman Problem\"):\n\n    \"\"\"\n    Plot the given coordinates representing the cities.\n    \n    Parameters:\n    - coordinates: A 2D NumPy array of shape (n, 2) representing the (x, y) coordinates.\n    - title: Title of the plot.\n    \"\"\"\n\n    # Extract x and y coordinates\n    x = coordinates[:, 0]\n    y = coordinates[:, 1]\n\n    plt.figure(figsize=(6, 6))\n\n    # Plot the cities as red points\n    plt.scatter(x, y, c='red', zorder=2)\n\n    # Annotate the cities with their indices\n    for i, (xi, yi) in enumerate(zip(x, y)):\n        plt.annotate(str(i + 1), (xi, yi), textcoords=\"offset points\", xytext=(0, 5), ha='center')\n\n    # Set the title and labels\n    plt.title(title)\n    plt.xlabel('X Coordinate')\n    plt.ylabel('Y Coordinate')\n    plt.grid(True)\n    plt.axis('equal')  # Equal scaling for x and y axes\n    plt.show()\n\nplot_cities(distance_matrix)"
+    "text": "Traveling Salesman\n\n\nCode\n# Ensure we always generate the same coordinates\n\nnp.random.seed(42)\n\n# Generate random coordinates for the cities\n\nnum_cities = 20\ncoordinates = np.random.rand(num_cities, 2) * 100\n\n# Calculate the distance matrix\n\ndistance_matrix = np.sqrt(((coordinates[:, np.newaxis] - coordinates[np.newaxis, :]) ** 2).sum(axis=2))\n\n\n\n\nCode\ndef plot_cities(coordinates, title=\"Cities of the Traveling Salesman Problem\"):\n\n    \"\"\"\n    Plot the given coordinates representing the cities.\n    \n    Parameters:\n    - coordinates: A 2D NumPy array of shape (n, 2) representing the (x, y) coordinates.\n    - title: Title of the plot.\n    \"\"\"\n\n    # Extract x and y coordinates\n    x = coordinates[:, 0]\n    y = coordinates[:, 1]\n\n    plt.figure(figsize=(6, 6))\n\n    # Plot the cities as red points\n    plt.scatter(x, y, c='red', zorder=2)\n\n    # Annotate the cities with their indices\n    for i, (xi, yi) in enumerate(zip(x, y)):\n        plt.annotate(str(i), (xi, yi), textcoords=\"offset points\", xytext=(0, 5), ha='center')\n\n    # Set the title and labels\n    plt.title(title)\n    plt.xlabel('X Coordinate')\n    plt.ylabel('Y Coordinate')\n    plt.grid(True)\n    plt.axis('equal')  # Equal scaling for x and y axes\n    plt.show()\n\nplot_cities(coordinates)"
   },
   {
     "objectID": "lectures/19/slides.html#traveling-salesman-output",
@@ -8704,28 +8704,28 @@
     "href": "lectures/19/slides.html#how-to-represent-a-solution",
     "title": "Local Search",
     "section": "How to Represent a Solution?",
-    "text": "How to Represent a Solution?\n\nWe will use a list where each element represents the index of a city, and the order of elements indicates the sequence of city visits."
+    "text": "How to Represent a Solution?\n\nWe use a permutation of city indices, stored in a NumPy array. Its order gives the sequence of city visits, with an implicit return to the first city.\nFix city 0 at the start: rotating a closed tour changes neither its edges nor its cost.\n\nThe candidate is a complete tour, not a partial path. Fixing city 0 removes rotational duplicates without excluding a possible tour. Arrays are convenient for copying and reversing segments; this algorithm does not need a reached-state set or hashable candidates."
   },
   {
     "objectID": "lectures/19/slides.html#random-solution",
     "href": "lectures/19/slides.html#random-solution",
     "title": "Local Search",
     "section": "Random Solution",
-    "text": "Random Solution\n\n\n\nCode\ndef plot_tsp_path(coordinates, path=None, title=\"Travelling Salesman Problem\"):\n\n    \"\"\"\n    Plots the given coordinates and optionally a path for the TSP.\n    \n    Parameters:\n    - coordinates: A 2D NumPy array of shape (n, 2) representing the (x, y) coordinates.\n    - path: A list or array of indices representing the order of cities to visit. If None, the nodes are connected in input order.\n    - title: Title of the plot.\n    \"\"\"\n\n    # Extract x and y coordinates\n    x = coordinates[:, 0]\n    y = coordinates[:, 1]\n\n    plt.figure(figsize=(6, 6))\n\n    # If a path is given, rearrange the coordinates\n    if path is not None:\n        x = x[path]\n        y = y[path]\n    \n    # Plot the nodes\n    plt.scatter(x, y, c='red', zorder=2)\n\n    # Annotate the nodes with their indices\n    for i, (xi, yi) in enumerate(zip(x, y)):\n        plt.annotate(str(i + 1), (xi, yi), textcoords=\"offset points\", xytext=(0, 5), ha='center')\n\n    # Plot the path\n    plt.plot(x, y, 'b-', zorder=1)\n\n    # If a path is provided, connect the last point to the first to complete the tour\n    if path is not None:\n        plt.plot([x[-1], x[0]], [y[-1], y[0]], 'b-', zorder=1)\n\n    # Set the title and labels\n    plt.title(title)\n    plt.xlabel('X Coordinate')\n    plt.ylabel('Y Coordinate')\n    plt.grid(True)\n    plt.axis('equal')  # Equal scale for x and y axes\n    plt.show()\n\nnum_cities = len(distance_matrix)\ncurrent_route = np.arange(num_cities)\nnp.random.shuffle(current_route)\nplot_tsp_path(distance_matrix, current_route)"
+    "text": "Random Solution\n\n\nCode\ndef plot_tsp_path(coordinates, path=None, title=\"Travelling Salesman Problem\"):\n    \"\"\"Draw city identities and a closed tour in coordinate space.\"\"\"\n    if path is None:\n        path = np.arange(len(coordinates))\n    closed_path = np.append(path, path[0])\n    tour_coordinates = coordinates[closed_path]\n\n    plt.figure(figsize=(6, 6))\n    plt.scatter(coordinates[:, 0], coordinates[:, 1], c='red', zorder=2)\n    for city, (x, y) in enumerate(coordinates):\n        plt.annotate(str(city), (x, y), textcoords=\"offset points\",\n                     xytext=(0, 5), ha='center')\n    plt.plot(tour_coordinates[:, 0], tour_coordinates[:, 1], 'b-', zorder=1)\n    plt.title(title)\n    plt.xlabel('X Coordinate')\n    plt.ylabel('Y Coordinate')\n    plt.grid(True)\n    plt.axis('equal')\n    plt.show()\n\nrng = np.random.default_rng(4106)\ncurrent_route = np.concatenate(([0], rng.permutation(np.arange(1, num_cities))))\nplot_tsp_path(coordinates, current_route)"
   },
   {
     "objectID": "lectures/19/slides.html#calculate-the-total-distance",
     "href": "lectures/19/slides.html#calculate-the-total-distance",
     "title": "Local Search",
     "section": "Calculate the Total Distance",
-    "text": "Calculate the Total Distance\n\n# Function to calculate the total distance of a given route\n\ndef calculate_total_distance(route, distance_matrix):\n\n    total_distance = 0\n\n    for i in range(len(route) - 1):\n        total_distance += distance_matrix[route[i], route[i + 1]]\n\n    total_distance += distance_matrix[route[-1], route[0]]  # Back to start\n\n    return total_distance"
+    "text": "Calculate the Total Distance\n\n# Function to calculate the total distance of a given route\n\ndef calculate_total_distance(route, distance_matrix):\n\n    total_distance = 0\n\n    for i in range(len(route) - 1):\n        total_distance += distance_matrix[route[i], route[i + 1]]\n\n    total_distance += distance_matrix[route[-1], route[0]]  # Back to start\n\n    return total_distance\n\n\nThe final term closes the tour. This toy instance uses unrounded Euclidean distances. Assignment 4 supplies the distance matrix using TSPLIB’s integer rounding convention; use that matrix consistently when comparing against its reference costs."
   },
   {
     "objectID": "lectures/19/slides.html#neighborhood",
     "href": "lectures/19/slides.html#neighborhood",
     "title": "Local Search",
     "section": "Neighborhood",
-    "text": "Neighborhood\n\n\n\nCode\nplot_tsp_path(distance_matrix,current_route)\n\n\n\n\n\n\n\n\n\n\n\n\nHow to generate a neighboring solution?"
+    "text": "Neighborhood\n\n\nCode\nplot_tsp_path(coordinates, current_route)\n\n\n\n\n\n\n\n\n\n\n\nHow to generate a neighboring solution?"
   },
   {
     "objectID": "lectures/19/slides.html#generating-a-neighboring-solution",
@@ -8739,7 +8739,7 @@
     "href": "lectures/19/slides.html#swap-two-cities",
     "title": "Local Search",
     "section": "Swap Two Cities",
-    "text": "Swap Two Cities\n\nDescription: Select two cities at random and swap their positions.\nPros: Simple and effective for exploring nearby solutions.\nCons: Change may be too small, potentially slowing down convergence."
+    "text": "Swap Two Cities\n\nDescription: Exchange two distinct positions in the tour.\nInvariant: Every city still occurs exactly once.\nQuestion: How many tour edges can this change?\n\n\nSwapping two cities changes at most four incident tour edges. Adjacent positions share an edge, so fewer distinct edges may change. The number of changed edges does not by itself determine whether the cost improves."
   },
   {
     "objectID": "lectures/19/slides.html#reverse-segment",
@@ -8774,35 +8774,35 @@
     "href": "lectures/19/slides.html#generating-a-neighboring-solution-1",
     "title": "Local Search",
     "section": "Generating a Neighboring Solution",
-    "text": "Generating a Neighboring Solution\n\n# Function to generate a random neighboring solution\n\ndef get_neighbor(route):\n\n    a, b = np.random.randint(0, len(route), size=2)\n\n    if a &gt; b:\n        a, b = b, a\n\n    new_route = route.copy()\n    new_route[a:b+1] = new_route[a:b+1][::-1]  # Reverse the segment between a and b\n    \n    return new_route"
+    "text": "Generating a Neighboring Solution\n\ndef get_neighbor_inversion(route, rng):\n    \"\"\"Reverse an inclusive segment while keeping city 0 at the start.\"\"\"\n    a, b = sorted(rng.choice(np.arange(1, len(route)), size=2, replace=False))\n    new_route = route.copy()\n    new_route[a:b + 1] = new_route[a:b + 1][::-1]\n    return new_route\n\n\n\nTwo distinct positions; the input tour is unchanged. The candidate is still a permutation."
   },
   {
     "objectID": "lectures/19/slides.html#simulated_annealing",
     "href": "lectures/19/slides.html#simulated_annealing",
     "title": "Local Search",
     "section": "simulated_annealing",
-    "text": "simulated_annealing\n\ndef simulated_annealing(distance_matrix, initial_temp, cooling_rate, max_iterations):\n\n    num_cities = len(distance_matrix)\n    current_route = np.arange(num_cities)\n    np.random.shuffle(current_route)\n    current_cost = calculate_total_distance(current_route, distance_matrix)\n    \n    best_route = current_route.copy()\n    best_cost = current_cost\n\n    temperature = initial_temp\n\n    for iteration in range(max_iterations):\n\n        neighbor_route = get_neighbor(current_route)\n        neighbor_cost = calculate_total_distance(neighbor_route, distance_matrix)\n        \n        # Accept the neighbor if it is better, or with a probability if it is worse.\n\n        delta_E = neighbor_cost - current_cost\n\n        if neighbor_cost &lt; current_cost or np.random.rand() &lt; np.exp(-(delta_E)/temperature):\n            current_route = neighbor_route\n            current_cost = neighbor_cost\n\n            if current_cost &lt; best_cost:\n                best_route = current_route.copy()\n                best_cost = current_cost\n\n        # Cool down the temperature\n        temperature *= cooling_rate\n\n    return best_route, best_cost, temperatures, costs"
+    "text": "simulated_annealing\n\n\nCode\ndef simulated_annealing(distance_matrix, initial_route, get_neighbor,\n                        initial_temp, cooling_rate, budget, rng):\n    \"\"\"Minimize tour cost; budget includes the initial cost evaluation.\"\"\"\n    current_route = initial_route.copy()\n    current_cost = calculate_total_distance(current_route, distance_matrix)\n    best_route = current_route.copy()\n    best_cost = current_cost\n    temperature = initial_temp\n\n    # These records support the figures; search itself needs only current/best.\n    history = {\"temperature\": [temperature], \"current_cost\": [current_cost],\n               \"best_cost\": [best_cost]}\n    snapshot_evaluations = set(np.linspace(1, budget, 10, dtype=int))\n    snapshots = [(1, current_route.copy(), current_cost)]\n\n    for evaluation in range(2, budget + 1):\n        candidate_route = get_neighbor(current_route, rng)\n        candidate_cost = calculate_total_distance(candidate_route, distance_matrix)\n        delta_E = candidate_cost - current_cost\n\n        if delta_E &lt;= 0 or rng.random() &lt; np.exp(-delta_E / temperature):\n            current_route = candidate_route\n            current_cost = candidate_cost\n            if current_cost &lt; best_cost:\n                best_route = current_route.copy()\n                best_cost = current_cost\n\n        history[\"temperature\"].append(temperature)\n        history[\"current_cost\"].append(current_cost)\n        history[\"best_cost\"].append(best_cost)\n        if evaluation in snapshot_evaluations:\n            snapshots.append((evaluation, current_route.copy(), current_cost))\n        temperature *= cooling_rate\n\n    return best_route, best_cost, history, snapshots\n\n\n\nThe current tour may become worse after an accepted move. The best-so-far cost never increases, and a copy protects the retained best route. The neighbor function and random generator are explicit inputs. Each run uses one generator for its initial route, proposals, and acceptance decisions.\nA budget of B counts one initial evaluation and B-1 candidate evaluations, whether or not those candidates are accepted. All temperatures used must be positive. The example below uses T_0=15, a geometric factor of 0.995, and 1,000 attempted moves. The history and ten route snapshots are included for visualization; they are not needed to choose the next candidate."
   },
   {
     "objectID": "lectures/19/slides.html#remarks",
     "href": "lectures/19/slides.html#remarks",
     "title": "Local Search",
     "section": "Remarks",
-    "text": "Remarks\n\nAs t \\to \\infty, the algorithm exhibits behavior characteristic of a random walk. During this phase, any neighboring state, regardless of whether it improves the objective function, is accepted. This facilitates exploration and occurs at the start of the algorithm’s execution."
+    "text": "Remarks\n\nAs T \\to \\infty, every fixed-size worsening move has acceptance probability approaching 1. The search approaches a random walk over the chosen neighborhood."
   },
   {
     "objectID": "lectures/19/slides.html#remarks-1",
     "href": "lectures/19/slides.html#remarks-1",
     "title": "Local Search",
     "section": "Remarks",
-    "text": "Remarks\n\nConversely, as t \\to 0, the algorithm behaves like hill climbing. In this phase, only those states that enhance the objective function’s value are accepted, ensuring that the algorithm consistently moves towards optimal solutions—specifically, towards lower values in minimization problems. This phase emphasizes the exploitation of promising solutions and occurs towards the algorithm’s conclusion.\n\n\n\n\nExploration:\n\nExploration involves searching through a broad area of the search space to discover new possibilities, solutions, or information. The goal of exploration is to gather a diverse set of data points or solutions that could potentially lead to finding better global optima. It prevents the search process from getting trapped in local optima by encouraging the consideration of less-visited or unexplored regions of the search space.\nIn algorithms, exploration can be implemented by introducing randomness, trying new or less-promising paths, or using strategies like simulated annealing or genetic algorithms that encourage diversity.\n\nExploitation:\n\nExploitation focuses on leveraging known information to refine and improve existing solutions. It involves concentrating the search effort around areas believed to contain high-quality solutions based on prior knowledge or experience. The goal is to optimize and fine-tune these solutions to achieve the best possible outcome in those regions.\nIn algorithms, exploitation can be seen in strategies like hill climbing, gradient ascent/descent, or greedy algorithms, where the search is focused on local improvement and making incremental gains.\n\n\n\n\nSee also: Properties of Simulated Annealing - Georgia Tech - Machine Learning. Udacity video (4m 10s). Posted on 2015-02-23."
+    "text": "Remarks\n\nAs T \\to 0^+, every fixed positive cost increase has acceptance probability approaching 0. Improving and equal-cost moves remain accepted.\n\n\n\nLow temperature makes the search locally greedy; it does not guarantee a global optimum."
   },
   {
     "objectID": "lectures/19/slides.html#example",
     "href": "lectures/19/slides.html#example",
     "title": "Local Search",
     "section": "Example",
-    "text": "Example\n\n# Ensuring reproducibility\nnp.random.seed(42)\n\n# Generate random coordinates for cities\nnum_cities = 20\ncoordinates = np.random.rand(num_cities, 2) * 100\n\n# Calculate distance matrix\ndistance_matrix = np.sqrt(((coordinates[:, np.newaxis] - coordinates[np.newaxis, :]) ** 2).sum(axis=2))\n\n# Run simulated annealing\n\ninitial_temp = 15\ncooling_rate = 0.995\nmax_iterations = 1000"
+    "text": "Example\n\ninitial_temp = 15\ncooling_rate = 0.995\nbudget = 1001  # One initial evaluation and 1,000 attempted moves.\n\n\n\nThe same 20-city instance is used throughout. These settings illustrate the search; they are not claimed to be optimal."
   },
   {
     "objectID": "lectures/19/slides.html#heldkarp-algorithm",
@@ -8816,70 +8816,70 @@
     "href": "lectures/19/slides.html#heldkarp-algorithm-1",
     "title": "Local Search",
     "section": "Held–Karp Algorithm",
-    "text": "Held–Karp Algorithm\n\n\nCode\nfrom itertools import combinations\nimport numpy as np\n\ndef held_karp(distance_matrix):\n    # Number of cities\n    n = len(distance_matrix)\n\n    # DP table: dp[subset][last_visited] = minimum cost to reach `last_visited` with `subset` of cities visited\n    dp = {}\n\n    # Initialize the DP table with the distances from the starting point (city 0)\n    for i in range(1, n):\n        dp[(1 &lt;&lt; i, i)] = distance_matrix[0][i]\n\n    # Iterate over all subset sizes\n    for subset_size in range(2, n):\n        for subset in combinations(range(1, n), subset_size):\n            # Bitmask of the subset, excluding the starting city\n            subset_mask = sum(1 &lt;&lt; i for i in subset)\n            for last in subset:\n                # Update the DP table with the minimum cost for this subset and last city\n                prev_subset_mask = subset_mask & ~(1 &lt;&lt; last)\n                dp[(subset_mask, last)] = min(\n                    dp[(prev_subset_mask, k)] + distance_matrix[k][last]\n                    for k in subset if k != last\n                )\n\n    # Find the minimum cost to complete the tour back to the starting point (city 0)\n    full_mask = (1 &lt;&lt; n) - 2  # All cities visited except starting city\n    return min(dp[(full_mask, last)] + distance_matrix[last][0] for last in range(1, n))\n\n# Example usage with a sample distance matrix\n# distance_matrix = [\n#     [0, 10, 15, 20],\n#     [10, 0, 35, 25],\n#     [15, 35, 0, 30],\n#     [20, 25, 30, 0]\n# ]\nmin_cost = held_karp(distance_matrix)\nprint(f\"Using Held–Karp to find the minimum cost of TSP tour: {min_cost:.2f}\")\n\n\nUsing Held–Karp to find the minimum cost of TSP tour: 386.43\n\n\n\n\nHeld and Karp (1962) and Bellman (1962)"
+    "text": "Held–Karp Algorithm\n\n\nCode\nfrom itertools import combinations\n\ndef held_karp(distance_matrix):\n    # Number of cities\n    n = len(distance_matrix)\n\n    # DP table: dp[subset][last_visited] = minimum cost to reach `last_visited` with `subset` of cities visited\n    dp = {}\n\n    # Initialize the DP table with the distances from the starting point (city 0)\n    for i in range(1, n):\n        dp[(1 &lt;&lt; i, i)] = distance_matrix[0][i]\n\n    # Iterate over all subset sizes\n    for subset_size in range(2, n):\n        for subset in combinations(range(1, n), subset_size):\n            # Bitmask of the subset, excluding the starting city\n            subset_mask = sum(1 &lt;&lt; i for i in subset)\n            for last in subset:\n                # Update the DP table with the minimum cost for this subset and last city\n                prev_subset_mask = subset_mask & ~(1 &lt;&lt; last)\n                dp[(subset_mask, last)] = min(\n                    dp[(prev_subset_mask, k)] + distance_matrix[k][last]\n                    for k in subset if k != last\n                )\n\n    # Find the minimum cost to complete the tour back to the starting point (city 0)\n    full_mask = (1 &lt;&lt; n) - 2  # All cities visited except starting city\n    return min(dp[(full_mask, last)] + distance_matrix[last][0] for last in range(1, n))\n\n# Example usage with a sample distance matrix\n# distance_matrix = [\n#     [0, 10, 15, 20],\n#     [10, 0, 35, 25],\n#     [15, 35, 0, 30],\n#     [20, 25, 30, 0]\n# ]\nmin_cost = held_karp(distance_matrix)\nprint(f\"Using Held–Karp to find the minimum cost of TSP tour: {min_cost:.2f}\")\nprint(f\"Inversion-run gap: {100 * (inversion_best_cost - min_cost) / min_cost:.2f}%\")\nprint(f\"Swap-run gap: {100 * (swap_best_cost - min_cost) / min_cost:.2f}%\")\n\n\nUsing Held–Karp to find the minimum cost of TSP tour: 386.43\nInversion-run gap: 13.39%\nSwap-run gap: 19.61%\n\n\n\n\nHeld and Karp (1962) and Bellman (1962)"
   },
   {
     "objectID": "lectures/19/slides.html#execution",
     "href": "lectures/19/slides.html#execution",
     "title": "Local Search",
     "section": "Execution",
-    "text": "Execution\n\n\nCode\n# Simulated Annealing function\n\ndef simulated_annealing(distance_matrix, initial_temp, cooling_rate, max_iterations):\n    num_cities = len(distance_matrix)\n    current_route = np.arange(num_cities)\n    np.random.shuffle(current_route)\n    current_cost = calculate_total_distance(current_route, distance_matrix)\n    \n    best_route = current_route.copy()\n    best_cost = current_cost\n\n    temperatures = []\n    costs = []\n\n    temperature = initial_temp\n\n    # Collect intermediate solutions\n    intermediate_solutions = []\n    for iteration in range(max_iterations):\n        neighbor_route = get_neighbor(current_route)\n        neighbor_cost = calculate_total_distance(neighbor_route, distance_matrix)\n        \n        # Accept neighbor if it's better, or with a probability if it's worse\n        if neighbor_cost &lt; current_cost or np.random.rand() &lt; np.exp(-(neighbor_cost - current_cost) / temperature):\n            current_route = neighbor_route\n            current_cost = neighbor_cost\n\n            if current_cost &lt; best_cost:\n                best_route = current_route.copy()\n                best_cost = current_cost\n\n        # Store temperature and cost for plotting\n        temperatures.append(temperature)\n        costs.append(current_cost)\n\n        # Cool down the temperature\n        temperature *= cooling_rate\n\n        # Collect intermediate solutions at regular intervals\n        if iteration % (max_iterations // 10) == 0:\n            intermediate_solutions.append((current_route.copy(), current_cost))\n\n    # Plot 10 intermediate solutions in a 4x5 grid\n    fig, axes = plt.subplots(2, 5, figsize=(12, 6))\n    axes = axes.flatten()\n    for idx, (route, cost) in enumerate(intermediate_solutions):\n        ax = axes[idx]\n        ax.scatter(*zip(*coordinates), c='red', marker='o')\n        ax.plot(*zip(*coordinates[route]), 'b-', alpha=0.6)\n        ax.set_title(f\"Iteration: {idx*100} - Cost: {cost:.0f}\")\n        ax.axis('off')  # Turn off the axes for a cleaner look\n    plt.tight_layout()\n    plt.show()\n\n    return best_route, best_cost, temperatures, costs\n\n\nbest_route, best_cost, temperatures, costs = simulated_annealing(distance_matrix, initial_temp, cooling_rate, max_iterations)\n\n\n\n\n\n\n\n\n\n\nWhen I initially published these slides, the selected initial temperature of 1000 was excessively high relative to the objective function’s cost. By adjusting the initial temperature to 15, we achieve a more effective balance between exploration and exploitation.\nDue to the snapshots being captured every 100 iterations, the increases in cost are not visible. This is illustrated on the “Temperature and Cost” slide."
+    "text": "Execution\n\n\nCode\ndef plot_tsp_snapshots(coordinates, snapshots):\n    fig, axes = plt.subplots(2, 5, figsize=(12, 6))\n    for ax, (evaluation, route, cost) in zip(axes.flat, snapshots):\n        closed_route = np.append(route, route[0])\n        points = coordinates[closed_route]\n        ax.scatter(coordinates[:, 0], coordinates[:, 1], c='red')\n        ax.plot(points[:, 0], points[:, 1], 'b-', alpha=0.6)\n        ax.set_title(f\"Evaluation {evaluation}: {cost:.0f}\")\n        ax.set_aspect('equal')\n        ax.axis('off')\n    plt.tight_layout()\n    plt.show()\n\nrng = np.random.default_rng(4106)\ninitial_route = np.concatenate(([0], rng.permutation(np.arange(1, num_cities))))\nbest_route, best_cost, history, snapshots = simulated_annealing(\n    distance_matrix, initial_route, get_neighbor_inversion,\n    initial_temp, cooling_rate, budget, rng)\ninversion_best_cost = best_cost\nplot_tsp_snapshots(coordinates, snapshots)\n\n\n\n\n\n\n\n\n\n\nThe city coordinates are fixed, while the initial route and search decisions are reproducible from seed 4106. Snapshots are sparse and may miss temporary increases in current cost. The full current-cost and best-so-far traces on the next slides show this distinction."
   },
   {
     "objectID": "lectures/19/slides.html#best-route",
     "href": "lectures/19/slides.html#best-route",
     "title": "Local Search",
     "section": "Best Route",
-    "text": "Best Route\n\n\nCode\n# Plot the final best route\nplt.figure(figsize=(5, 5))\nplt.scatter(*zip(*coordinates), c='red', marker='o')\nplt.plot(*zip(*coordinates[best_route]), 'b-', alpha=0.6)\nplt.title(f\"Best Route - Cost: {best_cost:.2f}\")\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\nWe have found an optimal tour!"
+    "text": "Best Route\n\n\nCode\nplot_tsp_path(coordinates, best_route, f\"Best Inversion Tour — Cost: {best_cost:.2f}\")\n\n\n\n\n\n\n\n\n\n\n\nIs a short tour enough to establish optimality? An exact benchmark is provided in the appendix."
   },
   {
     "objectID": "lectures/19/slides.html#temperature-and-cost",
     "href": "lectures/19/slides.html#temperature-and-cost",
     "title": "Local Search",
     "section": "Temperature and Cost",
-    "text": "Temperature and Cost\n\n\nCode\n# Plot temperature and cost graphs\nplt.figure(figsize=(12, 5))\n\nplt.subplot(1, 2, 1)\nplt.plot(temperatures)\nplt.title(\"Temperature Over Iterations\")\nplt.xlabel(\"Iteration\")\nplt.ylabel(\"Temperature\")\n\nplt.subplot(1, 2, 2)\nplt.plot(costs)\nplt.title(\"Cost Over Iterations\")\nplt.xlabel(\"Iteration\")\nplt.ylabel(\"Cost\")\n\nplt.tight_layout()\nplt.show()"
+    "text": "Temperature and Cost\n\n\nCode\ndef plot_sa_history(history):\n    evaluations = np.arange(1, len(history[\"current_cost\"]) + 1)\n    fig, axes = plt.subplots(1, 2, figsize=(12, 5))\n    axes[0].plot(evaluations, history[\"temperature\"])\n    axes[0].set_title(\"Temperature\")\n    axes[0].set_xlabel(\"Tour evaluations\")\n    axes[0].set_ylabel(\"Temperature\")\n    axes[1].plot(evaluations, history[\"current_cost\"], label=\"Current\")\n    axes[1].plot(evaluations, history[\"best_cost\"], label=\"Best so far\")\n    axes[1].set_title(\"Tour Cost\")\n    axes[1].set_xlabel(\"Tour evaluations\")\n    axes[1].set_ylabel(\"Cost\")\n    axes[1].legend()\n    plt.tight_layout()\n    plt.show()\n\nplot_sa_history(history)"
   },
   {
     "objectID": "lectures/19/slides.html#swapping-neighbors",
     "href": "lectures/19/slides.html#swapping-neighbors",
     "title": "Local Search",
     "section": "Swapping Neighbors",
-    "text": "Swapping Neighbors\n\nDescription: Select two cities at random, swap their positions.\nPros: Simple and effective for exploring nearby solutions.\nCons: Change may be too small, potentially slowing down convergence.\n\n\ndef get_neighbor_swap(route):\n    a, b = np.random.randint(0, len(route), size=2)\n    new_route = route.copy()\n    new_route[a], new_route[b] = new_route[b], new_route[a]\n    return new_route"
+    "text": "Swapping Neighbors\n\ndef get_neighbor_swap(route, rng):\n    \"\"\"Swap two distinct positions while keeping city 0 at the start.\"\"\"\n    a, b = rng.choice(np.arange(1, len(route)), size=2, replace=False)\n    new_route = route.copy()\n    new_route[a], new_route[b] = new_route[b], new_route[a]\n    return new_route"
   },
   {
     "objectID": "lectures/19/slides.html#execution-1",
     "href": "lectures/19/slides.html#execution-1",
     "title": "Local Search",
     "section": "Execution",
-    "text": "Execution\n\n\nCode\n# Plot the final best route\nget_neighbor = get_neighbor_swap\n\nbest_route, best_cost, temperatures, costs = simulated_annealing(distance_matrix, initial_temp, cooling_rate, max_iterations)"
+    "text": "Execution\n\n\nCode\n# Repeat the same initialization, changing only the candidate move.\nrng = np.random.default_rng(4106)\ninitial_route = np.concatenate(([0], rng.permutation(np.arange(1, num_cities))))\nbest_route, best_cost, history, snapshots = simulated_annealing(\n    distance_matrix, initial_route, get_neighbor_swap,\n    initial_temp, cooling_rate, budget, rng)\nswap_best_cost = best_cost\nplot_tsp_snapshots(coordinates, snapshots)"
   },
   {
     "objectID": "lectures/19/slides.html#best-route-1",
     "href": "lectures/19/slides.html#best-route-1",
     "title": "Local Search",
     "section": "Best Route",
-    "text": "Best Route\n\n\n\nCode\n# Plot the final best route\nplt.figure(figsize=(5, 5))\nplt.scatter(*zip(*coordinates), c='red', marker='o')\nplt.plot(*zip(*coordinates[best_route]), 'b-', alpha=0.6)\nplt.title(f\"Best Route - Cost: {best_cost:.2f}\")\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\nIn this specific instance and for the given problem, reverse segment (cost = 386.43) was more effective compared to swapping neighbors (cost = 430.03)."
+    "text": "Best Route\n\n\nCode\nplot_tsp_path(coordinates, best_route, f\"Best Swap Tour — Cost: {best_cost:.2f}\")\nprint(f\"Inversion best cost: {inversion_best_cost:.2f}\")\nprint(f\"Swap best cost: {swap_best_cost:.2f}\")\n\n\n\n\n\n\n\n\n\nInversion best cost: 438.16\nSwap best cost: 462.21\n\n\n\n\nChanging the candidate move changes the distribution of cost differences, so the same temperature schedule can behave differently. One paired run illustrates this effect but does not establish which move is generally better. Compare multiple seeds and report the distribution of results. Label a best-of-several result explicitly and account for its additional computational cost.\n\n\nSame instance, initial tour, seed, temperature schedule, and evaluation budget. Is one run enough to choose a neighborhood?"
   },
   {
     "objectID": "lectures/19/slides.html#temperature-and-cost-1",
     "href": "lectures/19/slides.html#temperature-and-cost-1",
     "title": "Local Search",
     "section": "Temperature and Cost",
-    "text": "Temperature and Cost\n\n\nCode\n# Plot temperature and cost graphs\nplt.figure(figsize=(12, 5))\n\nplt.subplot(1, 2, 1)\nplt.plot(temperatures)\nplt.title(\"Temperature Over Iterations\")\nplt.xlabel(\"Iteration\")\nplt.ylabel(\"Temperature\")\n\nplt.subplot(1, 2, 2)\nplt.plot(costs)\nplt.title(\"Cost Over Iterations\")\nplt.xlabel(\"Iteration\")\nplt.ylabel(\"Cost\")\n\nplt.tight_layout()\nplt.show()"
+    "text": "Temperature and Cost\n\n\nCode\nplot_sa_history(history)"
   },
   {
     "objectID": "lectures/19/slides.html#selecting-a-neighborhood-strategy",
     "href": "lectures/19/slides.html#selecting-a-neighborhood-strategy",
     "title": "Local Search",
     "section": "Selecting a Neighborhood Strategy",
-    "text": "Selecting a Neighborhood Strategy\n\nSimple Moves (Swap, Insertion): Effective for initial exploration; risk of local optima entrapment.\nComplex Moves: Enhance capability to escape local optima and accelerate convergence; entail higher computational expense.\nHybrid Approaches: Integrate diverse strategies for neighborhood generation. Employ simple moves initially, transitioning to complex ones as convergence progresses."
+    "text": "Selecting a Neighborhood Strategy\n\nA move must preserve feasibility: swap and inversion both produce valid tours.\nIt also defines the search landscape and the distribution of cost changes.\nCompare neighborhoods under a stated budget, across multiple seeds.\n\n\nA larger rearrangement is not automatically more useful. It may open different routes through the state space, but it may also propose mostly costly candidates. The additional move types in the appendix are examples for further exploration; swap and inversion are sufficient for the main comparison."
   },
   {
     "objectID": "lectures/19/slides.html#initial-temperature",
     "href": "lectures/19/slides.html#initial-temperature",
     "title": "Local Search",
     "section": "Initial Temperature",
-    "text": "Initial Temperature\nInfluence: Since the probability of accepting a new state is given by e^{-\\frac{\\Delta E}{T}}, the selection of the initial temperature is directly influenced by \\Delta E and consequently by the objective function value for a random state, f(s)."
+    "text": "Initial Temperature\nHow should we choose T_0 when the probability of accepting a worsening move is e^{-\\Delta E/T_0}?\n\nUse the scale of positive cost changes, which depends on both the objective and the neighborhood.\n\nAdding the same constant to every objective value leaves every cost difference unchanged, so it requires no temperature adjustment. Multiplying every cost by a positive constant multiplies the differences; multiplying temperature by that same constant preserves acceptance probabilities."
   },
   {
     "objectID": "lectures/19/slides.html#initial-temperature-1",
@@ -8907,35 +8907,35 @@
     "href": "lectures/19/slides.html#linear-cooling",
     "title": "Local Search",
     "section": "Linear Cooling",
-    "text": "Linear Cooling\n\nDescription: The temperature decreases linearly with each iteration.\nFormula: T = T_0 - \\alpha \\cdot k\n\nT_0: Initial temperature\n\\alpha: A constant decrement\nk: Current iteration\n\nPros: Simple to implement and understand.\nCons: Often leads to premature convergence because the temperature decreases too quickly.\n\n\ntemperature = initial_temp - alpha * iteration"
+    "text": "Linear Cooling\n\nDescription: The temperature decreases linearly with each iteration.\nFormula: T = T_0 - \\alpha \\cdot k\n\nT_0: Initial temperature\n\\alpha: A constant decrement\nk: Current iteration\n\nPros: Simple to implement and understand.\nCons: Reaches zero after finitely many steps; stop earlier or set a positive temperature floor.\n\ntemperature = initial_temp - alpha * iteration"
   },
   {
     "objectID": "lectures/19/slides.html#geometric-exponential-cooling",
     "href": "lectures/19/slides.html#geometric-exponential-cooling",
     "title": "Local Search",
     "section": "Geometric (Exponential) Cooling",
-    "text": "Geometric (Exponential) Cooling\n\nDescription: The temperature decreases exponentially with each iteration.\nFormula: T = T_0 \\cdot \\alpha^k\n\n\\alpha: Cooling rate, typically between 0.8 and 0.99\nk: Current iteration\n\nPros: Widely used due to its simplicity and effectiveness.\nCons: The choice of \\alpha is critical; if it’s too small, the temperature drops too fast, and if it’s too large, convergence can be slow.\n\n\ntemperature = initial_temp * (cooling_rate ** iteration)"
+    "text": "Geometric (Exponential) Cooling\n\nT_k=T_0\\alpha^k,\\qquad 0&lt;\\alpha&lt;1.\n\n\nSmaller \\alpha: faster cooling.\nLarger \\alpha: slower cooling.\nChoose the factor in relation to the number of attempted moves.\n\ntemperature *= cooling_rate\n\nFor K\\ge2 attempted moves indexed k=0,\\ldots,K-1, the factor\n\n\\alpha=\\left(\\frac{T_f}{T_0}\\right)^{1/(K-1)}\n\nmakes the first move use T_0 and the last use T_f, assuming 0&lt;T_f&lt;T_0. A search budget of B evaluations gives K=B-1 attempted moves. This is the endpoint convention used in Assignment 4. The initial tour evaluation is counted in the budget but is not a move.\nGeometric cooling is a practical choice, not a finite-budget optimality guarantee. Other schedules are retained in the appendix (Nourani and Andresen 1998; Alex et al. 2017)."
   },
   {
     "objectID": "lectures/19/slides.html#logarithmic-cooling",
     "href": "lectures/19/slides.html#logarithmic-cooling",
     "title": "Local Search",
     "section": "Logarithmic Cooling",
-    "text": "Logarithmic Cooling\n\nDescription: The temperature decreases slowly following a logarithmic function.\nFormula: T = \\frac{\\alpha \\cdot T_0}{\\log(1+k)}\n\n\\alpha: A scaling constant\nk: Current iteration\n\nPros: Provides a slower cooling rate, which is useful for problems that require extensive exploration of the solution space.\nCons: Convergence can be very slow, requiring many iterations.\n\n\ntemperature = alpha * initial_temp / (np.log(1 + iteration))"
+    "text": "Logarithmic Cooling\n\nDescription: The temperature decreases slowly following a logarithmic function.\nFormula: T_k = T_0\\frac{\\ln 2}{\\ln(k+2)}\n\nk\\ge0: Current iteration; T_{k=0}=T_0\n\nPros: Provides a slower cooling rate, which is useful for problems that require extensive exploration of the solution space.\nCons: Convergence can be very slow, requiring many iterations.\n\ntemperature = initial_temp * np.log(2) / np.log(iteration + 2)"
   },
   {
     "objectID": "lectures/19/slides.html#inverse-cooling",
     "href": "lectures/19/slides.html#inverse-cooling",
     "title": "Local Search",
     "section": "Inverse Cooling",
-    "text": "Inverse Cooling\n\nDescription: The temperature decreases as an inverse function of the iteration number.\nFormula: T = \\frac{T_0}{1+\\alpha \\cdot K}\n\n\\alpha: A scaling constant\nk: Current iteration\n\nPros: Allows for a more controlled cooling process, balancing exploration and exploitation.\nCons: May require careful tuning of \\alpha to be effective.\n\n\ntemperature = initial_temp / (1 + alpha * iteration)"
+    "text": "Inverse Cooling\n\nDescription: The temperature decreases as an inverse function of the iteration number.\nFormula: T = \\frac{T_0}{1+\\alpha \\cdot k}\n\n\\alpha: A scaling constant\nk: Current iteration\n\nPros: Allows for a more controlled cooling process, balancing exploration and exploitation.\nCons: May require careful tuning of \\alpha to be effective.\n\ntemperature = initial_temp / (1 + alpha * iteration)"
   },
   {
     "objectID": "lectures/19/slides.html#adaptive-cooling",
     "href": "lectures/19/slides.html#adaptive-cooling",
     "title": "Local Search",
     "section": "Adaptive Cooling",
-    "text": "Adaptive Cooling\n\nDescription: The cooling schedule is adjusted dynamically based on the performance of the algorithm.\nStrategy: If the algorithm is not making significant progress, the cooling rate may be slowed down. Conversely, if progress is steady, the cooling rate can be increased.\nPros: More flexible and can adapt to the characteristics of the problem.\nCons: More complex to implement and requires careful design to avoid instability.\n\n\nif no_significant_change_in_cost:\n    temperature *= 0.99  # Slow down cooling\nelse:\n    temperature *= 0.95  # Speed up cooling"
+    "text": "Adaptive Cooling\n\nDescription: The cooling schedule is adjusted dynamically based on the performance of the algorithm.\nStrategy: If the algorithm is not making significant progress, the cooling rate may be slowed down. Conversely, if progress is steady, the cooling rate can be increased.\nPros: More flexible and can adapt to the characteristics of the problem.\nCons: More complex to implement and requires careful design to avoid instability.\n\nif no_significant_change_in_cost:\n    temperature *= 0.99  # Slow down cooling\nelse:\n    temperature *= 0.95  # Speed up cooling"
   },
   {
     "objectID": "lectures/19/slides.html#cooling-schedule---summary",
@@ -8956,7 +8956,7 @@
     "href": "lectures/19/slides.html#conclusion",
     "title": "Local Search",
     "section": "Conclusion",
-    "text": "Conclusion\nAfter applying simulated annealing, a local search method such as hill climbing can be used to refine the solution.\n\nSimulated annealing is effective for exploring the solution space and avoiding local minima, while local search focuses on the exploration of neighboring solutions."
+    "text": "Conclusion\nHill climbing and simulated annealing are both local search methods.\n\nSimulated annealing can accept worse candidates. Retaining the best solution encountered protects the result while the current state explores.\n\nA final greedy refinement is a possible extension, but it adds computational work and must be reported if used. The main SA example and Assignment 4 compare the stated algorithms and budgets without an additional refinement stage."
   },
   {
     "objectID": "lectures/19/slides.html#simulated-annealing-visualization",
@@ -8970,14 +8970,14 @@
     "href": "lectures/19/slides.html#summary",
     "title": "Local Search",
     "section": "Summary",
-    "text": "Summary\n\nLocal search algorithms focus on finding goal states by moving between neighboring states without tracking paths.\nThe hill-climbing algorithm seeks the highest-valued neighbor but can get stuck in local maxima or plateaus.\nEffective state representation, such as using permutations in the 8-Queens problem, avoids illegal placements and improves performance.\nSimulated annealing allows occasional uphill moves to escape local optima, controlled by a decreasing temperature parameter.\nThe acceptance probability in simulated annealing decreases as temperature lowers and energy difference increases.\nSimulated annealing effectively solves complex problems like the Travelling Salesman Problem by probabilistically exploring the solution space."
+    "text": "Summary\n\nLocal search improves candidate states without maintaining a frontier of paths.\nRepresentation and neighborhood determine feasibility and the search landscape.\nHill climbing can stop at a local optimum or cycle on a plateau; bounded sideways moves and restarts are possible responses.\nFor minimization, simulated annealing (SA) accepts changes \\Delta E\\le0 and accepts increases with probability e^{-\\Delta E/T}.\nTemperature should reflect proposed cost changes; sample calibration targets worsening moves.\nKeep current and best-so-far solutions separate, and compare repeated runs under explicit budgets."
   },
   {
     "objectID": "lectures/19/slides.html#further-readings",
     "href": "lectures/19/slides.html#further-readings",
     "title": "Local Search",
     "section": "Further Readings",
-    "text": "Further Readings\n\n\n\n\n\n\n\n\n“The overall SA [simulated annealing] methodology is then deployed in detail on a real-life application: a large-scale aircraft trajectory planning problem involving nearly 30,000 flights at the European continental scale.”\n(Gendreau and Potvin 2019, chap. 1)\n\n\n\nDid you know that you can freely access the entire collection of books from Springer? By using a device connected to a uOttawa IP address and visiting Springer Link, you have the ability to download books in either PDF or EPUB format.\nThe book is co-edited by Jean-Yves Potvin and Michel Gendreau. Jean-Yves Potvin serves as a professor at the Université de Montréal, while Michel Gendreau holds a professorship at École Polytechnique de Montréal.\n\n\nGendreau and Potvin (2019), access via Springer Link."
+    "text": "Further Readings\n\n\n\n\n\n\n\n\n“The overall SA [simulated annealing] methodology is then deployed in detail on a real-life application: a large-scale aircraft trajectory planning problem involving nearly 30,000 flights at the European continental scale.”\n(Gendreau and Potvin 2019, chap. 1)\n\n\n\nConsult the uOttawa library catalogue for access to this volume; publisher access depends on the library’s subscriptions. The book is co-edited by Michel Gendreau and Jean-Yves Potvin.\n\n\nGendreau and Potvin (2019), access via Springer Link."
   },
   {
     "objectID": "lectures/19/slides.html#next-lecture",
@@ -8991,7 +8991,7 @@
     "href": "lectures/19/slides.html#references",
     "title": "Local Search",
     "section": "References",
-    "text": "References\n\n\nAarts, E. H. L., and J. H. M. Korst. 1989. Simulated Annealing and Boltzmann Machines : A Stochastic Approach to Combinatorial Optimization and Neural Computing. Wiley-Interscience Series in Discrete Mathematics and Optimization. Wiley.\n\n\nAlex, Kwaku Peprah, Kojo Appiah Simon, and Kwame Amponsah Samuel. 2017. “An Optimal Cooling Schedule Using a Simulated Annealing Based Approach.” Applied Mathematics 08 (08): 1195–210. https://doi.org/10.4236/am.2017.88090.\n\n\nBellman, Richard. 1962. “Dynamic Programming Treatment of the Travelling Salesman Problem.” Journal of the ACM (JACM) 9 (1): 61–63. https://doi.org/10.1145/321105.321111.\n\n\nBen-Ameur, Walid. 2004. “Computing the Initial Temperature of Simulated Annealing.” Computational Optimization and Applications 29 (3): 369–85. https://doi.org/10.1023/b:coap.0000044187.23143.bd.\n\n\nGendreau, M., and J. Y. Potvin. 2019. Handbook of Metaheuristics. International Series in Operations Research & Management Science. Springer International Publishing. https://books.google.com.ag/books?id=RbfFwQEACAAJ.\n\n\nHeld, Michael, and Richard M. Karp. 1962. “A Dynamic Programming Approach to Sequencing Problems.” Journal of the Society for Industrial and Applied Mathematics 10 (1): 196–210. https://doi.org/10.1137/0110015.\n\n\nLaarhoven, P. J. M., and E. H. L. Aarts. 1987. Simulated Annealing: Theory and Applications. Kluwer Academic Publishers.\n\n\nNourani, Yaghout, and Bjarne Andresen. 1998. “A Comparison of Simulated Annealing Cooling Strategies.” Journal of Physics A: Mathematical and General 31 (41): 8373.\n\n\nRussell, Stuart, and Peter Norvig. 2020. Artificial Intelligence: A Modern Approach. 4th ed. Pearson. http://aima.cs.berkeley.edu/."
+    "text": "References\n\n\nAarts, E. H. L., and J. H. M. Korst. 1989. Simulated Annealing and Boltzmann Machines : A Stochastic Approach to Combinatorial Optimization and Neural Computing. Wiley-Interscience Series in Discrete Mathematics and Optimization. Wiley.\n\n\nAlex, Kwaku Peprah, Kojo Appiah Simon, and Kwame Amponsah Samuel. 2017. “An Optimal Cooling Schedule Using a Simulated Annealing Based Approach.” Applied Mathematics 08 (08): 1195–210. https://doi.org/10.4236/am.2017.88090.\n\n\nBell, Jordan, and Brett Stevens. 2009. “A Survey of Known Results and Research Areas for n-Queens.” Discrete Mathematics 309 (1): 1–31. https://doi.org/https://doi.org/10.1016/j.disc.2007.12.043.\n\n\nBellman, Richard. 1962. “Dynamic Programming Treatment of the Travelling Salesman Problem.” Journal of the ACM (JACM) 9 (1): 61–63. https://doi.org/10.1145/321105.321111.\n\n\nBen-Ameur, Walid. 2004. “Computing the Initial Temperature of Simulated Annealing.” Computational Optimization and Applications 29 (3): 369–85. https://doi.org/10.1023/b:coap.0000044187.23143.bd.\n\n\nGendreau, M., and J. Y. Potvin. 2019. Handbook of Metaheuristics. International Series in Operations Research & Management Science. Springer International Publishing. https://books.google.com.ag/books?id=RbfFwQEACAAJ.\n\n\nHeld, Michael, and Richard M. Karp. 1962. “A Dynamic Programming Approach to Sequencing Problems.” Journal of the Society for Industrial and Applied Mathematics 10 (1): 196–210. https://doi.org/10.1137/0110015.\n\n\nLaarhoven, P. J. M., and E. H. L. Aarts. 1987. Simulated Annealing: Theory and Applications. Kluwer Academic Publishers.\n\n\nNourani, Yaghout, and Bjarne Andresen. 1998. “A Comparison of Simulated Annealing Cooling Strategies.” Journal of Physics A: Mathematical and General 31 (41): 8373.\n\n\nRussell, Stuart, and Peter Norvig. 2020. Artificial Intelligence: A Modern Approach. 4th ed. Pearson. http://aima.cs.berkeley.edu/."
   },
   {
     "objectID": "lectures/19/test.html#section",
@@ -14634,7 +14634,7 @@
     "href": "lectures/17/slides.html#consistency",
     "title": "Heuristic Search",
     "section": "Consistency",
-    "text": "Consistency\nA heuristic is consistent if every action from s to s' satisfies\n\nh(s) \\le c(s,s')+h(s'), \\qquad h(G)=0.\n\nIts estimated remaining cost cannot drop by more than the cost of that action. Consequently, along a path,\n\nf(n')=g(n)+c(s,s')+h(s') \\ge g(n)+h(s)=f(n).\n\n\nConsistency is a local condition on every transition. Applying it repeatedly along a path to a goal shows that the heuristic is admissible. In the 8-puzzle, one unit-cost move can reduce misplaced tiles by at most one, and can reduce Manhattan distance by at most one; both heuristics are consistent.\nWith a consistent heuristic, a state’s first current minimum-f selection already uses a least-cost path to that state. Reopening after expansion is therefore unnecessary. The same astar implementation still works; it simply does not need to expand a state again at a better cost.\nConsistency does not justify finalizing a state’s cost when it is first generated: a cheaper path can still be found before its first expansion.\nAn admissible but inconsistent heuristic can require reopening. The best-cost policy retains optimality in that case, although repeated expansions may add work. A graph-search variant that permanently closes states after expansion instead relies on consistency for this guarantee. See Berkeley CS 188, Informed Search."
+    "text": "Consistency\nLet n' be a child of n, reached by an action of cost c. A consistent heuristic satisfies the triangle inequality for every such step:\n\nh(n) \\le c+h(n').\n\nIt also satisfies h=0 at every goal. Since g(n')=g(n)+c, we have\n\nf(n')-f(n)=c+h(n')-h(n)\\ge 0.\n\nThus f never decreases along a path. Each action adds c to g, and h can drop by at most c.\n\nConsistency is a local condition on every transition. Applying it repeatedly along a path to a goal shows that the heuristic is admissible. In the 8-puzzle, one unit-cost move can reduce misplaced tiles by at most one, and can reduce Manhattan distance by at most one; both heuristics are consistent.\nWith a consistent heuristic, a state’s first current minimum-f selection already uses a least-cost path to that state. Reopening after expansion is therefore unnecessary. The same astar implementation still works; it simply does not need to expand a state again at a better cost.\nConsistency does not justify finalizing a state’s cost when it is first generated: a cheaper path can still be found before its first expansion.\nAn admissible but inconsistent heuristic can require reopening. The best-cost policy retains optimality in that case, although repeated expansions may add work. A graph-search variant that permanently closes states after expansion instead relies on consistency for this guarantee. See Berkeley CS 188, Informed Search."
   },
   {
     "objectID": "lectures/17/slides.html#constructing-an-8-puzzle-heuristic",
@@ -15167,5 +15167,110 @@
     "title": "Learning to generate text, one character at a time (optional)",
     "section": "Final evaluation on the test block",
     "text": "Final evaluation on the test block\nRun this cell once after choosing settings. The table shows mean cross-entropy in nats per target. The bigram reference uses only the immediately preceding character.\n\n\nShow final evaluation code\nbigram_counts = np.ones((VOCAB_SIZE, VOCAB_SIZE))\nnp.add.at(bigram_counts, (train_ids[:-1], train_ids[1:]), 1)\nbigram_probabilities = bigram_counts / bigram_counts.sum(axis=1, keepdims=True)\nprevious = test_ids[CONTEXT_LENGTH - 1:-1]\ntargets = test_ids[CONTEXT_LENGTH:]\nbigram_loss = -np.log(bigram_probabilities[previous, targets]).mean()\n\ntest_losses = {\"Bigram\": bigram_loss}\ntest_data = make_dataset(test_ids)\nfor label, model in ((\"Feedforward\", mlp), (\"Conv1D\", cnn)):\n    test_losses[label] = model.evaluate(test_data, verbose=0)\n\nprint(f\"{'Model':&lt;15} {'Cross-entropy (nats per target)':&gt;32}\")\nfor label, loss in test_losses.items():\n    print(f\"{label:&lt;15} {loss:&gt;32.3f}\")\n\n\nModel            Cross-entropy (nats per target)\nBigram                                     2.503\nFeedforward                                2.348\nConv1D                                     2.372"
+  },
+  {
+    "objectID": "lectures/19/slides.html#sa-acceptance-interactive",
+    "href": "lectures/19/slides.html#sa-acceptance-interactive",
+    "title": "Local Search",
+    "section": "Varying the temperature and \\Delta E",
+    "text": "Varying the temperature and \\Delta E\n\nviewof deltaE = Inputs.range([0.01, 100], {step: 0.01, value: 0.1, label: \"ΔE\", width: 300})\n\nT_values = Array.from({length: 1000}, (_, i) =&gt; (i + 1) * 0.1)\n\nfunction computeData(deltaE) {\n  return T_values.map(T =&gt; ({\n    T: T,\n    value: Math.exp(-deltaE / T)\n  }))\n}\n\ndata = computeData(deltaE)\n\nPlot.plot({\n  marks: [\n    Plot.line(data, {\n      x: \"T\", \n      y: \"value\", \n      stroke: \"steelblue\", \n      strokeWidth: 2\n    }),\n    Plot.ruleX([0], {stroke: \"black\"}), // X-axis line\n    Plot.ruleY([0], {stroke: \"black\"})  // Y-axis line\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUsing Observable JS."
+  },
+  {
+    "objectID": "lectures/19/slides.html#what-is-guaranteed",
+    "href": "lectures/19/slides.html#what-is-guaranteed",
+    "title": "Local Search",
+    "section": "What Is Guaranteed?",
+    "text": "What Is Guaranteed?\nWith suitable conditions on the neighborhood and a sufficiently slow cooling schedule, the probability of finding a global optimum can approach 1 as the run length tends to infinity (Russell and Norvig 2020, 114).\n\nA practical run uses a finite budget. A good result, or repeated good results, does not prove optimality.\n\n\n\nSee also: Laarhoven and Aarts (1987), Aarts and Korst (1989), Gendreau and Potvin (2019)"
+  },
+  {
+    "objectID": "lectures/19/slides.html#reverse-segment-inversion",
+    "href": "lectures/19/slides.html#reverse-segment-inversion",
+    "title": "Local Search",
+    "section": "Reverse Segment (Inversion)",
+    "text": "Reverse Segment (Inversion)\n\nDescription: Reverse the inclusive segment between two distinct positions.\nInvariant: Every city still occurs exactly once.\nQuestion: For symmetric distances, which edges change the tour cost?\n\n\nReversing a segment reverses its internal edges, which keeps their costs unchanged when distances are symmetric. Only the two connections at the segment boundaries can change the total cost. The move still copies a route and this implementation reevaluates the complete tour; it does not use an incremental cost update."
+  },
+  {
+    "objectID": "lectures/19/slides.html#initial-temperature-one-cost-increase",
+    "href": "lectures/19/slides.html#initial-temperature-one-cost-increase",
+    "title": "Local Search",
+    "section": "Initial Temperature: One Cost Increase",
+    "text": "Initial Temperature: One Cost Increase\nFor a worsening move of size \\Delta E&gt;0 and a target probability 0&lt;p&lt;1:\n\nT_0 = -\\frac{\\Delta E}{\\ln p}.\n\n\nWith \\Delta E=100 and p=0.6, T_0\\approx195.8.\nWith \\Delta E=10 and p=0.6, T_0\\approx19.58.\n\n\nThese numbers concern particular cost increases. They do not determine the average probability for a neighborhood containing many different increases. A sample of proposed moves gives a more informative basis for calibration."
+  },
+  {
+    "objectID": "lectures/19/slides.html#initial-temperature-a-sample-of-moves",
+    "href": "lectures/19/slides.html#initial-temperature-a-sample-of-moves",
+    "title": "Local Search",
+    "section": "Initial Temperature: A Sample of Moves",
+    "text": "Initial Temperature: A Sample of Moves\nCollect positive cost changes \\Delta E_1,\\ldots,\\Delta E_m from a fixed initial tour. Choose T_0 so that\n\n\\frac{1}{m}\\sum_{i=1}^{m} e^{-\\Delta E_i/T_0}=p_0.\n\nThis targets the mean acceptance probability of worsening moves.\n\n\nImproving and equal-cost candidates are always accepted, so their presence generally makes the overall acceptance rate higher than the rate for worsening moves. The formula averages individual probabilities; applying the exponential to the average cost increase is a different calculation.\nThe sample-based rule is motivated by calibration to a target acceptance ratio (Ben-Ameur 2004). Assignment 4 supplies the numerical routine that finds the temperature. No numerical root-finding implementation is required.\n\n\nWould the overall acceptance rate necessarily equal p_0?"
+  },
+  {
+    "objectID": "lectures/19/slides.html#from-calibration-to-search",
+    "href": "lectures/19/slides.html#from-calibration-to-search",
+    "title": "Local Search",
+    "section": "From Calibration to Search",
+    "text": "From Calibration to Search\n\nCalibrate from proposed moves at the initial tour, without updating it.\nCheck the temperature using a fresh sample of worsening moves.\nSearch from that same initial tour, cooling toward a chosen final temperature.\n\n\nAssignment 4 uses 500 positive cost changes for calibration and 250 separately generated positive changes for checking. Both samples use the same unchanged initial tour and the chosen move type. The pilot sample determines T_0 for the chosen initial target and T_f for a final target of 0.01. The independent sample checks T_0; it is not used to fit it.\nThe target is a mean probability on these sampled worsening moves, not a promise about every later stage of the run. Count calibration and checking evaluations separately from the search budget. Use one random generator per run, passing it through initialization, calibration, and search as needed. After calibration, search restarts at the initial tour rather than continuing a calibration walk."
+  },
+  {
+    "objectID": "lectures/19/slides.html#choosing-search-settings",
+    "href": "lectures/19/slides.html#choosing-search-settings",
+    "title": "Local Search",
+    "section": "Choosing Search Settings",
+    "text": "Choosing Search Settings\n\nState the neighborhood, temperature rule, and evaluation budget.\nUse repeated seeds and summarize typical performance and variability.\nChoose settings on a development instance before evaluating transfer to other instances.\n\n\nThe goal is to explain what the evidence supports. A shorter tour from one seed may reflect chance. In Assignment 4, medians, interquartile ranges, and best gaps summarize multiple runs. Selecting settings before examining new instances avoids tuning on the results intended to assess transfer."
+  },
+  {
+    "objectID": "lectures/19/slides.html#other-cooling-schedules",
+    "href": "lectures/19/slides.html#other-cooling-schedules",
+    "title": "Local Search",
+    "section": "Other Cooling Schedules",
+    "text": "Other Cooling Schedules\nThese alternatives are supplementary. The main example and Assignment 4 use geometric cooling."
+  },
+  {
+    "objectID": "lectures/19/slides.html#cooling-schedule-comparison",
+    "href": "lectures/19/slides.html#cooling-schedule-comparison",
+    "title": "Local Search",
+    "section": "Cooling Schedule Comparison",
+    "text": "Cooling Schedule Comparison\n\n\nCode\n# Parameters have different meanings across schedules.\ncomparison_temp = 100\ngeometric_factor = 0.995\nlinear_step = 0.1\ninverse_rate = 0.01\ncomparison_iterations = np.arange(0, 1001)\n\ndef exponential_cooling(initial_temp, factor, iteration):\n    return initial_temp * factor ** iteration\n\ndef linear_cooling(initial_temp, step, iteration):\n    return max(0, initial_temp - step * iteration)\n\ndef logarithmic_cooling(initial_temp, iteration):\n    return initial_temp * np.log(2) / np.log(iteration + 2)\n\ndef inverse_cooling(initial_temp, rate, iteration):\n    return initial_temp / (1 + rate * iteration)\n\nlinear_temps = [linear_cooling(comparison_temp, linear_step, k)\n                for k in comparison_iterations]\nexponential_temps = [exponential_cooling(comparison_temp, geometric_factor, k)\n                     for k in comparison_iterations]\nlogarithmic_temps = [logarithmic_cooling(comparison_temp, k)\n                    for k in comparison_iterations]\ninverse_temps = [inverse_cooling(comparison_temp, inverse_rate, k)\n                 for k in comparison_iterations]\n\nplt.figure(figsize=(8, 5))\nplt.plot(comparison_iterations, exponential_temps, label='Geometric: factor 0.995')\nplt.plot(comparison_iterations, linear_temps, label='Linear: decrement 0.1')\nplt.plot(comparison_iterations, logarithmic_temps, label='Logarithmic')\nplt.plot(comparison_iterations, inverse_temps, label='Inverse: rate 0.01')\nplt.xlabel('Attempted move index')\nplt.ylabel('Temperature')\nplt.title('Illustrative Cooling Schedules')\nplt.legend()\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\nThese curves illustrate different shapes with independently chosen settings; they are not a controlled comparison of solution quality.\nSee also: Effective Simulated Annealing with Python by Nathan A. Rooy."
+  },
+  {
+    "objectID": "lectures/19/slides.html#discussion",
+    "href": "lectures/19/slides.html#discussion",
+    "title": "Local Search",
+    "section": "Discussion",
+    "text": "Discussion\nPropose methods for generating neighboring solutions and justify the rationale for each."
+  },
+  {
+    "objectID": "lectures/19/slides.html#solve-40-queens-.scrollable-.hide-code-toggle",
+    "href": "lectures/19/slides.html#solve-40-queens-.scrollable-.hide-code-toggle",
+    "title": "Local Search",
+    "section": "Solve 40-Queens {.scrollable .hide-code-toggle}}",
+    "text": "Solve 40-Queens {.scrollable .hide-code-toggle}}\n40! = 8.1591528325 \\times 10^{47}\n\n\n\nCode\nimport time\n\nstart_time = time.time()  # Record the start time\n\nrandom.seed(7)\n\nsolutions = 0\n\nexplored = set()\nnb_duplicates = 0\n\nnb_runs = 10\n\nfor i in range(nb_runs):\n\n  state = create_initial_state(40)\n\n  new_state = hill_climbing(state)\n\n  if new_state is not None:\n\n    if tuple(new_state) in explored:\n      nb_duplicates += 1\n    else:\n      explored.add(tuple(new_state))\n\n    solutions += 1\n\nprint(f\"{nb_runs} runs, number of solutions = {solutions}, {len(explored)} unique solutions\")\n\nif explored:\n    one_board = next(iter(explored))\n    display_n_queens(one_board, 12)\n\nend_time = time.time()  # Record the end time\nelapsed_time = end_time - start_time  # Calculate the elapsed time\n\nprint(f\"Elapsed time: {elapsed_time:.4f} seconds\")\n\n\n10 runs, number of solutions = 10, 10 unique solutions\n\n\n\n\n\n\n\n\n\nElapsed time: 3.4013 seconds"
+  },
+  {
+    "objectID": "lectures/19/slides.html#iterations-and-side-moves-output",
+    "href": "lectures/19/slides.html#iterations-and-side-moves-output",
+    "title": "Local Search",
+    "section": "Iterations and Side Moves",
+    "text": "Iterations and Side Moves"
+  },
+  {
+    "objectID": "lectures/19/slides.html#discussion-1",
+    "href": "lectures/19/slides.html#discussion-1",
+    "title": "Local Search",
+    "section": "Discussion",
+    "text": "Discussion\nHow to represent a solution?"
+  },
+  {
+    "objectID": "lectures/19/slides.html#discussion-continued",
+    "href": "lectures/19/slides.html#discussion-continued",
+    "title": "Local Search",
+    "section": "Discussion (continued)",
+    "text": "Discussion (continued)\nWe use a permutation of city indices, stored in a NumPy array. Its order gives the sequence of city visits, with an implicit return to the first city.\nFix city 0 at the start: rotating a closed tour changes neither its edges nor its cost.\n\nThe candidate is a complete tour, not a partial path. Fixing city 0 removes rotational duplicates without excluding a possible tour. Arrays are convenient for copying and reversing segments; this algorithm does not need a reached-state set or hashable candidates."
+  },
+  {
+    "objectID": "lectures/19/slides.html#remarks-2",
+    "href": "lectures/19/slides.html#remarks-2",
+    "title": "Local Search",
+    "section": "Remarks",
+    "text": "Remarks\n\nExploration means trying alternatives that may lead to different regions of the search space.\nExploitation means using the available objective values to favor improvements.\n\n\n\nWe will examine the exploration–exploitation trade-off, a fundamental consideration in search methods, in the context of genetic algorithms and Monte Carlo Tree Search (MCTS).\n\n\nTemperature controls this balance for a given distribution of proposed cost changes. The size and meaning of a move also depend on the chosen neighborhood."
   }
 ]

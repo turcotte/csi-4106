@@ -6,7 +6,7 @@ CSI 4106 Introduction to Artificial Intelligence
 >
 > **Deadline**: Assignment 4 must be submitted no later than December 9, 2026, at 11 PM. Please refer to the assignment description available on Brightspace.
 >
-> For Assignment 4, it is necessary to register for a group on the Brightspace platform, whether you choose to work individually or in pairs. This registration is required to access the assignment instructions.
+> **Assignment 4 is individual.** Follow the submission and access instructions on Brightspace. This lecture introduces the simulated-annealing methods used in the assignment.
 
 ## Prepare
 

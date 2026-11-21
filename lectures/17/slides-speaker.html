@@ -254,7 +254,7 @@ Marcel Turcotte
 </div>
 </div>
 
-  <p class="date">Version: Nov 16, 2026 08:40</p>
+  <p class="date">Version: Nov 16, 2026 09:15</p>
 </section>
 <section>
 <section id="preamble" class="title-slide slide level1 center">
@@ -263,7 +263,7 @@ Marcel Turcotte
 </section>
 <section id="message-of-the-day" class="slide level2 scrollable">
 <h2>Message of the Day</h2>
-<p></p><div id="tweet-63465"></div><script>tweet={"url":"https:\/\/x.com\/Waymo\/status\/2111042355671244871","author_name":"Waymo","author_url":"https:\/\/x.com\/Waymo","html":"\u003Cblockquote class=\"twitter-tweet\" align=\"center\"\u003E\u003Cp lang=\"en\" dir=\"ltr\"\u003EWe’re bringing the magic of Waymo to Toronto! \uD83C\uDDE8\uD83C\uDDE6 \u003Cbr\u003E\u003Cbr\u003EIn the coming days, you’ll begin seeing Waymo’s all-electric vehicles driving through Toronto’s streets as we lay the groundwork for our ride-hailing service. \u003Cbr\u003E\u003Cbr\u003EOur goal is to begin serving riders in 2028. \u003Cbr\u003E\u003Cbr\u003ESign up for future… \u003Ca href=\"https:\/\/t.co\/FQmGxwV5T9\"\u003Epic.twitter.com\/FQmGxwV5T9\u003C\/a\u003E\u003C\/p\u003E&mdash; Waymo (@Waymo) \u003Ca href=\"https:\/\/x.com\/Waymo\/status\/2111042355671244871?ref_src=twsrc%5Etfw\"\u003EOctober 16, 2026\u003C\/a\u003E\u003C\/blockquote\u003E\n\u003Cscript async src=\"https:\/\/platform.x.com\/widgets.js\" charset=\"utf-8\"\u003E\u003C\/script\u003E\n\n","width":550,"height":null,"type":"rich","cache_age":"3153600000","provider_name":"X","provider_url":"https:\/\/x.com","version":"1.0"};document.getElementById("tweet-63465").innerHTML = tweet["html"];</script><p></p>
+<p></p><div id="tweet-16773"></div><script>tweet={"url":"https:\/\/x.com\/Waymo\/status\/2111042355671244871","author_name":"Waymo","author_url":"https:\/\/x.com\/Waymo","html":"\u003Cblockquote class=\"twitter-tweet\" align=\"center\"\u003E\u003Cp lang=\"en\" dir=\"ltr\"\u003EWe’re bringing the magic of Waymo to Toronto! \uD83C\uDDE8\uD83C\uDDE6 \u003Cbr\u003E\u003Cbr\u003EIn the coming days, you’ll begin seeing Waymo’s all-electric vehicles driving through Toronto’s streets as we lay the groundwork for our ride-hailing service. \u003Cbr\u003E\u003Cbr\u003EOur goal is to begin serving riders in 2028. \u003Cbr\u003E\u003Cbr\u003ESign up for future… \u003Ca href=\"https:\/\/t.co\/FQmGxwV5T9\"\u003Epic.twitter.com\/FQmGxwV5T9\u003C\/a\u003E\u003C\/p\u003E&mdash; Waymo (@Waymo) \u003Ca href=\"https:\/\/x.com\/Waymo\/status\/2111042355671244871?ref_src=twsrc%5Etfw\"\u003EOctober 16, 2026\u003C\/a\u003E\u003C\/blockquote\u003E\n\u003Cscript async src=\"https:\/\/platform.x.com\/widgets.js\" charset=\"utf-8\"\u003E\u003C\/script\u003E\n\n","width":550,"height":null,"type":"rich","cache_age":"3153600000","provider_name":"X","provider_url":"https:\/\/x.com","version":"1.0"};document.getElementById("tweet-16773").innerHTML = tweet["html"];</script><p></p>
 </section>
 <section id="learning-objectives" class="slide level2 smaller">
 <h2>Learning Objectives</h2>
@@ -974,13 +974,13 @@ f(G)=g(G)+h(G)=C.
 <section id="proof-2" class="slide level2">
 <h2>Proof</h2>
 <p><strong>3. That frontier entry has a lower bound no larger than <span class="math inline">C^\star</span>.</strong></p>
-<p>Call the entry <span class="math inline">n</span> and its state <span class="math inline">s</span>. Its stored <span class="math inline">g(n)</span> is the optimal prefix cost. By admissibility,</p>
+<p>Let <span class="math inline">n</span> be the frontier entry from Step 2. Its path is a prefix of an optimal solution, and <span class="math inline">h^\star(n)</span> is the true minimum remaining cost from its state. By admissibility,</p>
 <p><span class="math display">
-f(n)=g(n)+h(s)
-\le g(n)+h^\star(s)
+f(n)=g(n)+h(n)
+\le g(n)+h^\star(n)
 =C^\star.
 </span></p>
-<p>The prefix and the cheapest remaining continuation together form an optimal solution.</p>
+<p>The last equality holds because the prefix and the remaining part of the optimal path together cost <span class="math inline">C^\star</span>.</p>
 </section>
 <section id="proof-3" class="slide level2">
 <h2>Proof</h2>
@@ -1007,14 +1007,15 @@ f(n) \le C^\star &lt; C = f(G).
 </section>
 <section id="consistency" class="slide level2 smaller">
 <h2>Consistency</h2>
-<p>A heuristic is <strong>consistent</strong> if every action from <span class="math inline">s</span> to <span class="math inline">s'</span> satisfies</p>
+<p>Let <span class="math inline">n'</span> be a child of <span class="math inline">n</span>, reached by an action of cost <span class="math inline">c</span>. A <strong>consistent</strong> heuristic satisfies the <strong>triangle inequality</strong> for every such step:</p>
 <p><span class="math display">
-h(s) \le c(s,s')+h(s'), \qquad h(G)=0.
+h(n) \le c+h(n').
 </span></p>
-<p>Its estimated remaining cost cannot drop by more than the cost of that action. Consequently, along a path,</p>
+<p>It also satisfies <span class="math inline">h=0</span> at every goal. Since <span class="math inline">g(n')=g(n)+c</span>, we have</p>
 <p><span class="math display">
-f(n')=g(n)+c(s,s')+h(s') \ge g(n)+h(s)=f(n).
+f(n')-f(n)=c+h(n')-h(n)\ge 0.
 </span></p>
+<p>Thus <span class="math inline">f</span> never decreases along a path. Each action adds <span class="math inline">c</span> to <span class="math inline">g</span>, and <span class="math inline">h</span> can drop by at most <span class="math inline">c</span>.</p>
 <aside class="notes">
 <p>Consistency is a local condition on every transition. Applying it repeatedly along a path to a goal shows that the heuristic is admissible. In the 8-puzzle, one unit-cost move can reduce misplaced tiles by at most one, and can reduce Manhattan distance by at most one; both heuristics are consistent.</p>
 <p>With a consistent heuristic, a state’s first current minimum-<span class="math inline">f</span> selection already uses a least-cost path to that state. Reopening after expansion is therefore unnecessary. The same <code>astar</code> implementation still works; it simply does not need to expand a state again at a better cost.</p>
