@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Adversarial Search – CSI 4106 - Fall 2026</title>
+<title>Genetic Algorithms: Representations and Experiments – CSI 4106 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -68,6 +68,8 @@ div.csl-indent {
 <link href="../../site_libs/bootstrap/bootstrap-98c7db931a85d9ab1fb3feaac0faa502.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-0455937d2cbe398515a871030189d4b5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-98c7db931a85d9ab1fb3feaac0faa502.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -97,7 +99,7 @@ div.csl-indent {
 }</script>
 
 
-<meta property="og:title" content="Adversarial Search – CSI 4106 - Fall 2026">
+<meta property="og:title" content="Genetic Algorithms: Representations and Experiments – CSI 4106 - Fall 2026">
 <meta property="og:description" content="CSI 4106 Introduction to Artificial Intelligence">
 <meta property="og:site_name" content="CSI 4106 - Fall 2026">
 </head>
@@ -423,6 +425,8 @@ div.csl-indent {
   <ul>
   <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
   <li><a href="#participate" id="toc-participate" class="nav-link" data-scroll-target="#participate">Participate</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
+  <li><a href="#next-lecture" id="toc-next-lecture" class="nav-link" data-scroll-target="#next-lecture">Next lecture</a></li>
   </ul>
 </nav>
     </div>
@@ -432,7 +436,7 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Adversarial Search</h1>
+<h1 class="title">Genetic Algorithms: Representations and Experiments</h1>
 <p class="subtitle lead">CSI 4106 Introduction to Artificial Intelligence</p>
 </div>
 
@@ -460,14 +464,16 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>For detailed information regarding the <strong>evaluation of CSI 4106</strong>, please refer to the <a href="../../course-eval">course evaluation</a> webpage. The evaluation period for the Fall term is scheduled from <strong>November 23 to December 4, 2026</strong>.</p>
-<p><strong>Deadline</strong>: Assignment 4 must be submitted no later than December 9, 2026, at 11 PM. Please refer to the assignment description available on Brightspace. You must first register to a group in order to access the description.</p>
+<p><strong>Deadline:</strong> Assignment 4 must be submitted individually by December 9, 2026, at 11 PM. Consult the assignment description and access instructions on Brightspace.</p>
+<p>This presentation covers the permutation operators and controlled comparisons used in the assignment.</p>
 </div>
 </div>
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <ul>
-<li><span class="citation" data-cites="Russell:2020aa">Russell and Norvig (<a href="#ref-Russell:2020aa" role="doc-biblioref">2020</a>)</span>, pages 146-156</li>
+<li><span class="citation" data-cites="Russell:2020aa">Russell and Norvig (<a href="#ref-Russell:2020aa" role="doc-biblioref">2020</a>)</span>, pages 115–119.</li>
+<li>Review <a href="../../lectures/20/index.html">Lecture 20</a>, especially representation, fitness, selection, crossover, mutation, and elitism.</li>
+<li>Recall the swap and inversion moves for TSP tours from <a href="../../lectures/19/index.html">Lecture 19</a>.</li>
 </ul>
 </section>
 <section id="participate" class="level2">
@@ -475,6 +481,20 @@ Important
 <ul>
 <li><a href="slides.html">slides</a> (<a href="slides.pdf">PDF</a>, <a href="slides.ipynb" download="csi4106_slides-21.ipynb">Jupyter Notebook</a>)</li>
 </ul>
+</section>
+<section id="practice" class="level2">
+<h2 class="anchored" data-anchor-id="practice">Practice</h2>
+<ul>
+<li><a href="../20/knapsack.html">Greedy and genetic algorithms for the 0/1 knapsack problem <i class="fa-brands fa-python" aria-label="python"></i></a> (<a href="../20/knapsack.pdf">PDF</a>, <a href="../20/knapsack.ipynb" download="csi4106_knapsack.ipynb">Jupyter Notebook</a>) — Reuse the independently executable companion from Lecture 20.</li>
+<li><a href="../../lectures/20/ga_cnn_sequence_design.html">Sequence design with a genetic algorithm and a CNN fitness function <i class="fa-brands fa-python" aria-label="python"></i></a> (<a href="../20/ga_cnn_sequence_design.pdf">PDF</a>, <a href="../20/ga_cnn_sequence_design.ipynb" download="csi4106_ga_cnn_sequence_design.ipynb">Jupyter Notebook</a>) — Explore categorical sequences, uniform crossover, and a learned fitness function.</li>
+<li>Trace circular-fill OX1 by hand and explain how it preserves a valid tour.</li>
+<li>Explain the difference between mutation per gene and mutation per offspring.</li>
+<li>Compare population sizes under a fixed fitness-evaluation budget. When studying budget itself, keep the other settings fixed.</li>
+</ul>
+</section>
+<section id="next-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="next-lecture">Next lecture</h2>
+<p><a href="../../lectures/22/index.html">Lecture 22</a> introduces adversarial search with minimax and alpha–beta pruning.</p>
 
 
 

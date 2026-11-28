@@ -483,6 +483,6 @@ Threatened and defended White pieces: none.
 ### Extensions for later lectures
 
 - **Lecture 17 — Informed search:** How would the algorithm change if moves had different costs? What board information might make a useful heuristic for greedy best-first search or A\*?
-- **Lecture 21 — Adversarial search:** How would the problem change if Black were allowed to choose a reply?
+- **Lecture 22 — Adversarial search:** How would the problem change if Black were allowed to choose a reply?
 
 The last question provides a bridge from single-agent search to adversarial search: once Black chooses moves too, the natural next models are minimax and alpha-beta pruning rather than BFS over a passive environment.

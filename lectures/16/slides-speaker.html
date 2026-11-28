@@ -256,7 +256,7 @@ Marcel Turcotte
 </div>
 </div>
 
-  <p class="date">Version: Nov 3, 2026 18:48</p>
+  <p class="date">Version: Nov 22, 2026 13:11</p>
 </section>
 <section>
 <section id="preamble" class="title-slide slide level1 center">
@@ -265,7 +265,7 @@ Marcel Turcotte
 </section>
 <section id="message-of-the-day" class="slide level2 scrollable">
 <h2>Message of the Day</h2>
-<p></p><div id="tweet-36151"></div><script>tweet={"url":"https:\/\/x.com\/sonyatweetybird\/status\/2110045408512836031","author_name":"Sonya Huang \uD83D\uDC25","author_url":"https:\/\/x.com\/sonyatweetybird","html":"\u003Cblockquote class=\"twitter-tweet\" align=\"center\"\u003E\u003Cp lang=\"en\" dir=\"ltr\"\u003EDavid Silver is one of the all-time greats. He was the creator of AlphaGo, which changed the course of history by showing that neural nets could achieve superhuman performance for the first time.\u003Cbr\u003E\u003Cbr\u003EHe also has a unique intuition and knack for forecasting when things will happen in… \u003Ca href=\"https:\/\/t.co\/TdAn2NGhBE\"\u003Epic.twitter.com\/TdAn2NGhBE\u003C\/a\u003E\u003C\/p\u003E&mdash; Sonya Huang \uD83D\uDC25 (@sonyatweetybird) \u003Ca href=\"https:\/\/x.com\/sonyatweetybird\/status\/2110045408512836031?ref_src=twsrc%5Etfw\"\u003EOctober 13, 2026\u003C\/a\u003E\u003C\/blockquote\u003E\n\u003Cscript async src=\"https:\/\/platform.x.com\/widgets.js\" charset=\"utf-8\"\u003E\u003C\/script\u003E\n\n","width":550,"height":null,"type":"rich","cache_age":"3153600000","provider_name":"X","provider_url":"https:\/\/x.com","version":"1.0"};document.getElementById("tweet-36151").innerHTML = tweet["html"];</script><p></p>
+<p></p><div id="tweet-70956"></div><script>tweet={"url":"https:\/\/x.com\/sonyatweetybird\/status\/2110045408512836031","author_name":"Sonya Huang \uD83D\uDC25","author_url":"https:\/\/x.com\/sonyatweetybird","html":"\u003Cblockquote class=\"twitter-tweet\" align=\"center\"\u003E\u003Cp lang=\"en\" dir=\"ltr\"\u003EDavid Silver is one of the all-time greats. He was the creator of AlphaGo, which changed the course of history by showing that neural nets could achieve superhuman performance for the first time.\u003Cbr\u003E\u003Cbr\u003EHe also has a unique intuition and knack for forecasting when things will happen in… \u003Ca href=\"https:\/\/t.co\/TdAn2NGhBE\"\u003Epic.twitter.com\/TdAn2NGhBE\u003C\/a\u003E\u003C\/p\u003E&mdash; Sonya Huang \uD83D\uDC25 (@sonyatweetybird) \u003Ca href=\"https:\/\/x.com\/sonyatweetybird\/status\/2110045408512836031?ref_src=twsrc%5Etfw\"\u003EOctober 13, 2026\u003C\/a\u003E\u003C\/blockquote\u003E\n\u003Cscript async src=\"https:\/\/platform.x.com\/widgets.js\" charset=\"utf-8\"\u003E\u003C\/script\u003E\n\n","width":550,"height":null,"type":"rich","cache_age":"3153600000","provider_name":"X","provider_url":"https:\/\/x.com","version":"1.0"};document.getElementById("tweet-70956").innerHTML = tweet["html"];</script><p></p>
 
 <aside class="notes">
 <p>David Silver led the DeepMind research behind AlphaGo, the first AI system to defeat a professional human Go player, and its successors, AlphaZero and MuZero. He is also a professor of computer science at University College London and a Fellow of the Royal Society. His work connects the neural-network methods introduced earlier in the course with the search methods introduced here. His <a href="https://www.davidsilver.uk/" class="external" data-icon="true">personal website</a> provides his current biography.</p>
@@ -387,7 +387,7 @@ Marcel Turcotte
 <p><strong>Viewing question:</strong> How can learned knowledge help decide which moves to explore and how to evaluate a position?</p>
 <p>In 1997, IBM’s Deep Blue defeated the reigning world chess champion, Garry Kasparov. It could evaluate 200 million chess positions per second, combining fast computation with selective search, move ordering, and carefully designed evaluation. In a <a href="https://www.kasparov.com/i-was-there-when-ai-mastered-chess-mit-technology-review-october-6-2022/" class="external" data-icon="true">later reflection</a>, Kasparov described it as being “as intelligent as your alarm clock.” This comment contrasts task-specific performance with general intelligence; it does not mean that Deep Blue lacked sophisticated search algorithms. See <a href="https://www.ibm.com/history/deep-blue" class="external" data-icon="true">IBM’s history</a> and <a href="https://cdn.aaai.org/Symposia/Spring/1999/SS-99-07/SS99-07-004.pdf" class="external" data-icon="true">the developers’ technical account</a>.</p>
 <p>The Nature video explains how learned knowledge can make Go search selective: a policy network suggests promising moves, and a value network estimates the quality of positions. Search combines these estimates with exploration of possible continuations. Later, AlphaZero learned through self-play and combined learned evaluation with MCTS. Kasparov remarked, “I can’t disguise my satisfaction that it plays with a very dynamic style, much like my own!” See <a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" class="external" data-icon="true">Google DeepMind’s AlphaZero article</a>.</p>
-<p>The key connection is that learning and search complement one another. This lecture establishes the vocabulary and baseline search methods; Lecture 22 examines MCTS in detail.</p>
+<p>The key connection is that learning and search complement one another. This lecture establishes the vocabulary and baseline search methods; Lecture 23 examines MCTS in detail.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -657,7 +657,7 @@ Marcel Turcotte
 </div></aside></section>
 <section id="example-8-puzzle" class="slide level2">
 <h2>Example: 8-Puzzle</h2>
-<div id="045a8e9f" class="cell" data-execution_count="1">
+<div id="045a8e9f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> random</span>
@@ -715,7 +715,7 @@ Marcel Turcotte
 </section>
 <section id="example-8-puzzle-1" class="slide level2">
 <h2>Example: 8-Puzzle</h2>
-<div id="e9442d72" class="cell" data-execution_count="2">
+<div id="e9442d72" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Generate initial solvable board</span></span>
@@ -753,7 +753,7 @@ Marcel Turcotte
 <li class="fragment"><p>What would constitute a <strong>solution</strong>?</p></li>
 <li class="fragment"><p>What should be the <strong>cost of an action</strong>?</p></li>
 </ul>
-<div id="00953a74" class="cell corner-image" data-execution_count="3">
+<div id="00953a74" class="cell corner-image" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
@@ -798,7 +798,7 @@ Marcel Turcotte
 </section>
 <section id="are-all-the-boards-solvable" class="slide level2 hide-code-toggle">
 <h2>Are all the boards solvable?</h2>
-<div id="4cf24e76" class="cell" data-execution_count="4">
+<div id="4cf24e76" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a>some_board <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>,</span>
@@ -843,7 +843,7 @@ Marcel Turcotte
 </section>
 <section id="count_even_odd_parity" class="slide level2">
 <h2><code>count_even_odd_parity</code></h2>
-<div id="72f5e91d" class="cell" data-execution_count="5">
+<div id="72f5e91d" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
@@ -866,7 +866,7 @@ Marcel Turcotte
 <span id="cb5-18"><a aria-label="18"></a>    <span class="cf">return</span> even_count, odd_count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="69b64d2f" class="cell" data-execution_count="6">
+<div id="69b64d2f" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>even, odd <span class="op">=</span> count_even_odd_parity()</span>
 <span id="cb6-2"><a aria-label="2"></a></span>
 <span id="cb6-3"><a aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"Even parity: </span><span class="sc">{</span>even<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -1003,7 +1003,7 @@ Odd parity: 181440</code></pre>
 </section>
 <section id="state-representation" class="slide level2 scrollable">
 <h2>State Representation</h2>
-<div id="3f4067fe" class="cell" data-execution_count="7">
+<div id="3f4067fe" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Plot both boards</span></span>
@@ -1028,7 +1028,7 @@ Odd parity: 181440</code></pre>
 </div>
 </div>
 </div>
-<div id="b91624c9" class="cell" data-execution_count="8">
+<div id="b91624c9" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a>initial_state_8 <span class="op">=</span> (<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>,</span>
 <span id="cb9-2"><a aria-label="2"></a>                   <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>,</span>
 <span id="cb9-3"><a aria-label="3"></a>                   <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">3</span>)</span>
@@ -1043,7 +1043,7 @@ Odd parity: 181440</code></pre>
 </div></aside></section>
 <section id="is_goal" class="slide level2">
 <h2><code>is_goal</code></h2>
-<div id="8e2c1f5d" class="cell" data-execution_count="9">
+<div id="8e2c1f5d" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="kw">def</span> is_goal(state, goal_state):</span>
 <span id="cb10-2"><a aria-label="2"></a>    <span class="co">"""Determines if a given state matches the goal state."""</span></span>
 <span id="cb10-3"><a aria-label="3"></a>    <span class="cf">return</span> state <span class="op">==</span> goal_state</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1054,7 +1054,7 @@ Odd parity: 181440</code></pre>
 </div></aside></section>
 <section id="expand" class="slide level2 smaller">
 <h2><code>expand</code></h2>
-<div id="dd968931" class="cell" data-execution_count="10">
+<div id="dd968931" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="kw">def</span> expand(state):</span>
 <span id="cb11-2"><a aria-label="2"></a>    <span class="co">"""Generates successor states by moving the blank tile in all possible directions."""</span></span>
 <span id="cb11-3"><a aria-label="3"></a>    size <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(state) <span class="op">**</span> <span class="fl">0.5</span>)  <span class="co"># Determine puzzle size (3 for 8-puzzle, 4 for 15-puzzle)</span></span>
@@ -1078,7 +1078,7 @@ Odd parity: 181440</code></pre>
 </section>
 <section id="expand-1" class="slide level2">
 <h2><code>expand</code></h2>
-<div id="de1ddebc" class="cell" data-execution_count="11">
+<div id="de1ddebc" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">2</span>))</span>
@@ -1101,7 +1101,7 @@ Odd parity: 181440</code></pre>
 </div>
 </div>
 </div>
-<div id="56c54b33" class="cell" data-execution_count="12">
+<div id="56c54b33" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a>expand(initial_state_8)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <pre><code>[(6, 4, 5, 8, 2, 7, 0, 1, 3),
@@ -1112,7 +1112,7 @@ Odd parity: 181440</code></pre>
 </section>
 <section id="is_empty" class="slide level2">
 <h2><code>is_empty</code></h2>
-<div id="0d60e155" class="cell" data-execution_count="13">
+<div id="0d60e155" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a><span class="kw">def</span> is_empty(frontier):</span>
 <span id="cb15-2"><a aria-label="2"></a>    <span class="co">"""Checks if the frontier is empty."""</span></span>
 <span id="cb15-3"><a aria-label="3"></a>    <span class="cf">return</span> <span class="bu">len</span>(frontier) <span class="op">==</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1138,7 +1138,7 @@ Odd parity: 181440</code></pre>
 </div></aside></section>
 <section id="print_solution" class="slide level2">
 <h2><code>print_solution</code></h2>
-<div id="c87dcff4" class="cell" data-execution_count="14">
+<div id="c87dcff4" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="kw">def</span> print_solution(solution):</span>
 <span id="cb16-2"><a aria-label="2"></a>    <span class="co">"""Prints the sequence of steps from the initial to the goal state."""</span></span>
 <span id="cb16-3"><a aria-label="3"></a>    size <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(solution[<span class="dv">0</span>]) <span class="op">**</span> <span class="fl">0.5</span>)</span>
@@ -1165,14 +1165,14 @@ Odd parity: 181440</code></pre>
 </section>
 <section id="breadth-first-search-1" class="slide level2">
 <h2>Breadth-first search</h2>
-<div id="267f8385" class="cell" data-execution_count="15">
+<div id="267f8385" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Breadth-first search (BFS)</strong> employs a <strong>queue</strong> to manage the frontier nodes, which are also known as the open list.</p>
 </section>
 <section id="breadth-first-search-2" class="slide level2 scrollable smaller">
 <h2>Breadth-first search</h2>
-<div id="069ab697" class="cell" data-execution_count="16">
+<div id="069ab697" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="kw">def</span> bfs(initial_state, goal_state):</span>
 <span id="cb18-2"><a aria-label="2"></a></span>
 <span id="cb18-3"><a aria-label="3"></a>    frontier <span class="op">=</span> deque()  <span class="co"># Initialize the queue for BFS</span></span>
@@ -1218,7 +1218,7 @@ Odd parity: 181440</code></pre>
 </div></aside></section>
 <section id="simple-case" class="slide level2 scrollable smaller">
 <h2>Simple Case</h2>
-<div id="3d07b4ba" class="cell" data-execution_count="17">
+<div id="3d07b4ba" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">2</span>))</span>
@@ -1249,7 +1249,7 @@ Odd parity: 181440</code></pre>
 </div>
 </div>
 </div>
-<div id="48e546a3" class="cell" data-execution_count="18">
+<div id="48e546a3" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a>initial_state_8 <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>,</span>
 <span id="cb21-2"><a aria-label="2"></a>                   <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">6</span>,</span>
 <span id="cb21-3"><a aria-label="3"></a>                   <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">8</span>)</span>
@@ -1270,7 +1270,7 @@ Odd parity: 181440</code></pre>
 </section>
 <section id="challenging-case" class="slide level2 scrollable smaller">
 <h2>Challenging Case</h2>
-<div id="a34e2f80" class="cell" data-execution_count="19">
+<div id="a34e2f80" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a>initial_state_8 <span class="op">=</span> (<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>,</span>
 <span id="cb24-2"><a aria-label="2"></a>                   <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>,</span>
 <span id="cb24-3"><a aria-label="3"></a>                   <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">3</span>)</span>
@@ -1442,7 +1442,7 @@ Step 25:
 </section>
 <section id="depth-first-search-1" class="slide level2 scrollable smaller">
 <h2>Depth-First Search</h2>
-<div id="f6b600f1" class="cell" data-execution_count="20">
+<div id="f6b600f1" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-label="1"></a><span class="kw">def</span> dfs(initial_state, goal_state):</span>
 <span id="cb26-2"><a aria-label="2"></a></span>
 <span id="cb26-3"><a aria-label="3"></a>    frontier <span class="op">=</span> [(initial_state, [])]  <span class="co"># A node: (state, preceding states)</span></span>
@@ -1507,7 +1507,7 @@ Step 25:
 </section>
 <section id="simple-case-1" class="slide level2 scrollable smaller">
 <h2>Simple Case</h2>
-<div id="fe081c60" class="cell" data-execution_count="21">
+<div id="fe081c60" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">2</span>))</span>
@@ -1538,7 +1538,7 @@ Step 25:
 </div>
 </div>
 </div>
-<div id="40e1218f" class="cell" data-execution_count="22">
+<div id="40e1218f" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a>initial_state_8 <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>,</span>
 <span id="cb29-2"><a aria-label="2"></a>                   <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">6</span>,</span>
 <span id="cb29-3"><a aria-label="3"></a>                   <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">8</span>)</span>
@@ -1559,7 +1559,7 @@ Step 25:
 </section>
 <section id="challenging-case-1" class="slide level2 scrollable smaller">
 <h2>Challenging Case</h2>
-<div id="6cbe8cd0" class="cell" data-execution_count="23">
+<div id="6cbe8cd0" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-label="1"></a>initial_state_8 <span class="op">=</span> (<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>,</span>
 <span id="cb32-2"><a aria-label="2"></a>                   <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>,</span>
 <span id="cb32-3"><a aria-label="3"></a>                   <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">3</span>)</span>
