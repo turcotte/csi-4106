@@ -6,7 +6,7 @@ Marcel Turcotte
 
 Published
 
-November 22, 2026
+November 28, 2026
 
 This page contains an outline of the topics, content, and assignments for the semester.
 
@@ -43,6 +43,6 @@ Note that this schedule will be updated as the semester progresses, with all cha
 | Nov. 25 | [Population-Based Metaheuristics](lectures/20/index.llms.md) | [](lectures/20/slides.llms.md) [](lectures/20/slides.pdf) | \- | \- |
 | Nov. 30 | [Genetic Algorithms: Representations and Experiments](lectures/21/index.llms.md) | [](lectures/21/slides.llms.md) [](lectures/21/slides.pdf) | \- | \- |
 | Dec. 2 | [Adversarial Search](lectures/22/index.llms.md) | [](lectures/22/slides.llms.md) [](lectures/22/slides.pdf) | \- | \- |
-| Dec. 7 | [Monte Carlo Tree Search](lectures/23/index.llms.md) | [](lectures/23/slides.llms.md) [](lectures/23/slides.pdf) | \- | \- |
-| Dec. 9 | [Monte Carlo Tree Search (continued)](lectures/23/index.llms.md) | [](lectures/23/slides.llms.md) [](lectures/23/slides.pdf) | \- | \- |
+| Dec. 7 | [Monte Carlo Tree Search: Sampling and Guided Exploration](lectures/23/index.llms.md) | [](lectures/23/slides.llms.md) [](lectures/23/slides.pdf) | \- | \- |
+| Dec. 9 | [Monte Carlo Tree Search: Implementation and Experiments](lectures/24/index.llms.md) | [](lectures/24/slides.llms.md) [](lectures/24/slides.pdf) | \- | \- |
 | Dec. 9 | \- | \- | A4: Search | \- |

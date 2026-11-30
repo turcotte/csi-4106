@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Neuro-Symbolic – CSI 4106 - Fall 2026</title>
+<title>Monte Carlo Tree Search: Implementation and Experiments – CSI 4106 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -78,7 +97,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Neuro-Symbolic – CSI 4106 - Fall 2026">
+<meta property="og:title" content="Monte Carlo Tree Search: Implementation and Experiments – CSI 4106 - Fall 2026">
 <meta property="og:description" content="CSI 4106 Introduction to Artificial Intelligence">
 <meta property="og:site_name" content="CSI 4106 - Fall 2026">
 </head>
@@ -405,7 +424,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
   <li><a href="#participate" id="toc-participate" class="nav-link" data-scroll-target="#participate">Participate</a></li>
   <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
-  <li><a href="#perform" id="toc-perform" class="nav-link" data-scroll-target="#perform">Perform</a></li>
+  <li><a href="#assignment-4" id="toc-assignment-4" class="nav-link" data-scroll-target="#assignment-4">Assignment 4</a></li>
+  <li><a href="#course-closing" id="toc-course-closing" class="nav-link" data-scroll-target="#course-closing">Course closing</a></li>
   </ul>
 </nav>
     </div>
@@ -415,7 +435,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Neuro-Symbolic</h1>
+<h1 class="title">Monte Carlo Tree Search: Implementation and Experiments</h1>
 <p class="subtitle lead">CSI 4106 Introduction to Artificial Intelligence</p>
 </div>
 
@@ -443,12 +463,16 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Due dates: TBA</p>
+<p><strong>Deadline:</strong> Assignment 4 must be submitted individually by December 9, 2026, at 11 PM. Consult the posted assignment description and access instructions on Brightspace.</p>
 </div>
 </div>
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
-<p>Suggested readings will be inserted here.</p>
+<ul>
+<li>Review <a href="../../lectures/23/index.html">Lecture 23</a>: the four MCTS stages, reward perspectives, UCT, and final move selection.</li>
+<li>Review the <a href="../22/slides.html#/framework-example">Lecture 22 game framework</a>.</li>
+<li><span class="citation" data-cites="Russell:2020aa">Russell and Norvig (<a href="#ref-Russell:2020aa" role="doc-biblioref">2020</a>)</span>, pages 161-164.</li>
+</ul>
 </section>
 <section id="participate" class="level2">
 <h2 class="anchored" data-anchor-id="participate">Participate</h2>
@@ -458,16 +482,33 @@ Important
 </section>
 <section id="practice" class="level2">
 <h2 class="anchored" data-anchor-id="practice">Practice</h2>
-<p>Suggested exercises will be inserted here.</p>
+<ul>
+<li>Connect selection, expansion, rollout, and backup to the four methods in the supplied implementation.</li>
+<li>Update visit counts and accumulated returns along a stored path after an X win, an O win, or a draw.</li>
+<li>Predict how simulation budget and the exploration constant change the root’s visit allocation.</li>
+<li>Compare MCTS against Random and Minimax in both roles. Separate stochastic observations from minimax guarantees.</li>
+<li>Compare fresh search with retained search statistics using the supplied examples.</li>
+<li>Explain which information persistent search can reuse across moves and games, and distinguish new computation from accumulated statistics.</li>
+<li>Explore the search-tree diagrams, exploration settings, simulation budgets, and match comparisons in the Implementation section. Use the appendix for further reading.</li>
+</ul>
 </section>
-<section id="perform" class="level2">
-<h2 class="anchored" data-anchor-id="perform">Perform</h2>
-<p>Reminders for assignments to be inserted here.</p>
+<section id="assignment-4" class="level2">
+<h2 class="anchored" data-anchor-id="assignment-4">Assignment 4</h2>
+<p>The posted assignment concerns simulated annealing and genetic algorithms for the travelling salesman problem. These MCTS experiments reinforce controlled comparisons, seeds, and computational budgets; they introduce no additional assignment requirements.</p>
+</section>
+<section id="course-closing" class="level2">
+<h2 class="anchored" data-anchor-id="course-closing">Course closing</h2>
+<p>Consult the course website and Brightspace for final-examination information.</p>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Russell:2020aa" class="csl-entry" role="listitem">
+Russell, Stuart, and Peter Norvig. 2020. <em>Artificial Intelligence: <span>A</span> Modern Approach</em>. 4th ed. Pearson. <a href="http://aima.cs.berkeley.edu/">http://aima.cs.berkeley.edu/</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

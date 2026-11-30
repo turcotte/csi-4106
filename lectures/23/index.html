@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Monte Carlo Tree Search – CSI 4106 - Fall 2026</title>
+<title>Monte Carlo Tree Search: Sampling and Guided Exploration – CSI 4106 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -97,7 +97,7 @@ div.csl-indent {
 }</script>
 
 
-<meta property="og:title" content="Monte Carlo Tree Search – CSI 4106 - Fall 2026">
+<meta property="og:title" content="Monte Carlo Tree Search: Sampling and Guided Exploration – CSI 4106 - Fall 2026">
 <meta property="og:description" content="CSI 4106 Introduction to Artificial Intelligence">
 <meta property="og:site_name" content="CSI 4106 - Fall 2026">
 </head>
@@ -423,6 +423,8 @@ div.csl-indent {
   <ul>
   <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
   <li><a href="#participate" id="toc-participate" class="nav-link" data-scroll-target="#participate">Participate</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
+  <li><a href="#next-lecture" id="toc-next-lecture" class="nav-link" data-scroll-target="#next-lecture">Next lecture</a></li>
   </ul>
 </nav>
     </div>
@@ -432,7 +434,7 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Monte Carlo Tree Search</h1>
+<h1 class="title">Monte Carlo Tree Search: Sampling and Guided Exploration</h1>
 <p class="subtitle lead">CSI 4106 Introduction to Artificial Intelligence</p>
 </div>
 
@@ -461,7 +463,7 @@ Important
 </div>
 <div class="callout-body-container callout-body">
 <p>For detailed information regarding the <strong>evaluation of CSI 4106</strong>, please refer to the <a href="../../course-eval">course evaluation</a> webpage. The evaluation period for the Fall term is scheduled from <strong>November 23 to December 4, 2026</strong>.</p>
-<p><strong>Deadline</strong>: Assignment 4 must be submitted no later than December 9, 2025, at 11 PM. Please refer to the assignment description available on Brightspace.</p>
+<p><strong>Deadline:</strong> Assignment 4 must be submitted individually by December 9, 2026, at 11 PM. Consult the posted assignment description and access instructions on Brightspace.</p>
 </div>
 </div>
 <section id="prepare" class="level2">
@@ -475,6 +477,22 @@ Important
 <ul>
 <li><a href="slides.html">slides</a> (<a href="slides.pdf">PDF</a>, <a href="slides.ipynb" download="csi4106_slides-23.ipynb">Jupyter Notebook</a>)</li>
 </ul>
+</section>
+<section id="practice" class="level2">
+<h2 class="anchored" data-anchor-id="practice">Practice</h2>
+<ul>
+<li>Distinguish the tree policy, the rollout policy, and a position’s value.</li>
+<li>Predict which child receives the next simulation, then update the visit counts and accumulated returns along the visited path.</li>
+<li>Explain how increasing a child’s visit count differs from increasing its parent’s visit count in the UCT exploration term.</li>
+<li>Distinguish selecting a child during search from choosing the move to play after the budget expires.</li>
+<li>Explain why a current average return is an estimate rather than a minimax guarantee.</li>
+<li>Discuss how rollout noise and a fixed simulation budget can favour different exploration constants.</li>
+<li>Use the appendix for the detailed reward-scale discussion, the simulated-annealing analogy and temperature-calibration example, and numerical-integration examples.</li>
+</ul>
+</section>
+<section id="next-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="next-lecture">Next lecture</h2>
+<p><a href="../../lectures/24/index.html">Lecture 24</a> connects the four stages to an implementation, controlled experiments, and persistent search statistics.</p>
 
 
 
