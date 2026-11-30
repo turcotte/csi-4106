@@ -8,9 +8,9 @@ Marcel Turcotte
 
 Published
 
-November 11, 2026
+November 30, 2026
 
-**This material will not appear on course tests.**
+**This material will not appear on course evaluations.**
 
 How much of a play could a network learn by predicting its next character? We compare a feedforward network and a one-dimensional convolutional network (CNN) on continuous text and look for spelling, dialogue layout, and coherence. The experiment connects Lecture 14’s cross-entropy with Lecture 15’s convolution.
 
@@ -204,22 +204,22 @@ mlp_history = train_model(mlp)
 
     Epoch 1/12
 
-    /Users/turcotte/GoogleDrive/30_Areas/Teaching/CSI4106/quarto/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+    /Users/turcotte/.virtualenvs/csi4106/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
       self.data_adapter = data_adapters.get_data_adapter(
 
     3486/3486 - 8s - 2ms/step - loss: 1.9955 - val_loss: 1.9192
     Epoch 2/12
-    3486/3486 - 7s - 2ms/step - loss: 1.7225 - val_loss: 1.8559
+    3486/3486 - 8s - 2ms/step - loss: 1.7225 - val_loss: 1.8559
     Epoch 3/12
-    3486/3486 - 7s - 2ms/step - loss: 1.6448 - val_loss: 1.8459
+    3486/3486 - 8s - 2ms/step - loss: 1.6448 - val_loss: 1.8459
     Epoch 4/12
-    3486/3486 - 7s - 2ms/step - loss: 1.6014 - val_loss: 1.8358
+    3486/3486 - 8s - 2ms/step - loss: 1.6014 - val_loss: 1.8358
     Epoch 5/12
     3486/3486 - 8s - 2ms/step - loss: 1.5716 - val_loss: 1.8527
     Epoch 6/12
     3486/3486 - 8s - 2ms/step - loss: 1.5501 - val_loss: 1.8553
     Epoch 7/12
-    3486/3486 - 7s - 2ms/step - loss: 1.5329 - val_loss: 1.8572
+    3486/3486 - 8s - 2ms/step - loss: 1.5329 - val_loss: 1.8572
     Epoch 8/12
     3486/3486 - 8s - 2ms/step - loss: 1.5195 - val_loss: 1.8633
     Epoch 9/12
@@ -227,10 +227,10 @@ mlp_history = train_model(mlp)
     Epoch 10/12
     3486/3486 - 8s - 2ms/step - loss: 1.4976 - val_loss: 1.8811
     Epoch 11/12
-    3486/3486 - 8s - 2ms/step - loss: 1.4891 - val_loss: 1.8904
+    3486/3486 - 11s - 3ms/step - loss: 1.4891 - val_loss: 1.8904
     Epoch 12/12
     3486/3486 - 8s - 2ms/step - loss: 1.4817 - val_loss: 1.8932
-    feedforward: 274,753 parameters, 90.6 s training
+    feedforward: 274,753 parameters, 100.8 s training
 
 ## A convolutional next-character classifier
 
@@ -250,30 +250,30 @@ cnn_history = train_model(cnn)
 ```
 
     Epoch 1/12
-    3486/3486 - 14s - 4ms/step - loss: 1.9632 - val_loss: 1.8902
+    3486/3486 - 16s - 5ms/step - loss: 1.9632 - val_loss: 1.8902
     Epoch 2/12
-    3486/3486 - 14s - 4ms/step - loss: 1.7196 - val_loss: 1.8357
+    3486/3486 - 15s - 4ms/step - loss: 1.7196 - val_loss: 1.8357
     Epoch 3/12
-    3486/3486 - 14s - 4ms/step - loss: 1.6602 - val_loss: 1.8236
+    3486/3486 - 15s - 4ms/step - loss: 1.6602 - val_loss: 1.8236
     Epoch 4/12
-    3486/3486 - 14s - 4ms/step - loss: 1.6267 - val_loss: 1.8192
+    3486/3486 - 15s - 4ms/step - loss: 1.6267 - val_loss: 1.8192
     Epoch 5/12
     3486/3486 - 14s - 4ms/step - loss: 1.6028 - val_loss: 1.8192
     Epoch 6/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5857 - val_loss: 1.8176
+    3486/3486 - 15s - 4ms/step - loss: 1.5857 - val_loss: 1.8176
     Epoch 7/12
     3486/3486 - 14s - 4ms/step - loss: 1.5726 - val_loss: 1.8238
     Epoch 8/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5612 - val_loss: 1.8206
+    3486/3486 - 15s - 4ms/step - loss: 1.5612 - val_loss: 1.8206
     Epoch 9/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5516 - val_loss: 1.8274
+    3486/3486 - 15s - 4ms/step - loss: 1.5516 - val_loss: 1.8274
     Epoch 10/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5444 - val_loss: 1.8349
+    3486/3486 - 15s - 4ms/step - loss: 1.5444 - val_loss: 1.8349
     Epoch 11/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5375 - val_loss: 1.8402
+    3486/3486 - 15s - 4ms/step - loss: 1.5375 - val_loss: 1.8402
     Epoch 12/12
-    3486/3486 - 14s - 4ms/step - loss: 1.5314 - val_loss: 1.8372
-    convolutional: 266,817 parameters, 169.5 s training
+    3486/3486 - 15s - 4ms/step - loss: 1.5314 - val_loss: 1.8372
+    convolutional: 266,817 parameters, 179.8 s training
 
 ## Compare three continuations
 

@@ -8,9 +8,9 @@ Marcel Turcotte
 
 Published
 
-November 11, 2026
+November 30, 2026
 
-**This material will not appear on course tests.**
+**This material will not appear on course evaluations.**
 
 How could a classifier invent a name? Train it to predict the next character, sample from its prediction, and use that character to make the next prediction.
 

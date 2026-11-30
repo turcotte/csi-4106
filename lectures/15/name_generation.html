@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Marcel Turcotte">
-<meta name="dcterms.date" content="2026-11-11">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>From next-character prediction to name generation (optional) – CSI 4106 - Fall 2026</title>
 <style>
@@ -477,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 11, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -489,7 +489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>This material will not appear on course tests.</strong></p>
+<p><strong>This material will not appear on course evaluations.</strong></p>
 <p>How could a classifier invent a name? Train it to predict the next character, sample from its prediction, and use that character to make the next prediction.</p>
 <p>Students often ask whether CSI 4106 covers large language models (LLMs). Studying language models in depth draws on representation learning, word embeddings, recurrent neural networks, transformers, pretraining, and fine-tuning. These notebooks use the feedforward and convolutional networks from Lectures 14 and 15 to illustrate <strong>self-supervised learning</strong> and <strong>autoregressive generation</strong>, two ideas behind LLMs.</p>
 <p>The second notebook applies the same approach to passages from Shakespeare. <a href="https://turcotte.xyz/teaching/csi-4106/lectures/15/shakespeare_generation.html">Tiny Shakespeare notebook</a></p>
@@ -531,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="prepare-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-the-data">Prepare the data</h2>
 <p>Run from a fresh kernel with NumPy, Matplotlib, and TensorFlow with Keras. The setup loads distinct spellings from a list drawn from 2018 US Social Security Administration data. It uses the bundled file or downloads the pinned copy. We split whole names before building contexts so all examples from each name stay together. <a href="https://github.com/karpathy/makemore" class="external" data-icon="true">makemore dataset</a></p>
-<div id="0a38889d" class="cell" data-execution_count="1">
+<div id="82961459" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show setup and data loading</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -585,7 +585,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 </div>
 </div>
 <p>The model uses eight characters of context. Each character has an integer ID and a one-hot vector, with one entry set to 1. The input shape <code>(8, 27)</code> gives eight positions and 27 channels for the letters and <code>.</code>. The target is the ID of the following character.</p>
-<div id="0988712c" class="cell" data-execution_count="2">
+<div id="590abbf9" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>vocabulary <span class="op">=</span> <span class="st">".abcdefghijklmnopqrstuvwxyz"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>VOCAB_SIZE <span class="op">=</span> <span class="bu">len</span>(vocabulary)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>char_to_id <span class="op">=</span> {char: index <span class="cf">for</span> index, char <span class="kw">in</span> <span class="bu">enumerate</span>(vocabulary)}</span>
@@ -620,7 +620,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 <h2 class="anchored" data-anchor-id="predict-the-next-character">Predict the next character</h2>
 <p>The feedforward model flattens the context, applies a ReLU layer, and returns a logit for each possible next character. Cross-entropy rewards the model for assigning high probability to the observed next character. The targets are integer IDs and Keras receives the logits directly.</p>
 <p>An influential neural language model used a fixed number of preceding words and learned word vectors jointly with its prediction network. Here we apply that fixed-context idea to one-hot characters. <a href="https://www.jmlr.org/papers/v3/bengio03a.html" class="external" data-icon="true">Bengio, Ducharme, Vincent, and Jauvin (2003)</a></p>
-<div id="c26b22af" class="cell" data-execution_count="3">
+<div id="8d53c5dd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mlp <span class="op">=</span> keras.Sequential([</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    keras.layers.Input(shape<span class="op">=</span>(CONTEXT_LENGTH, VOCAB_SIZE)),</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    keras.layers.Flatten(),</span>
@@ -645,7 +645,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 </div>
 </div>
 <p>Which character might come after <code>mar</code>? Softmax turns the scores into a probability distribution. The <code>end</code> bar represents the boundary symbol.</p>
-<div id="e2c864bc" class="cell" data-execution_count="4">
+<div id="9ceddb8f" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> next_probabilities(model, prefix, temperature<span class="op">=</span><span class="fl">1.0</span>):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    context <span class="op">=</span> [BOUNDARY] <span class="op">*</span> CONTEXT_LENGTH <span class="op">+</span> [char_to_id[char] <span class="cf">for</span> char <span class="kw">in</span> prefix]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    context <span class="op">=</span> np.array([context[<span class="op">-</span>CONTEXT_LENGTH:]], dtype<span class="op">=</span><span class="st">"int32"</span>)</span>
@@ -653,7 +653,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    probabilities <span class="op">=</span> keras.ops.softmax(logits <span class="op">/</span> temperature, axis<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> keras.ops.convert_to_numpy(probabilities)[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="d35fcbb6" class="cell" data-execution_count="5">
+<div id="567daef2" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show probability plot code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"mar"</span></span>
@@ -678,7 +678,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 <section id="sample-a-name" class="level2">
 <h2 class="anchored" data-anchor-id="sample-a-name">Sample a name</h2>
 <p>During training, the context comes from the data. During generation, append a sampled character and use the most recent eight characters to predict again. This feedback loop is <strong>autoregressive generation</strong>. Each name ends when we sample <code>.</code> or reach the limit on new characters.</p>
-<div id="31d31d59" class="cell" data-execution_count="6">
+<div id="db626f4e" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_name(model, rng, prefix, temperature<span class="op">=</span><span class="fl">1.0</span>, max_new_characters<span class="op">=</span><span class="dv">24</span>):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> prefix</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(max_new_characters):</span>
@@ -703,7 +703,7 @@ Whole-name split: 23,595 training, 2,949 validation, 2,950 test</code></pre>
 <section id="add-a-one-dimensional-convolution" class="level2">
 <h2 class="anchored" data-anchor-id="add-a-one-dimensional-convolution">Add a one-dimensional convolution</h2>
 <p>A width-three filter looks for patterns in neighboring characters and reuses its weights across the context. The convolution turns <code>(8, 27)</code> into <code>(6, 32)</code>. Flattening keeps the positions of the filter responses available to the Dense layers. Both models train for twelve epochs on the same examples.</p>
-<div id="3af10735" class="cell" data-execution_count="7">
+<div id="6c7b4c84" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>keras.utils.set_random_seed(SEED)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cnn <span class="op">=</span> keras.Sequential([</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    keras.layers.Input(shape<span class="op">=</span>(CONTEXT_LENGTH, VOCAB_SIZE)),</span>
@@ -724,7 +724,7 @@ convolutional: marrish, marylyn, mariyah, marchar, marquovi, maria</code></pre>
 <section id="try-a-different-sampling-temperature" class="level2">
 <h2 class="anchored" data-anchor-id="try-a-different-sampling-temperature">Try a different sampling temperature</h2>
 <p>The preceding samples use temperature 1. A lower temperature concentrates probability on the leading choices, while a higher one spreads it out. Which setting produces more varied continuations of <code>mar</code>?</p>
-<div id="c96f4355" class="cell" data-execution_count="8">
+<div id="8e17facd" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> temperature <span class="kw">in</span> (<span class="fl">0.6</span>, <span class="fl">1.4</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Temperature </span><span class="sc">{</span>temperature<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    show_samples(mlp, prompt, temperature<span class="op">=</span>temperature)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -739,7 +739,7 @@ feedforward: marshos, marynn, marietti, marelas, marrhyni, marj</code></pre>
 <section id="compare-held-out-predictions" class="level2">
 <h2 class="anchored" data-anchor-id="compare-held-out-predictions">Compare held-out predictions</h2>
 <p>The table reports cross-entropy in nats per target on the same held-out names for both networks. Lower is better. The bigram reference predicts the next character from counts of what follows the previous character in training.</p>
-<div id="0e35eed0" class="cell" data-execution_count="9">
+<div id="99a96ac0" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Show final evaluation code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>bigram_counts <span class="op">=</span> np.ones((VOCAB_SIZE, VOCAB_SIZE))</span>
