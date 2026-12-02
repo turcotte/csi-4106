@@ -17713,8 +17713,8 @@
     "objectID": "lectures/22/slides.html#compare-the-predictions-with-seeded-runs",
     "href": "lectures/22/slides.html#compare-the-predictions-with-seeded-runs",
     "title": "Adversarial Search",
-    "section": "Compare the Predictions with Seeded Runs",
-    "text": "Compare the Predictions with Seeded Runs\n\n\nRun the three outcome comparisons\ngame = TicTacToe()\noutcome_cases = [\n    (\"Minimax\", \"Random\", MinimaxSolver(), RandomSolver(7), 1000),\n    (\"Random\", \"Minimax\", RandomSolver(7), MinimaxSolver(), 1000),\n    (\"Minimax\", \"Minimax\", MinimaxSolver(), MinimaxSolver(), 1),\n]\noutcome_rows = []\nfor x_name, o_name, solver_x, solver_o, games in outcome_cases:\n    result = evaluate_solvers(game, solver_x, solver_o, num_games=games)\n    outcome_rows.append({\"X\": x_name, \"O\": o_name, \"Games\": games, **result})\nprint(pd.DataFrame(outcome_rows).to_string(index=False))\n\n\n      X       O  Games  X_wins  O_wins  draws\nMinimax  Random   1000     998       0      2\n Random Minimax   1000       0     793    207\nMinimax Minimax      1       0       0      1\n\n\n\nThe two random-opponent comparisons each use 1,000 games with seed 7. A seed makes a run reproducible; it does not establish a universal win rate. One game is sufficient to display the deterministic minimax-versus-minimax outcome for these tie-breaking rules. Repeating that identical game 1,000 times would add no evidence about variability. The impossible losses follow from exact game analysis, rather than from the absence of a loss in a finite sample."
+    "section": "Minimax (X) vs Random (O)",
+    "text": "Minimax (X) vs Random (O)\nWhat outcomes do you predict over 1,000 games?\n\n\n\nRun Minimax as X against Random as O\ngame = TicTacToe()\nresult = evaluate_solvers(game, MinimaxSolver(), RandomSolver(7), num_games=1000)\nprint(pd.DataFrame([\n    {\"X\": \"Minimax\", \"O\": \"Random\", \"Games\": 1000, **result}\n]).to_string(index=False))\n\n\n      X      O  Games  X_wins  O_wins  draws\nMinimax Random   1000     998       0      2\n\n\n\n\nWhat do you predict if we reverse the roles: Random (X) vs Minimax (O)? Will every game end in a draw?\n\nMinimax plays X against a random opponent over 1,000 games with seed 7. From the empty board, minimax can win or draw but cannot lose. A seed makes a run reproducible; it does not establish a universal win rate. The impossible losses follow from exact game analysis, rather than from the absence of a loss in a finite sample."
   },
   {
     "objectID": "lectures/22/slides.html#what-have-we-guaranteed",
@@ -17896,7 +17896,7 @@
     "href": "lectures/22/slides.html#timing-one-fixed-position",
     "title": "Adversarial Search",
     "section": "Timing One Fixed Position",
-    "text": "Timing One Fixed Position\n\n\nCompare uncached, cold-cache, and warm-cache calls\nimport time\n\ntiming_game = TicTacToe()\ntiming_state = np.array([\n    [\"X\", \"O\", \"X\"],\n    [\" \", \"O\", \" \"],\n    [\" \", \"X\", \" \"],\n])\ncached_solver = MinimaxSolver()\ntiming_rows = []\nfor label, solver in [\n    (\"Uncached\", MinimaxSolverV1()),\n    (\"Cached: first call\", cached_solver),\n    (\"Cached: repeated call\", cached_solver),\n]:\n    start = time.perf_counter()\n    move = solver.select_move(timing_game, timing_state, \"O\")\n    timing_rows.append({\n        \"Search\": label, \"Move\": move,\n        \"Seconds\": time.perf_counter() - start,\n    })\nprint(pd.DataFrame(timing_rows).to_string(index=False))\n\n\n               Search   Move  Seconds\n             Uncached (1, 0) 0.001852\n   Cached: first call (1, 0) 0.002616\nCached: repeated call (1, 0) 0.000003\n\n\n\nThe same nonterminal position, player, evaluation, and legal-move order are used in every call. The first cached call performs analysis; the repeated call can reuse it. These single timings illustrate cache reuse, not a reliable runtime ranking across machines or problem sizes. The position contains only four empty squares so the self-study example remains inexpensive to execute."
+    "text": "Timing One Fixed Position\n\n\nCompare uncached, cold-cache, and warm-cache calls\nimport time\n\ntiming_game = TicTacToe()\ntiming_state = np.array([\n    [\"X\", \"O\", \"X\"],\n    [\" \", \"O\", \" \"],\n    [\" \", \"X\", \" \"],\n])\ncached_solver = MinimaxSolver()\ntiming_rows = []\nfor label, solver in [\n    (\"Uncached\", MinimaxSolverV1()),\n    (\"Cached: first call\", cached_solver),\n    (\"Cached: repeated call\", cached_solver),\n]:\n    start = time.perf_counter()\n    move = solver.select_move(timing_game, timing_state, \"O\")\n    timing_rows.append({\n        \"Search\": label, \"Move\": move,\n        \"Seconds\": time.perf_counter() - start,\n    })\nprint(pd.DataFrame(timing_rows).to_string(index=False))\n\n\n               Search   Move  Seconds\n             Uncached (1, 0) 0.001782\n   Cached: first call (1, 0) 0.002613\nCached: repeated call (1, 0) 0.000003\n\n\n\nThe same nonterminal position, player, evaluation, and legal-move order are used in every call. The first cached call performs analysis; the repeated call can reuse it. These single timings illustrate cache reuse, not a reliable runtime ranking across machines or problem sizes. The position contains only four empty squares so the self-study example remains inexpensive to execute."
   },
   {
     "objectID": "lectures/22/slides.html#changing-the-order-of-legal-moves",
@@ -19262,5 +19262,33 @@
     "title": "Monte Carlo Tree Search: Implementation and Experiments",
     "section": "Predict the Backup",
     "text": "Predict the Backup\nThe visited stored path is X root → O child → X leaf; each label names the player to move.\nN counts visits; W sums returns from that player’s perspective. Before this simulation, (N,W) is root (6,2), child (4,-2), and leaf (2,0).\nThe rollout ends in an O win. What are the updated (N,W) values? What if it ends in a draw instead? Start each alternative from the same before-values.\n\n\n\n\nStored node\nAfter an O win\nAfter a draw\n\n\n\n\nX root\n(7,1)\n(7,2)\n\n\nO child\n(5,-1)\n(5,-2)\n\n\nX leaf\n(3,-1)\n(3,0)\n\n\n\n\nEvery stored node on this visited path receives one additional visit. For an O win, the terminal return is -1 from X’s perspective: X-to-move nodes add -1 to W, while the O-to-move node adds +1. For a draw, every node adds 0 to W; the visit counts still increase. The draw column is an alternative starting from the original values, not another update after the O win.\nThe rollout’s intermediate states beyond this stored path remain temporary; they are not all inserted as tree nodes."
+  },
+  {
+    "objectID": "lectures/22/slides.html#random-x-vs-minimax-o",
+    "href": "lectures/22/slides.html#random-x-vs-minimax-o",
+    "title": "Adversarial Search",
+    "section": "Random (X) vs Minimax (O)",
+    "text": "Random (X) vs Minimax (O)\nWith the roles reversed, what outcomes do you predict over 1,000 games?\n\n\n\nRun Random as X against Minimax as O\ngame = TicTacToe()\nresult = evaluate_solvers(game, RandomSolver(7), MinimaxSolver(), num_games=1000)\nprint(pd.DataFrame([\n    {\"X\": \"Random\", \"O\": \"Minimax\", \"Games\": 1000, **result}\n]).to_string(index=False))\n\n\n     X       O  Games  X_wins  O_wins  draws\nRandom Minimax   1000       0     793    207\n\n\n\nThe roles are reversed: minimax plays O over 1,000 games, with a new random opponent initialized with seed 7. Minimax can win or draw but cannot lose from the empty board, even when it plays second. The empirical win and draw counts can differ from the preceding comparison. The guarantee concerns avoiding defeat, not a particular win rate."
+  },
+  {
+    "objectID": "lectures/22/slides.html#minimax-x-vs-minimax-o",
+    "href": "lectures/22/slides.html#minimax-x-vs-minimax-o",
+    "title": "Adversarial Search",
+    "section": "Minimax (X) vs Minimax (O)",
+    "text": "Minimax (X) vs Minimax (O)\nWhat do you predict over 1,000 games? Will they all end in a draw?\n\n\n\nRun Minimax against Minimax\ngame = TicTacToe()\nresult = evaluate_solvers(game, MinimaxSolver(), MinimaxSolver(), num_games=1000)\nprint(pd.DataFrame([\n    {\"X\": \"Minimax\", \"O\": \"Minimax\", \"Games\": 1000, **result}\n]).to_string(index=False))\n\n\n      X       O  Games  X_wins  O_wins  draws\nMinimax Minimax   1000       0       0   1000\n\n\n\nBoth solvers play optimally, so all 1,000 games end in a draw from the empty board.\nOur implementation is deterministic. When several moves have the same optimal value, the strict comparison in _minimax retains the first one in the legal-move order. Starting from the same empty board, the two solvers therefore repeat exactly the same game 1,000 times. These repetitions illustrate the result but provide no evidence about variability.\nA more realistic player would choose randomly among equally optimal moves. This tie-breaking can produce different game sequences while preserving minimax’s guarantee. If both players remain optimal, every game from the empty board still ends in a draw. The guarantee follows from exact game analysis."
+  },
+  {
+    "objectID": "lectures/22/slides.html#exercise",
+    "href": "lectures/22/slides.html#exercise",
+    "title": "Adversarial Search",
+    "section": "Exercise",
+    "text": "Exercise"
+  },
+  {
+    "objectID": "lectures/22/slides.html#exercise-1",
+    "href": "lectures/22/slides.html#exercise-1",
+    "title": "Adversarial Search",
+    "section": "Exercise",
+    "text": "Exercise"
   }
 ]

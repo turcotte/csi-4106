@@ -254,7 +254,7 @@ Marcel Turcotte
 </div>
 </div>
 
-  <p class="date">Version: Nov 28, 2026 13:19</p>
+  <p class="date">Version: Dec 1, 2026 19:10</p>
 </section>
 <section>
 <section id="preamble" class="title-slide slide level1 center">
@@ -276,7 +276,7 @@ Marcel Turcotte
 <h2>Adversarial Search</h2>
 <p>This lecture examines <strong>competitive environments</strong> where multiple agents have conflicting objectives, resulting in <strong>adversarial search problems</strong>.</p>
 </section>
-<section id="learning-objectives" class="slide level2">
+<section id="learning-objectives" class="slide level2 smaller">
 <h2>Learning objectives</h2>
 <ul>
 <li><strong>Identify</strong> the assumptions and utility convention of a two-player game.</li>
@@ -343,7 +343,7 @@ Marcel Turcotte
 </div></aside></section>
 <section id="game" class="slide level2 scrollable">
 <h2><code>Game</code></h2>
-<div id="699564fc" class="cell" data-execution_count="2">
+<div id="61348c7a" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="kw">class</span> Game:</span>
@@ -444,7 +444,7 @@ Marcel Turcotte
 </section>
 <section id="required-libraries" class="slide level2">
 <h2>Required Libraries</h2>
-<div id="030fe43b" class="cell" data-execution_count="3">
+<div id="996e10fa" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> math</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> random</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -453,7 +453,7 @@ Marcel Turcotte
 </section>
 <section id="tictactoe" class="slide level2">
 <h2><code>TicTacToe</code></h2>
-<div id="8588274f" class="cell" data-execution_count="4">
+<div id="6b7c3ec9" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="kw">class</span> TicTacToe(Game):</span>
@@ -743,7 +743,7 @@ Marcel Turcotte
 </section>
 <section id="solver" class="slide level2">
 <h2><code>Solver</code></h2>
-<div id="52409ea8" class="cell" data-execution_count="5">
+<div id="d91a3dda" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="kw">class</span> Solver:</span>
@@ -825,7 +825,7 @@ Marcel Turcotte
 </section>
 <section id="randomsolver" class="slide level2">
 <h2><code>RandomSolver</code></h2>
-<div id="69748c8e" class="cell" data-execution_count="6">
+<div id="a3bd64a3" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a><span class="kw">class</span> RandomSolver(Solver):</span>
@@ -869,7 +869,7 @@ Marcel Turcotte
 </div></aside></section>
 <section id="gamerunner" class="slide level2">
 <h2><code>GameRunner</code></h2>
-<div id="ccdd2638" class="cell" data-execution_count="7">
+<div id="aa522ef8" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="kw">class</span> GameRunner:</span>
@@ -960,7 +960,7 @@ Marcel Turcotte
 </section>
 <section id="framework-example" class="slide level2 scrollable">
 <h2>Example</h2>
-<div id="3518dca2" class="cell" data-execution_count="8">
+<div id="821d0bce" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a>game <span class="op">=</span> TicTacToe()</span>
 <span id="cb19-2"><a aria-label="2"></a>runner <span class="op">=</span> GameRunner(game)</span>
 <span id="cb19-3"><a aria-label="3"></a></span>
@@ -1007,7 +1007,7 @@ Marcel Turcotte
 </div>
 </div></section><section id="evaluate_solvers" class="slide level2">
 <h2><code>evaluate_solvers</code></h2>
-<div id="5eaf2fea" class="cell" data-execution_count="9">
+<div id="fe4f37e2" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a><span class="kw">def</span> evaluate_solvers(game, solver_X, solver_O, num_games, verbose<span class="op">=</span><span class="va">False</span>):</span>
@@ -1092,7 +1092,7 @@ Marcel Turcotte
 </section>
 <section id="can-you-guess-the-outcome" class="slide level2">
 <h2>Can You Guess the Outcome?</h2>
-<div id="72fee274" class="cell" data-execution_count="10">
+<div id="cf2cc7fa" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a>game <span class="op">=</span> TicTacToe()</span>
 <span id="cb22-2"><a aria-label="2"></a></span>
 <span id="cb22-3"><a aria-label="3"></a>a <span class="op">=</span> RandomSolver(<span class="dv">7</span>)</span>
@@ -1120,7 +1120,7 @@ Marcel Turcotte
 <aside><div>
 <p>X_wins: <span class="math inline">\frac{1}{3}</span>, O_wins: <span class="math inline">\frac{1}{3}</span>, draws: <span class="math inline">\frac{1}{3}</span> or X_wins: <span class="math inline">\frac{2}{5}</span>, O_wins: <span class="math inline">\frac{2}{5}</span>, draws: <span class="math inline">\frac{1}{5}</span> or something else?</p>
 </div></aside></section><section id="can-you-guess-the-outcome-output" class="slide level2 output-location-slide"><h2>Can You Guess the Outcome?</h2><div class="cell output-location-slide" data-execution_count="10">
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="51">
 <pre><code>{'X_wins': 581, 'O_wins': 290, 'draws': 129}</code></pre>
 </div>
 </div></section></section>
@@ -1453,6 +1453,14 @@ u_X(s), &amp; \text{if }s\text{ is terminal},\\
           display:block!important;
       }</style></aside>
 </section>
+<section id="exercise" class="slide level2">
+<h2>Exercise</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-empty-en.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="../../assets/images/alpha_beta-empty-en.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+</section>
 <section id="predict-a-tic-tac-toe-move" class="slide level2">
 <h2>Predict a Tic-Tac-Toe Move</h2>
 <p>X is to move. Dots denote empty squares.</p>
@@ -1655,32 +1663,29 @@ u_X(s), &amp; \text{if }s\text{ is terminal},\\
 <aside><div>
 <p>Does a never-lose guarantee imply winning every game against a random opponent?</p>
 </div></aside></section>
-<section id="compare-the-predictions-with-seeded-runs" class="slide level2 hide-code-toggle">
-<h2>Compare the Predictions with Seeded Runs</h2>
-<div id="minimax-outcomes" class="cell" data-execution_count="12">
+<section id="compare-the-predictions-with-seeded-runs" class="slide level2 hide-code-toggle smaller">
+<h2>Minimax (X) vs Random (O)</h2>
+<p>What outcomes do you predict over 1,000 games?</p>
+<div class="fragment">
+<div id="minimax-random-outcomes" class="cell" data-execution_count="12">
 <details class="code-fold">
-<summary>Run the three outcome comparisons</summary>
+<summary>Run Minimax as X against Random as O</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-label="1"></a>game <span class="op">=</span> TicTacToe()</span>
-<span id="cb26-2"><a aria-label="2"></a>outcome_cases <span class="op">=</span> [</span>
-<span id="cb26-3"><a aria-label="3"></a>    (<span class="st">"Minimax"</span>, <span class="st">"Random"</span>, MinimaxSolver(), RandomSolver(<span class="dv">7</span>), <span class="dv">1000</span>),</span>
-<span id="cb26-4"><a aria-label="4"></a>    (<span class="st">"Random"</span>, <span class="st">"Minimax"</span>, RandomSolver(<span class="dv">7</span>), MinimaxSolver(), <span class="dv">1000</span>),</span>
-<span id="cb26-5"><a aria-label="5"></a>    (<span class="st">"Minimax"</span>, <span class="st">"Minimax"</span>, MinimaxSolver(), MinimaxSolver(), <span class="dv">1</span>),</span>
-<span id="cb26-6"><a aria-label="6"></a>]</span>
-<span id="cb26-7"><a aria-label="7"></a>outcome_rows <span class="op">=</span> []</span>
-<span id="cb26-8"><a aria-label="8"></a><span class="cf">for</span> x_name, o_name, solver_x, solver_o, games <span class="kw">in</span> outcome_cases:</span>
-<span id="cb26-9"><a aria-label="9"></a>    result <span class="op">=</span> evaluate_solvers(game, solver_x, solver_o, num_games<span class="op">=</span>games)</span>
-<span id="cb26-10"><a aria-label="10"></a>    outcome_rows.append({<span class="st">"X"</span>: x_name, <span class="st">"O"</span>: o_name, <span class="st">"Games"</span>: games, <span class="op">**</span>result})</span>
-<span id="cb26-11"><a aria-label="11"></a><span class="bu">print</span>(pd.DataFrame(outcome_rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-2"><a aria-label="2"></a>result <span class="op">=</span> evaluate_solvers(game, MinimaxSolver(), RandomSolver(<span class="dv">7</span>), num_games<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb26-3"><a aria-label="3"></a><span class="bu">print</span>(pd.DataFrame([</span>
+<span id="cb26-4"><a aria-label="4"></a>    {<span class="st">"X"</span>: <span class="st">"Minimax"</span>, <span class="st">"O"</span>: <span class="st">"Random"</span>, <span class="st">"Games"</span>: <span class="dv">1000</span>, <span class="op">**</span>result}</span>
+<span id="cb26-5"><a aria-label="5"></a>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>      X       O  Games  X_wins  O_wins  draws
-Minimax  Random   1000     998       0      2
- Random Minimax   1000       0     793    207
-Minimax Minimax      1       0       0      1</code></pre>
+<pre><code>      X      O  Games  X_wins  O_wins  draws
+Minimax Random   1000     998       0      2</code></pre>
 </div>
 </div>
+</div>
+<div class="fragment">
+<p>What do you predict if we reverse the roles: Random (X) vs Minimax (O)? Will every game end in a draw?</p>
 <aside class="notes">
-<p>The two random-opponent comparisons each use 1,000 games with seed 7. A seed makes a run reproducible; it does not establish a universal win rate. One game is sufficient to display the deterministic minimax-versus-minimax outcome for these tie-breaking rules. Repeating that identical game 1,000 times would add no evidence about variability. The impossible losses follow from exact game analysis, rather than from the absence of a loss in a finite sample.</p>
+<p>Minimax plays X against a random opponent over 1,000 games with seed 7. From the empty board, minimax can win or draw but cannot lose. A seed makes a run reproducible; it does not establish a universal win rate. The impossible losses follow from exact game analysis, rather than from the absence of a loss in a finite sample.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1692,6 +1697,75 @@ Minimax Minimax      1       0       0      1</code></pre>
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</div>
+</section>
+<section id="random-x-vs-minimax-o" class="slide level2 hide-code-toggle smaller">
+<h2>Random (X) vs Minimax (O)</h2>
+<p>With the roles reversed, what outcomes do you predict over 1,000 games?</p>
+<div class="fragment">
+<div id="random-minimax-outcomes" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Run Random as X against Minimax as O</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-label="1"></a>game <span class="op">=</span> TicTacToe()</span>
+<span id="cb28-2"><a aria-label="2"></a>result <span class="op">=</span> evaluate_solvers(game, RandomSolver(<span class="dv">7</span>), MinimaxSolver(), num_games<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb28-3"><a aria-label="3"></a><span class="bu">print</span>(pd.DataFrame([</span>
+<span id="cb28-4"><a aria-label="4"></a>    {<span class="st">"X"</span>: <span class="st">"Random"</span>, <span class="st">"O"</span>: <span class="st">"Minimax"</span>, <span class="st">"Games"</span>: <span class="dv">1000</span>, <span class="op">**</span>result}</span>
+<span id="cb28-5"><a aria-label="5"></a>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     X       O  Games  X_wins  O_wins  draws
+Random Minimax   1000       0     793    207</code></pre>
+</div>
+</div>
+<aside class="notes">
+<p>The roles are reversed: minimax plays O over 1,000 games, with a new random opponent initialized with seed 7. Minimax can win or draw but cannot lose from the empty board, even when it plays second. The empirical win and draw counts can differ from the preceding comparison. The guarantee concerns avoiding defeat, not a particular win rate.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="minimax-x-vs-minimax-o" class="slide level2 hide-code-toggle smaller">
+<h2>Minimax (X) vs Minimax (O)</h2>
+<p>What do you predict over 1,000 games? Will they all end in a draw?</p>
+<div class="fragment">
+<div id="minimax-minimax-outcomes" class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Run Minimax against Minimax</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-label="1"></a>game <span class="op">=</span> TicTacToe()</span>
+<span id="cb30-2"><a aria-label="2"></a>result <span class="op">=</span> evaluate_solvers(game, MinimaxSolver(), MinimaxSolver(), num_games<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb30-3"><a aria-label="3"></a><span class="bu">print</span>(pd.DataFrame([</span>
+<span id="cb30-4"><a aria-label="4"></a>    {<span class="st">"X"</span>: <span class="st">"Minimax"</span>, <span class="st">"O"</span>: <span class="st">"Minimax"</span>, <span class="st">"Games"</span>: <span class="dv">1000</span>, <span class="op">**</span>result}</span>
+<span id="cb30-5"><a aria-label="5"></a>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      X       O  Games  X_wins  O_wins  draws
+Minimax Minimax   1000       0       0   1000</code></pre>
+</div>
+</div>
+<aside class="notes">
+<p>Both solvers play optimally, so all 1,000 games end in a draw from the empty board.</p>
+<p>Our implementation is deterministic. When several moves have the same optimal value, the strict comparison in <code>_minimax</code> retains the first one in the legal-move order. Starting from the same empty board, the two solvers therefore repeat exactly the same game 1,000 times. These repetitions illustrate the result but provide no evidence about variability.</p>
+<p>A more realistic player would choose randomly among equally optimal moves. This tie-breaking can produce different game sequences while preserving minimax’s guarantee. If both players remain optimal, every game from the empty board still ends in a draw. The guarantee follows from exact game analysis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
 </section>
 <section id="what-have-we-guaranteed" class="slide level2">
 <h2>What Have We Guaranteed?</h2>
@@ -1760,7 +1834,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition in Detail</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-00.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="../../assets/images/alpha_beta-d4-00.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-00.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="../../assets/images/alpha_beta-d4-00.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1771,7 +1845,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-01.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="../../assets/images/alpha_beta-d4-01.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-01.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="../../assets/images/alpha_beta-d4-01.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 </section>
@@ -1779,7 +1853,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-02.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="../../assets/images/alpha_beta-d4-02.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-02.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="../../assets/images/alpha_beta-d4-02.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 </section>
@@ -1787,7 +1861,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-03.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="../../assets/images/alpha_beta-d4-03.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-03.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="../../assets/images/alpha_beta-d4-03.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 </section>
@@ -1795,7 +1869,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-04.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="../../assets/images/alpha_beta-d4-04.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-04.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="../../assets/images/alpha_beta-d4-04.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 </section>
@@ -1803,7 +1877,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-05.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="../../assets/images/alpha_beta-d4-05.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-05.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="../../assets/images/alpha_beta-d4-05.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 <aside class="notes">
@@ -1825,7 +1899,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-06.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="../../assets/images/alpha_beta-d4-06.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-06.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="../../assets/images/alpha_beta-d4-06.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1836,7 +1910,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-07.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="../../assets/images/alpha_beta-d4-07.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-07.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="../../assets/images/alpha_beta-d4-07.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1847,7 +1921,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-08.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="../../assets/images/alpha_beta-d4-08.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-08.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="../../assets/images/alpha_beta-d4-08.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1871,7 +1945,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-09.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="../../assets/images/alpha_beta-d4-09.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-09.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="../../assets/images/alpha_beta-d4-09.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 </section>
@@ -1879,7 +1953,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-10.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="../../assets/images/alpha_beta-d4-10.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-10.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="../../assets/images/alpha_beta-d4-10.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1891,7 +1965,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-11.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="../../assets/images/alpha_beta-d4-11.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-11.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img data-src="../../assets/images/alpha_beta-d4-11.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1902,7 +1976,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1926,7 +2000,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1937,7 +2011,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img data-src="../../assets/images/alpha_beta-d4-12.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 <aside class="notes">
@@ -1961,7 +2035,7 @@ Minimax Minimax      1       0       0      1</code></pre>
 <h2>Pruning Intuition: Continued</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-13.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img data-src="../../assets/images/alpha_beta-d4-13.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-13.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img data-src="../../assets/images/alpha_beta-d4-13.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -1990,173 +2064,145 @@ Minimax Minimax      1       0       0      1</code></pre>
           display:block!important;
       }</style></aside>
 </section>
-<section id="begin-with-the-left-subtree" class="slide level2">
-<h2>Begin with the Left Subtree</h2>
+<section id="exercise-1" class="slide level2">
+<h2>Exercise</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-00-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img data-src="../../assets/images/alpha_beta-d4-00-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-empty-en.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img data-src="../../assets/images/alpha_beta-empty-en.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+</section>
+<section id="walkthrough" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-00-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img data-src="../../assets/images/alpha_beta-d4-00-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The root is MAX, its children are MIN, and their children are MAX. At the leftmost MAX node, the first two utilities are -1 and 3, so its value is 3. Its MIN parent now has an alternative worth 3. The next MAX child receives beta equal to 3.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>Traverse left to right. Which operation combines the first two leaves? <a href="https://youtu.be/l-hh51ncgDI" class="external" data-icon="true">Diagram adapted from Sebastian Lague</a>.</p>
+<p><strong>Maximizing</strong> nodes update the <strong>alpha</strong> values, while <strong>minimizing</strong> nodes update the <strong>beta</strong> values.</p>
 </div></aside></section>
-<section id="predict-the-first-cutoff" class="slide level2">
-<h2>Predict the First Cutoff</h2>
+<section id="walkthrough-1" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-04-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img data-src="../../assets/images/alpha_beta-d4-04-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-01-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img data-src="../../assets/images/alpha_beta-d4-01-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The node’s exact value is not yet known, but it is at least 5. Its inherited beta is 3. A larger value from the unseen child could only make this option less attractive to the MIN parent. The parent can select its alternative worth 3 regardless of that leaf’s value. Thus alpha at least 5 is enough to meet alpha greater than or equal to beta.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>This MAX node has found <strong>5</strong>, while its MIN parent already has <strong>3</strong>. Must we examine the other leaf?</p>
+<p>The values of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> are initially set to <span class="math inline">-\infty</span> and <span class="math inline">\infty</span>, respectively. The recursive calls continue traversing the tree until the leftmost node is reached.</p>
 </div></aside></section>
-<section id="why-the-unseen-leaf-cannot-matter" class="slide level2">
-<h2>Why the Unseen Leaf Cannot Matter</h2>
+<section id="walkthrough-2" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-05-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img data-src="../../assets/images/alpha_beta-d4-05-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-01-u-b.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img data-src="../../assets/images/alpha_beta-d4-01-u-b.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The unseen utility could be 100, -100, or anything else. The MAX child’s value remains at least 5 because one child already has that value. Further search could improve the child’s value, but it cannot make the MIN parent prefer that branch over 3. A cutoff returns enough information for the ancestor’s decision, rather than necessarily computing the subtree’s exact value.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>The MIN parent chooses <strong>3</strong>, since the other child is worth <strong>at least 5</strong>. This is a <strong>beta cutoff</strong> at a MAX node.</p>
+<p>The value of <span class="math inline">\alpha</span> is updated to -1.</p>
 </div></aside></section>
-<section id="the-root-now-has-an-alternative" class="slide level2">
-<h2>The Root Now Has an Alternative</h2>
+<section id="walkthrough-3" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-06-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img data-src="../../assets/images/alpha_beta-d4-06-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-02-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img data-src="../../assets/images/alpha_beta-d4-02-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The root updates alpha to 3 and passes it into the right subtree. MAX can already obtain 3 by choosing the left branch. The right branch is worth examining only while it might offer a better outcome.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>The root receives <strong>3</strong> from its left child. Which threshold should its right child inherit?</p>
+<p>Updating <span class="math inline">\alpha</span> to 3.</p>
 </div></aside></section>
-<section id="a-nodes-value-is-not-its-inherited-alpha" class="slide level2 smaller">
-<h2>A Node’s Value Is Not Its Inherited Alpha</h2>
+<section id="walkthrough-4" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-07-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img data-src="../../assets/images/alpha_beta-d4-07-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-03-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img data-src="../../assets/images/alpha_beta-d4-03-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The local value is max(-6, -4), which is -4. Alpha remains max(3, -4), which is 3. These quantities serve different purposes: -4 describes this completed MAX subtree, while 3 records the better alternative already available to MAX at the root. Resetting alpha to negative infinity on entry would lose that information.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>The two leaves are <strong>-6</strong> and <strong>-4</strong>. What is this MAX node’s value? Should its inherited <span class="math inline">\alpha=3</span> become -4?</p>
+<p>Updating <span class="math inline">\beta</span> from <span class="math inline">\infty</span> to 3. Passing those values to the right child.</p>
 </div></aside></section>
-<section id="predict-the-second-cutoff" class="slide level2 smaller">
-<h2>Predict the Second Cutoff</h2>
+<section id="walkthrough-5" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-08-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img data-src="../../assets/images/alpha_beta-d4-08-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-04-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img data-src="../../assets/images/alpha_beta-d4-04-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>MIN updates beta to -4 after receiving its first child’s value. Its inherited alpha is 3, so beta is less than or equal to alpha. Another child could lower MIN’s value further, but could not raise it above -4. MAX’s alternative worth 3 remains preferable. We can skip the remaining children of this MIN node.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>The right MIN node can return <strong>at most -4</strong>. Could another child make the root prefer this branch to <strong>3</strong>?</p>
+<p>Updating <span class="math inline">\alpha</span> from <span class="math inline">-\infty</span> to 5. We now have <span class="math inline">\beta \le \alpha</span>.</p>
 </div></aside></section>
-<section id="the-roots-decision-is-unchanged" class="slide level2">
-<h2>The Root’s Decision Is Unchanged</h2>
+<section id="walkthrough-6" class="slide level2">
+<h2>Walkthrough</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta-d4-10-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img data-src="../../assets/images/alpha_beta-d4-10-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta-d4-05-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img data-src="../../assets/images/alpha_beta-d4-05-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
-<aside class="notes">
-<p>The right branch is known only to be worth at most -4; its exact value is unnecessary. Both cutoff types preserve the root’s minimax value. The earlier <a href="#/pruning-intuition-detail">pruning intuition</a> explains why the unseen leaves cannot change the ancestor’s choice.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 <aside><div>
-<p>The root selects its left branch with value <strong>3</strong>. The second cutoff was an <strong>alpha cutoff</strong> at a MIN node.</p>
+<p>The right child is not visited. The parent (a minimizer) has a better option (<span class="math inline">\beta</span>) than <span class="math inline">\alpha</span>.</p>
+</div></aside></section>
+<section id="walkthrough-7" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-06-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img data-src="../../assets/images/alpha_beta-d4-06-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+
+<aside><div>
+<p>Returning from the recursive calls, the root node receives a value of 3 from its left child and updates its <span class="math inline">\alpha</span> to 3, which exceeds its initial value of <span class="math inline">-\infty</span>.</p>
+</div></aside></section>
+<section id="walkthrough-8" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-07-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img data-src="../../assets/images/alpha_beta-d4-07-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+
+<aside><div>
+<p>Now traversing the right subtree from the root. Upon reaching left-most maximizing node of the right subtree, <span class="math inline">\alpha</span> is not updated since -6 and -4 are less than 3.</p>
+</div></aside></section>
+<section id="walkthrough-9" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-08-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img data-src="../../assets/images/alpha_beta-d4-08-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+
+<aside><div>
+<p><span class="math inline">\beta</span> is now updated to -4. We now have that <span class="math inline">\beta \le \alpha</span>.</p>
+</div></aside></section>
+<section id="walkthrough-10" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-09-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-38"><img data-src="../../assets/images/alpha_beta-d4-09-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+
+<aside><div>
+<p>The right child is pruned.</p>
+</div></aside></section>
+<section id="walkthrough-11" class="slide level2">
+<h2>Walkthrough</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="../../assets/images/alpha_beta-d4-10-u.png" class="lightbox" data-gallery="quarto-lightbox-gallery-39"><img data-src="../../assets/images/alpha_beta-d4-10-u.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+</figure>
+</div>
+
+<aside><div>
+<p>The maximizing player knows that its best move has a value of 3 (going left).</p>
 </div></aside></section>
 <section id="two-cutoffs-one-principle" class="slide level2 smaller">
 <h2>Two Cutoffs, One Principle</h2>
@@ -2204,10 +2250,10 @@ Minimax Minimax      1       0       0      1</code></pre>
 <section id="what-changes-in-the-code" class="slide level2">
 <h2>What Changes in the Code?</h2>
 <p>After each MAX child:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-label="1"></a>value <span class="op">=</span> <span class="bu">max</span>(value, child_value)</span>
-<span id="cb28-2"><a aria-label="2"></a>alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
-<span id="cb28-3"><a aria-label="3"></a><span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
-<span id="cb28-4"><a aria-label="4"></a>    <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-label="1"></a>value <span class="op">=</span> <span class="bu">max</span>(value, child_value)</span>
+<span id="cb32-2"><a aria-label="2"></a>alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
+<span id="cb32-3"><a aria-label="3"></a><span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
+<span id="cb32-4"><a aria-label="4"></a>    <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After each MIN child, replace <code>max</code> by <code>min</code> and update <code>beta</code>.</p>
 
 <aside><div>
@@ -2216,231 +2262,231 @@ Minimax Minimax      1       0       0      1</code></pre>
 <section id="complete-search-and-counting-helpers" class="slide level2 scrollable">
 <h2>Complete Search and Counting Helpers</h2>
 <p>The complete definitions keep the notebook independently executable. The counting version of alpha-beta reuses the same recursive algorithm.</p>
-<div id="d3b3afc4" class="cell" data-execution_count="13">
+<div id="a2ac12fa" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Alpha-beta and the two instrumented solvers</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a><span class="kw">class</span> MinimaxAlphaBetaSolverV1(Solver):</span>
-<span id="cb29-2"><a aria-label="2"></a>    <span class="co">"""Full Tic-Tac-Toe search with inherited alpha-beta bounds.</span></span>
-<span id="cb29-3"><a aria-label="3"></a></span>
-<span id="cb29-4"><a aria-label="4"></a><span class="co">    Utilities are always from X's perspective. Equal values retain the first</span></span>
-<span id="cb29-5"><a aria-label="5"></a><span class="co">    legal move in the game's move order. Depth 9 covers every remaining move;</span></span>
-<span id="cb29-6"><a aria-label="6"></a><span class="co">    the zero returned for a nonterminal board is not a useful cutoff heuristic.</span></span>
-<span id="cb29-7"><a aria-label="7"></a><span class="co">    """</span></span>
-<span id="cb29-8"><a aria-label="8"></a></span>
-<span id="cb29-9"><a aria-label="9"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
-<span id="cb29-10"><a aria-label="10"></a>        <span class="va">self</span>.game <span class="op">=</span> game</span>
-<span id="cb29-11"><a aria-label="11"></a>        _, move <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb29-12"><a aria-label="12"></a>            state, player, player <span class="op">==</span> <span class="st">"X"</span>, <span class="dv">9</span>, <span class="op">-</span>math.inf, math.inf</span>
-<span id="cb29-13"><a aria-label="13"></a>        )</span>
-<span id="cb29-14"><a aria-label="14"></a>        <span class="cf">return</span> move</span>
-<span id="cb29-15"><a aria-label="15"></a></span>
-<span id="cb29-16"><a aria-label="16"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state, player, maximizing, depth, alpha, beta):</span>
-<span id="cb29-17"><a aria-label="17"></a>        <span class="co">"""Return a search value and move; a cutoff value may be a bound."""</span></span>
-<span id="cb29-18"><a aria-label="18"></a>        <span class="cf">if</span> <span class="va">self</span>.game.is_terminal(state) <span class="kw">or</span> depth <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb29-19"><a aria-label="19"></a>            <span class="cf">return</span> <span class="va">self</span>.game.evaluate(state), <span class="va">None</span></span>
-<span id="cb29-20"><a aria-label="20"></a></span>
-<span id="cb29-21"><a aria-label="21"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb29-22"><a aria-label="22"></a>        <span class="cf">if</span> maximizing:</span>
-<span id="cb29-23"><a aria-label="23"></a>            value <span class="op">=</span> <span class="op">-</span>math.inf</span>
-<span id="cb29-24"><a aria-label="24"></a>            <span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
-<span id="cb29-25"><a aria-label="25"></a>                next_state <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
-<span id="cb29-26"><a aria-label="26"></a>                child_value, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb29-27"><a aria-label="27"></a>                    next_state, <span class="va">self</span>.game.get_opponent(player), <span class="va">False</span>,</span>
-<span id="cb29-28"><a aria-label="28"></a>                    depth <span class="op">-</span> <span class="dv">1</span>, alpha, beta</span>
-<span id="cb29-29"><a aria-label="29"></a>                )</span>
-<span id="cb29-30"><a aria-label="30"></a>                <span class="cf">if</span> child_value <span class="op">&gt;</span> value:</span>
-<span id="cb29-31"><a aria-label="31"></a>                    value, best_move <span class="op">=</span> child_value, move</span>
-<span id="cb29-32"><a aria-label="32"></a>                alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
-<span id="cb29-33"><a aria-label="33"></a>                <span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
-<span id="cb29-34"><a aria-label="34"></a>                    <span class="cf">break</span>  <span class="co"># Skip the remaining children of this MAX node.</span></span>
-<span id="cb29-35"><a aria-label="35"></a>        <span class="cf">else</span>:</span>
-<span id="cb29-36"><a aria-label="36"></a>            value <span class="op">=</span> math.inf</span>
-<span id="cb29-37"><a aria-label="37"></a>            <span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
-<span id="cb29-38"><a aria-label="38"></a>                next_state <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
-<span id="cb29-39"><a aria-label="39"></a>                child_value, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb29-40"><a aria-label="40"></a>                    next_state, <span class="va">self</span>.game.get_opponent(player), <span class="va">True</span>,</span>
-<span id="cb29-41"><a aria-label="41"></a>                    depth <span class="op">-</span> <span class="dv">1</span>, alpha, beta</span>
-<span id="cb29-42"><a aria-label="42"></a>                )</span>
-<span id="cb29-43"><a aria-label="43"></a>                <span class="cf">if</span> child_value <span class="op">&lt;</span> value:</span>
-<span id="cb29-44"><a aria-label="44"></a>                    value, best_move <span class="op">=</span> child_value, move</span>
-<span id="cb29-45"><a aria-label="45"></a>                beta <span class="op">=</span> <span class="bu">min</span>(beta, value)</span>
-<span id="cb29-46"><a aria-label="46"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
-<span id="cb29-47"><a aria-label="47"></a>                    <span class="cf">break</span>  <span class="co"># Skip the remaining children of this MIN node.</span></span>
-<span id="cb29-48"><a aria-label="48"></a>        <span class="cf">return</span> value, best_move</span>
-<span id="cb29-49"><a aria-label="49"></a></span>
-<span id="cb29-50"><a aria-label="50"></a></span>
-<span id="cb29-51"><a aria-label="51"></a><span class="kw">class</span> MinimaxSolverV2(Solver):</span>
-<span id="cb29-52"><a aria-label="52"></a></span>
-<span id="cb29-53"><a aria-label="53"></a>    <span class="co">"""</span></span>
-<span id="cb29-54"><a aria-label="54"></a><span class="co">    A classic, exact Minimax solver for Tic-Tac-Toe — *instrumented version*.</span></span>
-<span id="cb29-55"><a aria-label="55"></a></span>
-<span id="cb29-56"><a aria-label="56"></a><span class="co">    Differences from V1</span></span>
-<span id="cb29-57"><a aria-label="57"></a><span class="co">    --------------------</span></span>
-<span id="cb29-58"><a aria-label="58"></a><span class="co">    - Adds a counter `self.nodes_visited` that counts each recursive call.</span></span>
-<span id="cb29-59"><a aria-label="59"></a><span class="co">    - Uses `reset()` so the GameRunner or TournamentRunner can correctly</span></span>
-<span id="cb29-60"><a aria-label="60"></a><span class="co">      prepare the solver before each game.</span></span>
-<span id="cb29-61"><a aria-label="61"></a><span class="co">    - Still performs a full game-tree search without memoization.</span></span>
-<span id="cb29-62"><a aria-label="62"></a></span>
-<span id="cb29-63"><a aria-label="63"></a><span class="co">    Characteristics</span></span>
-<span id="cb29-64"><a aria-label="64"></a><span class="co">    ---------------</span></span>
-<span id="cb29-65"><a aria-label="65"></a><span class="co">    - Assumes "X" is the maximizing player.</span></span>
-<span id="cb29-66"><a aria-label="66"></a><span class="co">    - Performs a complete minimax search (Tic-Tac-Toe is small enough).</span></span>
-<span id="cb29-67"><a aria-label="67"></a><span class="co">    """</span></span>
-<span id="cb29-68"><a aria-label="68"></a></span>
-<span id="cb29-69"><a aria-label="69"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb29-70"><a aria-label="70"></a></span>
-<span id="cb29-71"><a aria-label="71"></a>        <span class="co"># Count how many nodes have been visited in the current run</span></span>
-<span id="cb29-72"><a aria-label="72"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb29-73"><a aria-label="73"></a></span>
-<span id="cb29-74"><a aria-label="74"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb29-75"><a aria-label="75"></a>    <span class="co"># Solver interface</span></span>
-<span id="cb29-76"><a aria-label="76"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb29-77"><a aria-label="77"></a>    </span>
-<span id="cb29-78"><a aria-label="78"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
-<span id="cb29-79"><a aria-label="79"></a></span>
-<span id="cb29-80"><a aria-label="80"></a>        <span class="co">"""</span></span>
-<span id="cb29-81"><a aria-label="81"></a><span class="co">        Choose the optimal move for `player` using a full minimax search.</span></span>
-<span id="cb29-82"><a aria-label="82"></a><span class="co">        """</span></span>
-<span id="cb29-83"><a aria-label="83"></a></span>
-<span id="cb29-84"><a aria-label="84"></a>        maximizing <span class="op">=</span> (player <span class="op">==</span> <span class="st">"X"</span>)</span>
-<span id="cb29-85"><a aria-label="85"></a>        value, move <span class="op">=</span> <span class="va">self</span>._minimax(game, state, player, maximizing)</span>
-<span id="cb29-86"><a aria-label="86"></a>        <span class="cf">return</span> move</span>
-<span id="cb29-87"><a aria-label="87"></a>        </span>
-<span id="cb29-88"><a aria-label="88"></a>    <span class="kw">def</span> reset(<span class="va">self</span>):</span>
-<span id="cb29-89"><a aria-label="89"></a></span>
-<span id="cb29-90"><a aria-label="90"></a>        <span class="co">"""</span></span>
-<span id="cb29-91"><a aria-label="91"></a><span class="co">        Reset instrumentation counters at the start of a game (or tournament run).</span></span>
-<span id="cb29-92"><a aria-label="92"></a></span>
-<span id="cb29-93"><a aria-label="93"></a><span class="co">        GameRunner / TournamentRunner should call solver.reset() before</span></span>
-<span id="cb29-94"><a aria-label="94"></a><span class="co">        starting a new game.</span></span>
-<span id="cb29-95"><a aria-label="95"></a><span class="co">        """</span></span>
-<span id="cb29-96"><a aria-label="96"></a></span>
-<span id="cb29-97"><a aria-label="97"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb29-98"><a aria-label="98"></a></span>
-<span id="cb29-99"><a aria-label="99"></a>    <span class="kw">def</span> get_name(<span class="va">self</span>):</span>
-<span id="cb29-100"><a aria-label="100"></a></span>
-<span id="cb29-101"><a aria-label="101"></a>        <span class="co">"""</span></span>
-<span id="cb29-102"><a aria-label="102"></a><span class="co">        Name is inherited from Solver but solvers may override get_name()</span></span>
-<span id="cb29-103"><a aria-label="103"></a><span class="co">        to display additional instrumentation info.</span></span>
-<span id="cb29-104"><a aria-label="104"></a><span class="co">        """</span></span>
-<span id="cb29-105"><a aria-label="105"></a></span>
-<span id="cb29-106"><a aria-label="106"></a>        <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span><span class="va">__class__</span><span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss"> (nodes=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>nodes_visited<span class="sc">}</span><span class="ss">)"</span></span>
-<span id="cb29-107"><a aria-label="107"></a></span>
-<span id="cb29-108"><a aria-label="108"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb29-109"><a aria-label="109"></a>    <span class="co"># Core recursive minimax</span></span>
-<span id="cb29-110"><a aria-label="110"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb29-111"><a aria-label="111"></a></span>
-<span id="cb29-112"><a aria-label="112"></a>    <span class="kw">def</span> _minimax(<span class="va">self</span>, game, state, player, maximizing):</span>
-<span id="cb29-113"><a aria-label="113"></a></span>
-<span id="cb29-114"><a aria-label="114"></a>        <span class="co">"""</span></span>
-<span id="cb29-115"><a aria-label="115"></a><span class="co">        The core recursive minimax computation.</span></span>
-<span id="cb29-116"><a aria-label="116"></a></span>
-<span id="cb29-117"><a aria-label="117"></a><span class="co">        Parameters</span></span>
-<span id="cb29-118"><a aria-label="118"></a><span class="co">        ----------</span></span>
-<span id="cb29-119"><a aria-label="119"></a><span class="co">        game       : TicTacToe instance</span></span>
-<span id="cb29-120"><a aria-label="120"></a><span class="co">        state      : NumPy array of current board position</span></span>
-<span id="cb29-121"><a aria-label="121"></a><span class="co">        player     : "X" or "O" — the player whose turn it is at this node</span></span>
-<span id="cb29-122"><a aria-label="122"></a><span class="co">        maximizing : True if this node corresponds to X; False if O</span></span>
-<span id="cb29-123"><a aria-label="123"></a></span>
-<span id="cb29-124"><a aria-label="124"></a><span class="co">        Returns</span></span>
-<span id="cb29-125"><a aria-label="125"></a><span class="co">        -------</span></span>
-<span id="cb29-126"><a aria-label="126"></a><span class="co">        (value, move)</span></span>
-<span id="cb29-127"><a aria-label="127"></a><span class="co">            value : +1 for X win, -1 for O win, 0 otherwise</span></span>
-<span id="cb29-128"><a aria-label="128"></a><span class="co">            move  : best move selected at this node</span></span>
-<span id="cb29-129"><a aria-label="129"></a><span class="co">        """</span></span>
-<span id="cb29-130"><a aria-label="130"></a></span>
-<span id="cb29-131"><a aria-label="131"></a>        <span class="co"># Instrumentation</span></span>
-<span id="cb29-132"><a aria-label="132"></a>        <span class="va">self</span>.nodes_visited <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb29-133"><a aria-label="133"></a></span>
-<span id="cb29-134"><a aria-label="134"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-135"><a aria-label="135"></a>        <span class="co"># TERMINAL NODE?</span></span>
-<span id="cb29-136"><a aria-label="136"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-137"><a aria-label="137"></a>        <span class="cf">if</span> game.is_terminal(state):</span>
-<span id="cb29-138"><a aria-label="138"></a>            <span class="cf">return</span> game.evaluate(state), <span class="va">None</span></span>
-<span id="cb29-139"><a aria-label="139"></a></span>
-<span id="cb29-140"><a aria-label="140"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-141"><a aria-label="141"></a>        <span class="co"># GENERATE ALL MOVES</span></span>
-<span id="cb29-142"><a aria-label="142"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-143"><a aria-label="143"></a>        moves <span class="op">=</span> game.get_valid_moves(state)</span>
-<span id="cb29-144"><a aria-label="144"></a></span>
-<span id="cb29-145"><a aria-label="145"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-146"><a aria-label="146"></a>        <span class="co"># MAX NODE (X plays)</span></span>
-<span id="cb29-147"><a aria-label="147"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-148"><a aria-label="148"></a>        <span class="cf">if</span> maximizing:</span>
-<span id="cb29-149"><a aria-label="149"></a>            best_value <span class="op">=</span> <span class="op">-</span>math.inf</span>
-<span id="cb29-150"><a aria-label="150"></a>            best_move <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb29-151"><a aria-label="151"></a></span>
-<span id="cb29-152"><a aria-label="152"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
-<span id="cb29-153"><a aria-label="153"></a>                next_state <span class="op">=</span> game.make_move(state, move, player)</span>
-<span id="cb29-154"><a aria-label="154"></a>                val, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
-<span id="cb29-155"><a aria-label="155"></a>                    game,</span>
-<span id="cb29-156"><a aria-label="156"></a>                    next_state,</span>
-<span id="cb29-157"><a aria-label="157"></a>                    game.get_opponent(player),</span>
-<span id="cb29-158"><a aria-label="158"></a>                    maximizing<span class="op">=</span><span class="va">False</span></span>
-<span id="cb29-159"><a aria-label="159"></a>                )</span>
-<span id="cb29-160"><a aria-label="160"></a>                <span class="cf">if</span> val <span class="op">&gt;</span> best_value:</span>
-<span id="cb29-161"><a aria-label="161"></a>                    best_value <span class="op">=</span> val</span>
-<span id="cb29-162"><a aria-label="162"></a>                    best_move <span class="op">=</span> move</span>
-<span id="cb29-163"><a aria-label="163"></a></span>
-<span id="cb29-164"><a aria-label="164"></a>            <span class="cf">return</span> best_value, best_move</span>
-<span id="cb29-165"><a aria-label="165"></a></span>
-<span id="cb29-166"><a aria-label="166"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-167"><a aria-label="167"></a>        <span class="co"># MIN NODE (O plays)</span></span>
-<span id="cb29-168"><a aria-label="168"></a>        <span class="co"># ------------------------</span></span>
-<span id="cb29-169"><a aria-label="169"></a></span>
-<span id="cb29-170"><a aria-label="170"></a>        <span class="cf">else</span>:</span>
-<span id="cb29-171"><a aria-label="171"></a>            best_value <span class="op">=</span> math.inf</span>
-<span id="cb29-172"><a aria-label="172"></a>            best_move <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb29-173"><a aria-label="173"></a></span>
-<span id="cb29-174"><a aria-label="174"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
-<span id="cb29-175"><a aria-label="175"></a>                next_state <span class="op">=</span> game.make_move(state, move, player)</span>
-<span id="cb29-176"><a aria-label="176"></a>                val, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
-<span id="cb29-177"><a aria-label="177"></a>                    game,</span>
-<span id="cb29-178"><a aria-label="178"></a>                    next_state,</span>
-<span id="cb29-179"><a aria-label="179"></a>                    game.get_opponent(player),</span>
-<span id="cb29-180"><a aria-label="180"></a>                    maximizing<span class="op">=</span><span class="va">True</span></span>
-<span id="cb29-181"><a aria-label="181"></a>                )</span>
-<span id="cb29-182"><a aria-label="182"></a>                <span class="cf">if</span> val <span class="op">&lt;</span> best_value:</span>
-<span id="cb29-183"><a aria-label="183"></a>                    best_value <span class="op">=</span> val</span>
-<span id="cb29-184"><a aria-label="184"></a>                    best_move <span class="op">=</span> move</span>
-<span id="cb29-185"><a aria-label="185"></a></span>
-<span id="cb29-186"><a aria-label="186"></a>            <span class="cf">return</span> best_value, best_move</span>
-<span id="cb29-187"><a aria-label="187"></a></span>
-<span id="cb29-188"><a aria-label="188"></a><span class="kw">class</span> MinimaxAlphaBetaSolverV2(MinimaxAlphaBetaSolverV1):</span>
-<span id="cb29-189"><a aria-label="189"></a>    <span class="co">"""The same alpha-beta search, counting every recursive call."""</span></span>
-<span id="cb29-190"><a aria-label="190"></a></span>
-<span id="cb29-191"><a aria-label="191"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb29-192"><a aria-label="192"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb29-193"><a aria-label="193"></a></span>
-<span id="cb29-194"><a aria-label="194"></a>    <span class="kw">def</span> reset(<span class="va">self</span>):</span>
-<span id="cb29-195"><a aria-label="195"></a>        <span class="co">"""Reset per-game counters while leaving the search algorithm unchanged."""</span></span>
-<span id="cb29-196"><a aria-label="196"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb29-197"><a aria-label="197"></a></span>
-<span id="cb29-198"><a aria-label="198"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state, player, maximizing, depth, alpha, beta):</span>
-<span id="cb29-199"><a aria-label="199"></a>        <span class="va">self</span>.nodes_visited <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb29-200"><a aria-label="200"></a>        <span class="cf">return</span> <span class="bu">super</span>()._alphabeta(</span>
-<span id="cb29-201"><a aria-label="201"></a>            state, player, maximizing, depth, alpha, beta</span>
-<span id="cb29-202"><a aria-label="202"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-label="1"></a><span class="kw">class</span> MinimaxAlphaBetaSolverV1(Solver):</span>
+<span id="cb33-2"><a aria-label="2"></a>    <span class="co">"""Full Tic-Tac-Toe search with inherited alpha-beta bounds.</span></span>
+<span id="cb33-3"><a aria-label="3"></a></span>
+<span id="cb33-4"><a aria-label="4"></a><span class="co">    Utilities are always from X's perspective. Equal values retain the first</span></span>
+<span id="cb33-5"><a aria-label="5"></a><span class="co">    legal move in the game's move order. Depth 9 covers every remaining move;</span></span>
+<span id="cb33-6"><a aria-label="6"></a><span class="co">    the zero returned for a nonterminal board is not a useful cutoff heuristic.</span></span>
+<span id="cb33-7"><a aria-label="7"></a><span class="co">    """</span></span>
+<span id="cb33-8"><a aria-label="8"></a></span>
+<span id="cb33-9"><a aria-label="9"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
+<span id="cb33-10"><a aria-label="10"></a>        <span class="va">self</span>.game <span class="op">=</span> game</span>
+<span id="cb33-11"><a aria-label="11"></a>        _, move <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb33-12"><a aria-label="12"></a>            state, player, player <span class="op">==</span> <span class="st">"X"</span>, <span class="dv">9</span>, <span class="op">-</span>math.inf, math.inf</span>
+<span id="cb33-13"><a aria-label="13"></a>        )</span>
+<span id="cb33-14"><a aria-label="14"></a>        <span class="cf">return</span> move</span>
+<span id="cb33-15"><a aria-label="15"></a></span>
+<span id="cb33-16"><a aria-label="16"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state, player, maximizing, depth, alpha, beta):</span>
+<span id="cb33-17"><a aria-label="17"></a>        <span class="co">"""Return a search value and move; a cutoff value may be a bound."""</span></span>
+<span id="cb33-18"><a aria-label="18"></a>        <span class="cf">if</span> <span class="va">self</span>.game.is_terminal(state) <span class="kw">or</span> depth <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb33-19"><a aria-label="19"></a>            <span class="cf">return</span> <span class="va">self</span>.game.evaluate(state), <span class="va">None</span></span>
+<span id="cb33-20"><a aria-label="20"></a></span>
+<span id="cb33-21"><a aria-label="21"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb33-22"><a aria-label="22"></a>        <span class="cf">if</span> maximizing:</span>
+<span id="cb33-23"><a aria-label="23"></a>            value <span class="op">=</span> <span class="op">-</span>math.inf</span>
+<span id="cb33-24"><a aria-label="24"></a>            <span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
+<span id="cb33-25"><a aria-label="25"></a>                next_state <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
+<span id="cb33-26"><a aria-label="26"></a>                child_value, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb33-27"><a aria-label="27"></a>                    next_state, <span class="va">self</span>.game.get_opponent(player), <span class="va">False</span>,</span>
+<span id="cb33-28"><a aria-label="28"></a>                    depth <span class="op">-</span> <span class="dv">1</span>, alpha, beta</span>
+<span id="cb33-29"><a aria-label="29"></a>                )</span>
+<span id="cb33-30"><a aria-label="30"></a>                <span class="cf">if</span> child_value <span class="op">&gt;</span> value:</span>
+<span id="cb33-31"><a aria-label="31"></a>                    value, best_move <span class="op">=</span> child_value, move</span>
+<span id="cb33-32"><a aria-label="32"></a>                alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
+<span id="cb33-33"><a aria-label="33"></a>                <span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
+<span id="cb33-34"><a aria-label="34"></a>                    <span class="cf">break</span>  <span class="co"># Skip the remaining children of this MAX node.</span></span>
+<span id="cb33-35"><a aria-label="35"></a>        <span class="cf">else</span>:</span>
+<span id="cb33-36"><a aria-label="36"></a>            value <span class="op">=</span> math.inf</span>
+<span id="cb33-37"><a aria-label="37"></a>            <span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
+<span id="cb33-38"><a aria-label="38"></a>                next_state <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
+<span id="cb33-39"><a aria-label="39"></a>                child_value, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb33-40"><a aria-label="40"></a>                    next_state, <span class="va">self</span>.game.get_opponent(player), <span class="va">True</span>,</span>
+<span id="cb33-41"><a aria-label="41"></a>                    depth <span class="op">-</span> <span class="dv">1</span>, alpha, beta</span>
+<span id="cb33-42"><a aria-label="42"></a>                )</span>
+<span id="cb33-43"><a aria-label="43"></a>                <span class="cf">if</span> child_value <span class="op">&lt;</span> value:</span>
+<span id="cb33-44"><a aria-label="44"></a>                    value, best_move <span class="op">=</span> child_value, move</span>
+<span id="cb33-45"><a aria-label="45"></a>                beta <span class="op">=</span> <span class="bu">min</span>(beta, value)</span>
+<span id="cb33-46"><a aria-label="46"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
+<span id="cb33-47"><a aria-label="47"></a>                    <span class="cf">break</span>  <span class="co"># Skip the remaining children of this MIN node.</span></span>
+<span id="cb33-48"><a aria-label="48"></a>        <span class="cf">return</span> value, best_move</span>
+<span id="cb33-49"><a aria-label="49"></a></span>
+<span id="cb33-50"><a aria-label="50"></a></span>
+<span id="cb33-51"><a aria-label="51"></a><span class="kw">class</span> MinimaxSolverV2(Solver):</span>
+<span id="cb33-52"><a aria-label="52"></a></span>
+<span id="cb33-53"><a aria-label="53"></a>    <span class="co">"""</span></span>
+<span id="cb33-54"><a aria-label="54"></a><span class="co">    A classic, exact Minimax solver for Tic-Tac-Toe — *instrumented version*.</span></span>
+<span id="cb33-55"><a aria-label="55"></a></span>
+<span id="cb33-56"><a aria-label="56"></a><span class="co">    Differences from V1</span></span>
+<span id="cb33-57"><a aria-label="57"></a><span class="co">    --------------------</span></span>
+<span id="cb33-58"><a aria-label="58"></a><span class="co">    - Adds a counter `self.nodes_visited` that counts each recursive call.</span></span>
+<span id="cb33-59"><a aria-label="59"></a><span class="co">    - Uses `reset()` so the GameRunner or TournamentRunner can correctly</span></span>
+<span id="cb33-60"><a aria-label="60"></a><span class="co">      prepare the solver before each game.</span></span>
+<span id="cb33-61"><a aria-label="61"></a><span class="co">    - Still performs a full game-tree search without memoization.</span></span>
+<span id="cb33-62"><a aria-label="62"></a></span>
+<span id="cb33-63"><a aria-label="63"></a><span class="co">    Characteristics</span></span>
+<span id="cb33-64"><a aria-label="64"></a><span class="co">    ---------------</span></span>
+<span id="cb33-65"><a aria-label="65"></a><span class="co">    - Assumes "X" is the maximizing player.</span></span>
+<span id="cb33-66"><a aria-label="66"></a><span class="co">    - Performs a complete minimax search (Tic-Tac-Toe is small enough).</span></span>
+<span id="cb33-67"><a aria-label="67"></a><span class="co">    """</span></span>
+<span id="cb33-68"><a aria-label="68"></a></span>
+<span id="cb33-69"><a aria-label="69"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb33-70"><a aria-label="70"></a></span>
+<span id="cb33-71"><a aria-label="71"></a>        <span class="co"># Count how many nodes have been visited in the current run</span></span>
+<span id="cb33-72"><a aria-label="72"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb33-73"><a aria-label="73"></a></span>
+<span id="cb33-74"><a aria-label="74"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb33-75"><a aria-label="75"></a>    <span class="co"># Solver interface</span></span>
+<span id="cb33-76"><a aria-label="76"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb33-77"><a aria-label="77"></a>    </span>
+<span id="cb33-78"><a aria-label="78"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
+<span id="cb33-79"><a aria-label="79"></a></span>
+<span id="cb33-80"><a aria-label="80"></a>        <span class="co">"""</span></span>
+<span id="cb33-81"><a aria-label="81"></a><span class="co">        Choose the optimal move for `player` using a full minimax search.</span></span>
+<span id="cb33-82"><a aria-label="82"></a><span class="co">        """</span></span>
+<span id="cb33-83"><a aria-label="83"></a></span>
+<span id="cb33-84"><a aria-label="84"></a>        maximizing <span class="op">=</span> (player <span class="op">==</span> <span class="st">"X"</span>)</span>
+<span id="cb33-85"><a aria-label="85"></a>        value, move <span class="op">=</span> <span class="va">self</span>._minimax(game, state, player, maximizing)</span>
+<span id="cb33-86"><a aria-label="86"></a>        <span class="cf">return</span> move</span>
+<span id="cb33-87"><a aria-label="87"></a>        </span>
+<span id="cb33-88"><a aria-label="88"></a>    <span class="kw">def</span> reset(<span class="va">self</span>):</span>
+<span id="cb33-89"><a aria-label="89"></a></span>
+<span id="cb33-90"><a aria-label="90"></a>        <span class="co">"""</span></span>
+<span id="cb33-91"><a aria-label="91"></a><span class="co">        Reset instrumentation counters at the start of a game (or tournament run).</span></span>
+<span id="cb33-92"><a aria-label="92"></a></span>
+<span id="cb33-93"><a aria-label="93"></a><span class="co">        GameRunner / TournamentRunner should call solver.reset() before</span></span>
+<span id="cb33-94"><a aria-label="94"></a><span class="co">        starting a new game.</span></span>
+<span id="cb33-95"><a aria-label="95"></a><span class="co">        """</span></span>
+<span id="cb33-96"><a aria-label="96"></a></span>
+<span id="cb33-97"><a aria-label="97"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb33-98"><a aria-label="98"></a></span>
+<span id="cb33-99"><a aria-label="99"></a>    <span class="kw">def</span> get_name(<span class="va">self</span>):</span>
+<span id="cb33-100"><a aria-label="100"></a></span>
+<span id="cb33-101"><a aria-label="101"></a>        <span class="co">"""</span></span>
+<span id="cb33-102"><a aria-label="102"></a><span class="co">        Name is inherited from Solver but solvers may override get_name()</span></span>
+<span id="cb33-103"><a aria-label="103"></a><span class="co">        to display additional instrumentation info.</span></span>
+<span id="cb33-104"><a aria-label="104"></a><span class="co">        """</span></span>
+<span id="cb33-105"><a aria-label="105"></a></span>
+<span id="cb33-106"><a aria-label="106"></a>        <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span><span class="va">__class__</span><span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss"> (nodes=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>nodes_visited<span class="sc">}</span><span class="ss">)"</span></span>
+<span id="cb33-107"><a aria-label="107"></a></span>
+<span id="cb33-108"><a aria-label="108"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb33-109"><a aria-label="109"></a>    <span class="co"># Core recursive minimax</span></span>
+<span id="cb33-110"><a aria-label="110"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb33-111"><a aria-label="111"></a></span>
+<span id="cb33-112"><a aria-label="112"></a>    <span class="kw">def</span> _minimax(<span class="va">self</span>, game, state, player, maximizing):</span>
+<span id="cb33-113"><a aria-label="113"></a></span>
+<span id="cb33-114"><a aria-label="114"></a>        <span class="co">"""</span></span>
+<span id="cb33-115"><a aria-label="115"></a><span class="co">        The core recursive minimax computation.</span></span>
+<span id="cb33-116"><a aria-label="116"></a></span>
+<span id="cb33-117"><a aria-label="117"></a><span class="co">        Parameters</span></span>
+<span id="cb33-118"><a aria-label="118"></a><span class="co">        ----------</span></span>
+<span id="cb33-119"><a aria-label="119"></a><span class="co">        game       : TicTacToe instance</span></span>
+<span id="cb33-120"><a aria-label="120"></a><span class="co">        state      : NumPy array of current board position</span></span>
+<span id="cb33-121"><a aria-label="121"></a><span class="co">        player     : "X" or "O" — the player whose turn it is at this node</span></span>
+<span id="cb33-122"><a aria-label="122"></a><span class="co">        maximizing : True if this node corresponds to X; False if O</span></span>
+<span id="cb33-123"><a aria-label="123"></a></span>
+<span id="cb33-124"><a aria-label="124"></a><span class="co">        Returns</span></span>
+<span id="cb33-125"><a aria-label="125"></a><span class="co">        -------</span></span>
+<span id="cb33-126"><a aria-label="126"></a><span class="co">        (value, move)</span></span>
+<span id="cb33-127"><a aria-label="127"></a><span class="co">            value : +1 for X win, -1 for O win, 0 otherwise</span></span>
+<span id="cb33-128"><a aria-label="128"></a><span class="co">            move  : best move selected at this node</span></span>
+<span id="cb33-129"><a aria-label="129"></a><span class="co">        """</span></span>
+<span id="cb33-130"><a aria-label="130"></a></span>
+<span id="cb33-131"><a aria-label="131"></a>        <span class="co"># Instrumentation</span></span>
+<span id="cb33-132"><a aria-label="132"></a>        <span class="va">self</span>.nodes_visited <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb33-133"><a aria-label="133"></a></span>
+<span id="cb33-134"><a aria-label="134"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-135"><a aria-label="135"></a>        <span class="co"># TERMINAL NODE?</span></span>
+<span id="cb33-136"><a aria-label="136"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-137"><a aria-label="137"></a>        <span class="cf">if</span> game.is_terminal(state):</span>
+<span id="cb33-138"><a aria-label="138"></a>            <span class="cf">return</span> game.evaluate(state), <span class="va">None</span></span>
+<span id="cb33-139"><a aria-label="139"></a></span>
+<span id="cb33-140"><a aria-label="140"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-141"><a aria-label="141"></a>        <span class="co"># GENERATE ALL MOVES</span></span>
+<span id="cb33-142"><a aria-label="142"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-143"><a aria-label="143"></a>        moves <span class="op">=</span> game.get_valid_moves(state)</span>
+<span id="cb33-144"><a aria-label="144"></a></span>
+<span id="cb33-145"><a aria-label="145"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-146"><a aria-label="146"></a>        <span class="co"># MAX NODE (X plays)</span></span>
+<span id="cb33-147"><a aria-label="147"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-148"><a aria-label="148"></a>        <span class="cf">if</span> maximizing:</span>
+<span id="cb33-149"><a aria-label="149"></a>            best_value <span class="op">=</span> <span class="op">-</span>math.inf</span>
+<span id="cb33-150"><a aria-label="150"></a>            best_move <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb33-151"><a aria-label="151"></a></span>
+<span id="cb33-152"><a aria-label="152"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
+<span id="cb33-153"><a aria-label="153"></a>                next_state <span class="op">=</span> game.make_move(state, move, player)</span>
+<span id="cb33-154"><a aria-label="154"></a>                val, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
+<span id="cb33-155"><a aria-label="155"></a>                    game,</span>
+<span id="cb33-156"><a aria-label="156"></a>                    next_state,</span>
+<span id="cb33-157"><a aria-label="157"></a>                    game.get_opponent(player),</span>
+<span id="cb33-158"><a aria-label="158"></a>                    maximizing<span class="op">=</span><span class="va">False</span></span>
+<span id="cb33-159"><a aria-label="159"></a>                )</span>
+<span id="cb33-160"><a aria-label="160"></a>                <span class="cf">if</span> val <span class="op">&gt;</span> best_value:</span>
+<span id="cb33-161"><a aria-label="161"></a>                    best_value <span class="op">=</span> val</span>
+<span id="cb33-162"><a aria-label="162"></a>                    best_move <span class="op">=</span> move</span>
+<span id="cb33-163"><a aria-label="163"></a></span>
+<span id="cb33-164"><a aria-label="164"></a>            <span class="cf">return</span> best_value, best_move</span>
+<span id="cb33-165"><a aria-label="165"></a></span>
+<span id="cb33-166"><a aria-label="166"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-167"><a aria-label="167"></a>        <span class="co"># MIN NODE (O plays)</span></span>
+<span id="cb33-168"><a aria-label="168"></a>        <span class="co"># ------------------------</span></span>
+<span id="cb33-169"><a aria-label="169"></a></span>
+<span id="cb33-170"><a aria-label="170"></a>        <span class="cf">else</span>:</span>
+<span id="cb33-171"><a aria-label="171"></a>            best_value <span class="op">=</span> math.inf</span>
+<span id="cb33-172"><a aria-label="172"></a>            best_move <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb33-173"><a aria-label="173"></a></span>
+<span id="cb33-174"><a aria-label="174"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
+<span id="cb33-175"><a aria-label="175"></a>                next_state <span class="op">=</span> game.make_move(state, move, player)</span>
+<span id="cb33-176"><a aria-label="176"></a>                val, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
+<span id="cb33-177"><a aria-label="177"></a>                    game,</span>
+<span id="cb33-178"><a aria-label="178"></a>                    next_state,</span>
+<span id="cb33-179"><a aria-label="179"></a>                    game.get_opponent(player),</span>
+<span id="cb33-180"><a aria-label="180"></a>                    maximizing<span class="op">=</span><span class="va">True</span></span>
+<span id="cb33-181"><a aria-label="181"></a>                )</span>
+<span id="cb33-182"><a aria-label="182"></a>                <span class="cf">if</span> val <span class="op">&lt;</span> best_value:</span>
+<span id="cb33-183"><a aria-label="183"></a>                    best_value <span class="op">=</span> val</span>
+<span id="cb33-184"><a aria-label="184"></a>                    best_move <span class="op">=</span> move</span>
+<span id="cb33-185"><a aria-label="185"></a></span>
+<span id="cb33-186"><a aria-label="186"></a>            <span class="cf">return</span> best_value, best_move</span>
+<span id="cb33-187"><a aria-label="187"></a></span>
+<span id="cb33-188"><a aria-label="188"></a><span class="kw">class</span> MinimaxAlphaBetaSolverV2(MinimaxAlphaBetaSolverV1):</span>
+<span id="cb33-189"><a aria-label="189"></a>    <span class="co">"""The same alpha-beta search, counting every recursive call."""</span></span>
+<span id="cb33-190"><a aria-label="190"></a></span>
+<span id="cb33-191"><a aria-label="191"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb33-192"><a aria-label="192"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb33-193"><a aria-label="193"></a></span>
+<span id="cb33-194"><a aria-label="194"></a>    <span class="kw">def</span> reset(<span class="va">self</span>):</span>
+<span id="cb33-195"><a aria-label="195"></a>        <span class="co">"""Reset per-game counters while leaving the search algorithm unchanged."""</span></span>
+<span id="cb33-196"><a aria-label="196"></a>        <span class="va">self</span>.nodes_visited <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb33-197"><a aria-label="197"></a></span>
+<span id="cb33-198"><a aria-label="198"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state, player, maximizing, depth, alpha, beta):</span>
+<span id="cb33-199"><a aria-label="199"></a>        <span class="va">self</span>.nodes_visited <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb33-200"><a aria-label="200"></a>        <span class="cf">return</span> <span class="bu">super</span>()._alphabeta(</span>
+<span id="cb33-201"><a aria-label="201"></a>            state, player, maximizing, depth, alpha, beta</span>
+<span id="cb33-202"><a aria-label="202"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="does-pruning-change-optimal-play" class="slide level2">
 <h2>Does Pruning Change Optimal Play?</h2>
 <p><strong>Predict:</strong> what happens when alpha-beta replaces either or both minimax players?</p>
-<div id="a758dd78" class="cell" data-execution_count="14">
+<div id="f8e562ce" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-label="1"></a>sanity_game <span class="op">=</span> TicTacToe()</span>
-<span id="cb30-2"><a aria-label="2"></a>sanity_matchups <span class="op">=</span> [</span>
-<span id="cb30-3"><a aria-label="3"></a>    (<span class="st">"Alpha-beta vs minimax"</span>, MinimaxAlphaBetaSolverV1(), MinimaxSolver()),</span>
-<span id="cb30-4"><a aria-label="4"></a>    (<span class="st">"Minimax vs alpha-beta"</span>, MinimaxSolver(), MinimaxAlphaBetaSolverV1()),</span>
-<span id="cb30-5"><a aria-label="5"></a>    (<span class="st">"Alpha-beta vs alpha-beta"</span>, MinimaxAlphaBetaSolverV1(), MinimaxAlphaBetaSolverV1()),</span>
-<span id="cb30-6"><a aria-label="6"></a>]</span>
-<span id="cb30-7"><a aria-label="7"></a>sanity_rows <span class="op">=</span> []</span>
-<span id="cb30-8"><a aria-label="8"></a><span class="cf">for</span> matchup, solver_x, solver_o <span class="kw">in</span> sanity_matchups:</span>
-<span id="cb30-9"><a aria-label="9"></a>    result <span class="op">=</span> evaluate_solvers(sanity_game, solver_x, solver_o, num_games<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb30-10"><a aria-label="10"></a>    sanity_rows.append({<span class="st">"X vs O"</span>: matchup, <span class="op">**</span>result})</span>
-<span id="cb30-11"><a aria-label="11"></a><span class="bu">print</span>(pd.DataFrame(sanity_rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-label="1"></a>sanity_game <span class="op">=</span> TicTacToe()</span>
+<span id="cb34-2"><a aria-label="2"></a>sanity_matchups <span class="op">=</span> [</span>
+<span id="cb34-3"><a aria-label="3"></a>    (<span class="st">"Alpha-beta vs minimax"</span>, MinimaxAlphaBetaSolverV1(), MinimaxSolver()),</span>
+<span id="cb34-4"><a aria-label="4"></a>    (<span class="st">"Minimax vs alpha-beta"</span>, MinimaxSolver(), MinimaxAlphaBetaSolverV1()),</span>
+<span id="cb34-5"><a aria-label="5"></a>    (<span class="st">"Alpha-beta vs alpha-beta"</span>, MinimaxAlphaBetaSolverV1(), MinimaxAlphaBetaSolverV1()),</span>
+<span id="cb34-6"><a aria-label="6"></a>]</span>
+<span id="cb34-7"><a aria-label="7"></a>sanity_rows <span class="op">=</span> []</span>
+<span id="cb34-8"><a aria-label="8"></a><span class="cf">for</span> matchup, solver_x, solver_o <span class="kw">in</span> sanity_matchups:</span>
+<span id="cb34-9"><a aria-label="9"></a>    result <span class="op">=</span> evaluate_solvers(sanity_game, solver_x, solver_o, num_games<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb34-10"><a aria-label="10"></a>    sanity_rows.append({<span class="st">"X vs O"</span>: matchup, <span class="op">**</span>result})</span>
+<span id="cb34-11"><a aria-label="11"></a><span class="bu">print</span>(pd.DataFrame(sanity_rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
@@ -2458,7 +2504,7 @@ Minimax Minimax      1       0       0      1</code></pre>
           display:block!important;
       }</style></aside>
 </section>
-<section id="does-pruning-change-optimal-play-output" class="slide level2 output-location-slide"><h2>Does Pruning Change Optimal Play?</h2><div class="cell output-location-slide" data-execution_count="14">
+<section id="does-pruning-change-optimal-play-output" class="slide level2 output-location-slide"><h2>Does Pruning Change Optimal Play?</h2><div class="cell output-location-slide" data-execution_count="16">
 <div class="cell-output cell-output-stdout">
 <pre><code>                  X vs O  X_wins  O_wins  draws
    Alpha-beta vs minimax       0       0      1
@@ -2485,31 +2531,31 @@ Alpha-beta vs alpha-beta       0       0      1</code></pre>
 </section>
 <section id="a-controlled-same-position-comparison" class="slide level2 smaller">
 <h2>A Controlled Same-Position Comparison</h2>
-<div id="e53c14ce" class="cell" data-execution_count="15">
+<div id="17c82db0" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-label="1"></a>comparison_game <span class="op">=</span> TicTacToe()</span>
-<span id="cb32-2"><a aria-label="2"></a>comparison_state <span class="op">=</span> comparison_game.initial_state()</span>
-<span id="cb32-3"><a aria-label="3"></a>mm <span class="op">=</span> MinimaxSolverV2()</span>
-<span id="cb32-4"><a aria-label="4"></a>ab <span class="op">=</span> MinimaxAlphaBetaSolverV2()</span>
-<span id="cb32-5"><a aria-label="5"></a>mm.reset()</span>
-<span id="cb32-6"><a aria-label="6"></a>ab.reset()</span>
-<span id="cb32-7"><a aria-label="7"></a></span>
-<span id="cb32-8"><a aria-label="8"></a><span class="co"># Direct calls expose both the root value and the selected move.</span></span>
-<span id="cb32-9"><a aria-label="9"></a>mm_value, mm_move <span class="op">=</span> mm._minimax(comparison_game, comparison_state, <span class="st">"X"</span>, <span class="va">True</span>)</span>
-<span id="cb32-10"><a aria-label="10"></a>ab.game <span class="op">=</span> comparison_game</span>
-<span id="cb32-11"><a aria-label="11"></a>ab_value, ab_move <span class="op">=</span> ab._alphabeta(</span>
-<span id="cb32-12"><a aria-label="12"></a>    comparison_state, <span class="st">"X"</span>, <span class="va">True</span>, <span class="dv">9</span>, <span class="op">-</span>math.inf, math.inf</span>
-<span id="cb32-13"><a aria-label="13"></a>)</span>
-<span id="cb32-14"><a aria-label="14"></a><span class="cf">assert</span> mm_value <span class="op">==</span> ab_value <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb32-15"><a aria-label="15"></a><span class="cf">assert</span> mm_move <span class="op">==</span> ab_move  <span class="co"># Same order and first-in-order tie convention.</span></span>
-<span id="cb32-16"><a aria-label="16"></a></span>
-<span id="cb32-17"><a aria-label="17"></a><span class="bu">print</span>(pd.DataFrame([</span>
-<span id="cb32-18"><a aria-label="18"></a>    {<span class="st">"Search"</span>: <span class="st">"Minimax"</span>, <span class="st">"Root value"</span>: mm_value, <span class="st">"Move"</span>: mm_move,</span>
-<span id="cb32-19"><a aria-label="19"></a>     <span class="st">"Recursive calls"</span>: mm.nodes_visited},</span>
-<span id="cb32-20"><a aria-label="20"></a>    {<span class="st">"Search"</span>: <span class="st">"Alpha-beta"</span>, <span class="st">"Root value"</span>: ab_value, <span class="st">"Move"</span>: ab_move,</span>
-<span id="cb32-21"><a aria-label="21"></a>     <span class="st">"Recursive calls"</span>: ab.nodes_visited},</span>
-<span id="cb32-22"><a aria-label="22"></a>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a aria-label="1"></a>comparison_game <span class="op">=</span> TicTacToe()</span>
+<span id="cb36-2"><a aria-label="2"></a>comparison_state <span class="op">=</span> comparison_game.initial_state()</span>
+<span id="cb36-3"><a aria-label="3"></a>mm <span class="op">=</span> MinimaxSolverV2()</span>
+<span id="cb36-4"><a aria-label="4"></a>ab <span class="op">=</span> MinimaxAlphaBetaSolverV2()</span>
+<span id="cb36-5"><a aria-label="5"></a>mm.reset()</span>
+<span id="cb36-6"><a aria-label="6"></a>ab.reset()</span>
+<span id="cb36-7"><a aria-label="7"></a></span>
+<span id="cb36-8"><a aria-label="8"></a><span class="co"># Direct calls expose both the root value and the selected move.</span></span>
+<span id="cb36-9"><a aria-label="9"></a>mm_value, mm_move <span class="op">=</span> mm._minimax(comparison_game, comparison_state, <span class="st">"X"</span>, <span class="va">True</span>)</span>
+<span id="cb36-10"><a aria-label="10"></a>ab.game <span class="op">=</span> comparison_game</span>
+<span id="cb36-11"><a aria-label="11"></a>ab_value, ab_move <span class="op">=</span> ab._alphabeta(</span>
+<span id="cb36-12"><a aria-label="12"></a>    comparison_state, <span class="st">"X"</span>, <span class="va">True</span>, <span class="dv">9</span>, <span class="op">-</span>math.inf, math.inf</span>
+<span id="cb36-13"><a aria-label="13"></a>)</span>
+<span id="cb36-14"><a aria-label="14"></a><span class="cf">assert</span> mm_value <span class="op">==</span> ab_value <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb36-15"><a aria-label="15"></a><span class="cf">assert</span> mm_move <span class="op">==</span> ab_move  <span class="co"># Same order and first-in-order tie convention.</span></span>
+<span id="cb36-16"><a aria-label="16"></a></span>
+<span id="cb36-17"><a aria-label="17"></a><span class="bu">print</span>(pd.DataFrame([</span>
+<span id="cb36-18"><a aria-label="18"></a>    {<span class="st">"Search"</span>: <span class="st">"Minimax"</span>, <span class="st">"Root value"</span>: mm_value, <span class="st">"Move"</span>: mm_move,</span>
+<span id="cb36-19"><a aria-label="19"></a>     <span class="st">"Recursive calls"</span>: mm.nodes_visited},</span>
+<span id="cb36-20"><a aria-label="20"></a>    {<span class="st">"Search"</span>: <span class="st">"Alpha-beta"</span>, <span class="st">"Root value"</span>: ab_value, <span class="st">"Move"</span>: ab_move,</span>
+<span id="cb36-21"><a aria-label="21"></a>     <span class="st">"Recursive calls"</span>: ab.nodes_visited},</span>
+<span id="cb36-22"><a aria-label="22"></a>]).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
@@ -2527,7 +2573,7 @@ Alpha-beta vs alpha-beta       0       0      1</code></pre>
           display:block!important;
       }</style></aside>
 </section>
-<section id="a-controlled-same-position-comparison-output" class="slide level2 smaller output-location-slide"><h2>A Controlled Same-Position Comparison</h2><div class="cell output-location-slide" data-execution_count="15">
+<section id="a-controlled-same-position-comparison-output" class="slide level2 smaller output-location-slide"><h2>A Controlled Same-Position Comparison</h2><div class="cell output-location-slide" data-execution_count="17">
 <div class="cell-output cell-output-stdout">
 <pre><code>    Search  Root value   Move  Recursive calls
    Minimax           0 (0, 0)           549946
@@ -2670,7 +2716,7 @@ Russell, Stuart, and Peter Norvig. 2020. <em>Artificial Intelligence: <span>A</s
 <h2>Textbook Minimax Pseudocode</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/minimax_rn-5_3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img data-src="../../assets/images/minimax_rn-5_3.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/minimax_rn-5_3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-40"><img data-src="../../assets/images/minimax_rn-5_3.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
@@ -2681,7 +2727,7 @@ Russell, Stuart, and Peter Norvig. 2020. <em>Artificial Intelligence: <span>A</s
 <h2>Memoization and Repeated Positions</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/tic-tac-toe_xxo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img data-src="../../assets/images/tic-tac-toe_xxo.png" class="quarto-figure quarto-figure-center" height="350"></a></p>
+<p><a href="../../assets/images/tic-tac-toe_xxo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-41"><img data-src="../../assets/images/tic-tac-toe_xxo.png" class="quarto-figure quarto-figure-center" height="350"></a></p>
 </figure>
 </div>
 <p>Different move histories can reach the same board and player to move. Under unchanged rules, their full-search minimax values are identical.</p>
@@ -2702,31 +2748,31 @@ Russell, Stuart, and Peter Norvig. 2020. <em>Artificial Intelligence: <span>A</s
 </section>
 <section id="uncached-minimax" class="slide level2 scrollable">
 <h2>Uncached Minimax Reference</h2>
-<div id="uncached-minimax-reference" class="cell" data-execution_count="16">
+<div id="uncached-minimax-reference" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Show the uncached full-search minimax implementation</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-label="1"></a><span class="kw">class</span> MinimaxSolverV1(Solver):</span>
-<span id="cb34-2"><a aria-label="2"></a>    <span class="co">"""Full minimax without memoization; scores are always from X's perspective."""</span></span>
-<span id="cb34-3"><a aria-label="3"></a></span>
-<span id="cb34-4"><a aria-label="4"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
-<span id="cb34-5"><a aria-label="5"></a>        _, move <span class="op">=</span> <span class="va">self</span>._minimax(game, state, player, player <span class="op">==</span> <span class="st">"X"</span>)</span>
-<span id="cb34-6"><a aria-label="6"></a>        <span class="cf">return</span> move</span>
-<span id="cb34-7"><a aria-label="7"></a></span>
-<span id="cb34-8"><a aria-label="8"></a>    <span class="kw">def</span> _minimax(<span class="va">self</span>, game, state, player, maximizing):</span>
-<span id="cb34-9"><a aria-label="9"></a>        <span class="cf">if</span> game.is_terminal(state):</span>
-<span id="cb34-10"><a aria-label="10"></a>            <span class="cf">return</span> game.evaluate(state), <span class="va">None</span></span>
-<span id="cb34-11"><a aria-label="11"></a></span>
-<span id="cb34-12"><a aria-label="12"></a>        best_value <span class="op">=</span> <span class="op">-</span>math.inf <span class="cf">if</span> maximizing <span class="cf">else</span> math.inf</span>
-<span id="cb34-13"><a aria-label="13"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb34-14"><a aria-label="14"></a>        <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(state):</span>
-<span id="cb34-15"><a aria-label="15"></a>            next_state <span class="op">=</span> game.make_move(state, move, player)</span>
-<span id="cb34-16"><a aria-label="16"></a>            value, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
-<span id="cb34-17"><a aria-label="17"></a>                game, next_state, game.get_opponent(player), <span class="kw">not</span> maximizing</span>
-<span id="cb34-18"><a aria-label="18"></a>            )</span>
-<span id="cb34-19"><a aria-label="19"></a>            improves <span class="op">=</span> value <span class="op">&gt;</span> best_value <span class="cf">if</span> maximizing <span class="cf">else</span> value <span class="op">&lt;</span> best_value</span>
-<span id="cb34-20"><a aria-label="20"></a>            <span class="cf">if</span> improves:</span>
-<span id="cb34-21"><a aria-label="21"></a>                best_value, best_move <span class="op">=</span> value, move</span>
-<span id="cb34-22"><a aria-label="22"></a>        <span class="cf">return</span> best_value, best_move</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a aria-label="1"></a><span class="kw">class</span> MinimaxSolverV1(Solver):</span>
+<span id="cb38-2"><a aria-label="2"></a>    <span class="co">"""Full minimax without memoization; scores are always from X's perspective."""</span></span>
+<span id="cb38-3"><a aria-label="3"></a></span>
+<span id="cb38-4"><a aria-label="4"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
+<span id="cb38-5"><a aria-label="5"></a>        _, move <span class="op">=</span> <span class="va">self</span>._minimax(game, state, player, player <span class="op">==</span> <span class="st">"X"</span>)</span>
+<span id="cb38-6"><a aria-label="6"></a>        <span class="cf">return</span> move</span>
+<span id="cb38-7"><a aria-label="7"></a></span>
+<span id="cb38-8"><a aria-label="8"></a>    <span class="kw">def</span> _minimax(<span class="va">self</span>, game, state, player, maximizing):</span>
+<span id="cb38-9"><a aria-label="9"></a>        <span class="cf">if</span> game.is_terminal(state):</span>
+<span id="cb38-10"><a aria-label="10"></a>            <span class="cf">return</span> game.evaluate(state), <span class="va">None</span></span>
+<span id="cb38-11"><a aria-label="11"></a></span>
+<span id="cb38-12"><a aria-label="12"></a>        best_value <span class="op">=</span> <span class="op">-</span>math.inf <span class="cf">if</span> maximizing <span class="cf">else</span> math.inf</span>
+<span id="cb38-13"><a aria-label="13"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb38-14"><a aria-label="14"></a>        <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(state):</span>
+<span id="cb38-15"><a aria-label="15"></a>            next_state <span class="op">=</span> game.make_move(state, move, player)</span>
+<span id="cb38-16"><a aria-label="16"></a>            value, _ <span class="op">=</span> <span class="va">self</span>._minimax(</span>
+<span id="cb38-17"><a aria-label="17"></a>                game, next_state, game.get_opponent(player), <span class="kw">not</span> maximizing</span>
+<span id="cb38-18"><a aria-label="18"></a>            )</span>
+<span id="cb38-19"><a aria-label="19"></a>            improves <span class="op">=</span> value <span class="op">&gt;</span> best_value <span class="cf">if</span> maximizing <span class="cf">else</span> value <span class="op">&lt;</span> best_value</span>
+<span id="cb38-20"><a aria-label="20"></a>            <span class="cf">if</span> improves:</span>
+<span id="cb38-21"><a aria-label="21"></a>                best_value, best_move <span class="op">=</span> value, move</span>
+<span id="cb38-22"><a aria-label="22"></a>        <span class="cf">return</span> best_value, best_move</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <aside class="notes">
@@ -2745,36 +2791,36 @@ Russell, Stuart, and Peter Norvig. 2020. <em>Artificial Intelligence: <span>A</s
 </section>
 <section id="timing-one-fixed-position" class="slide level2 hide-code-toggle">
 <h2>Timing One Fixed Position</h2>
-<div id="minimax-cache-timing" class="cell" data-execution_count="17">
+<div id="minimax-cache-timing" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Compare uncached, cold-cache, and warm-cache calls</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a aria-label="1"></a><span class="im">import</span> time</span>
-<span id="cb35-2"><a aria-label="2"></a></span>
-<span id="cb35-3"><a aria-label="3"></a>timing_game <span class="op">=</span> TicTacToe()</span>
-<span id="cb35-4"><a aria-label="4"></a>timing_state <span class="op">=</span> np.array([</span>
-<span id="cb35-5"><a aria-label="5"></a>    [<span class="st">"X"</span>, <span class="st">"O"</span>, <span class="st">"X"</span>],</span>
-<span id="cb35-6"><a aria-label="6"></a>    [<span class="st">" "</span>, <span class="st">"O"</span>, <span class="st">" "</span>],</span>
-<span id="cb35-7"><a aria-label="7"></a>    [<span class="st">" "</span>, <span class="st">"X"</span>, <span class="st">" "</span>],</span>
-<span id="cb35-8"><a aria-label="8"></a>])</span>
-<span id="cb35-9"><a aria-label="9"></a>cached_solver <span class="op">=</span> MinimaxSolver()</span>
-<span id="cb35-10"><a aria-label="10"></a>timing_rows <span class="op">=</span> []</span>
-<span id="cb35-11"><a aria-label="11"></a><span class="cf">for</span> label, solver <span class="kw">in</span> [</span>
-<span id="cb35-12"><a aria-label="12"></a>    (<span class="st">"Uncached"</span>, MinimaxSolverV1()),</span>
-<span id="cb35-13"><a aria-label="13"></a>    (<span class="st">"Cached: first call"</span>, cached_solver),</span>
-<span id="cb35-14"><a aria-label="14"></a>    (<span class="st">"Cached: repeated call"</span>, cached_solver),</span>
-<span id="cb35-15"><a aria-label="15"></a>]:</span>
-<span id="cb35-16"><a aria-label="16"></a>    start <span class="op">=</span> time.perf_counter()</span>
-<span id="cb35-17"><a aria-label="17"></a>    move <span class="op">=</span> solver.select_move(timing_game, timing_state, <span class="st">"O"</span>)</span>
-<span id="cb35-18"><a aria-label="18"></a>    timing_rows.append({</span>
-<span id="cb35-19"><a aria-label="19"></a>        <span class="st">"Search"</span>: label, <span class="st">"Move"</span>: move,</span>
-<span id="cb35-20"><a aria-label="20"></a>        <span class="st">"Seconds"</span>: time.perf_counter() <span class="op">-</span> start,</span>
-<span id="cb35-21"><a aria-label="21"></a>    })</span>
-<span id="cb35-22"><a aria-label="22"></a><span class="bu">print</span>(pd.DataFrame(timing_rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a aria-label="1"></a><span class="im">import</span> time</span>
+<span id="cb39-2"><a aria-label="2"></a></span>
+<span id="cb39-3"><a aria-label="3"></a>timing_game <span class="op">=</span> TicTacToe()</span>
+<span id="cb39-4"><a aria-label="4"></a>timing_state <span class="op">=</span> np.array([</span>
+<span id="cb39-5"><a aria-label="5"></a>    [<span class="st">"X"</span>, <span class="st">"O"</span>, <span class="st">"X"</span>],</span>
+<span id="cb39-6"><a aria-label="6"></a>    [<span class="st">" "</span>, <span class="st">"O"</span>, <span class="st">" "</span>],</span>
+<span id="cb39-7"><a aria-label="7"></a>    [<span class="st">" "</span>, <span class="st">"X"</span>, <span class="st">" "</span>],</span>
+<span id="cb39-8"><a aria-label="8"></a>])</span>
+<span id="cb39-9"><a aria-label="9"></a>cached_solver <span class="op">=</span> MinimaxSolver()</span>
+<span id="cb39-10"><a aria-label="10"></a>timing_rows <span class="op">=</span> []</span>
+<span id="cb39-11"><a aria-label="11"></a><span class="cf">for</span> label, solver <span class="kw">in</span> [</span>
+<span id="cb39-12"><a aria-label="12"></a>    (<span class="st">"Uncached"</span>, MinimaxSolverV1()),</span>
+<span id="cb39-13"><a aria-label="13"></a>    (<span class="st">"Cached: first call"</span>, cached_solver),</span>
+<span id="cb39-14"><a aria-label="14"></a>    (<span class="st">"Cached: repeated call"</span>, cached_solver),</span>
+<span id="cb39-15"><a aria-label="15"></a>]:</span>
+<span id="cb39-16"><a aria-label="16"></a>    start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb39-17"><a aria-label="17"></a>    move <span class="op">=</span> solver.select_move(timing_game, timing_state, <span class="st">"O"</span>)</span>
+<span id="cb39-18"><a aria-label="18"></a>    timing_rows.append({</span>
+<span id="cb39-19"><a aria-label="19"></a>        <span class="st">"Search"</span>: label, <span class="st">"Move"</span>: move,</span>
+<span id="cb39-20"><a aria-label="20"></a>        <span class="st">"Seconds"</span>: time.perf_counter() <span class="op">-</span> start,</span>
+<span id="cb39-21"><a aria-label="21"></a>    })</span>
+<span id="cb39-22"><a aria-label="22"></a><span class="bu">print</span>(pd.DataFrame(timing_rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Search   Move  Seconds
-             Uncached (1, 0) 0.001852
-   Cached: first call (1, 0) 0.002616
+             Uncached (1, 0) 0.001782
+   Cached: first call (1, 0) 0.002613
 Cached: repeated call (1, 0) 0.000003</code></pre>
 </div>
 </div>
@@ -2795,15 +2841,15 @@ Cached: repeated call (1, 0) 0.000003</code></pre>
 <section id="changing-the-order-of-legal-moves" class="slide level2">
 <h2>Changing the Order of Legal Moves</h2>
 <p>The game rules need not change when the order of equally legal moves changes:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-label="1"></a><span class="kw">def</span> get_valid_moves(<span class="va">self</span>, state):</span>
-<span id="cb37-2"><a aria-label="2"></a>    moves <span class="op">=</span> [</span>
-<span id="cb37-3"><a aria-label="3"></a>        (i, j)</span>
-<span id="cb37-4"><a aria-label="4"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.size)</span>
-<span id="cb37-5"><a aria-label="5"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.size)</span>
-<span id="cb37-6"><a aria-label="6"></a>        <span class="cf">if</span> state[i, j] <span class="op">==</span> <span class="st">" "</span></span>
-<span id="cb37-7"><a aria-label="7"></a>    ]</span>
-<span id="cb37-8"><a aria-label="8"></a>    random.shuffle(moves)</span>
-<span id="cb37-9"><a aria-label="9"></a>    <span class="cf">return</span> moves</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a aria-label="1"></a><span class="kw">def</span> get_valid_moves(<span class="va">self</span>, state):</span>
+<span id="cb41-2"><a aria-label="2"></a>    moves <span class="op">=</span> [</span>
+<span id="cb41-3"><a aria-label="3"></a>        (i, j)</span>
+<span id="cb41-4"><a aria-label="4"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.size)</span>
+<span id="cb41-5"><a aria-label="5"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.size)</span>
+<span id="cb41-6"><a aria-label="6"></a>        <span class="cf">if</span> state[i, j] <span class="op">==</span> <span class="st">" "</span></span>
+<span id="cb41-7"><a aria-label="7"></a>    ]</span>
+<span id="cb41-8"><a aria-label="8"></a>    random.shuffle(moves)</span>
+<span id="cb41-9"><a aria-label="9"></a>    <span class="cf">return</span> moves</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p><code>random.shuffle</code> modifies the list in place and returns <code>None</code>. The list must therefore be returned separately. This excerpt shows the method change; it does not redefine the executable <code>TicTacToe</code> class. For reproducible experiments, use an explicitly seeded random generator. Randomized ordering may select another equally good move, but does not change the exact minimax value. The cached solver continues returning an already cached move until its cache is cleared.</p>
 <style type="text/css">
@@ -2821,30 +2867,30 @@ Cached: repeated call (1, 0) 0.000003</code></pre>
 <section id="game-counts" class="slide level2 smaller">
 <h2>Counting Complete Games</h2>
 <p>There are <strong>255,168 complete legal move sequences</strong> from an empty Tic-Tac-Toe board. Play stops as soon as a player wins or the board is full.</p>
-<div id="count-valid-sequences" class="cell" data-execution_count="18">
+<div id="count-valid-sequences" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Count terminal histories while reusing counts for repeated positions</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a aria-label="1"></a><span class="kw">def</span> count_valid_sequences(game, state, player):</span>
-<span id="cb38-2"><a aria-label="2"></a>    <span class="co">"""Count complete histories from this position, ending at the first terminal state."""</span></span>
-<span id="cb38-3"><a aria-label="3"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb38-4"><a aria-label="4"></a>    <span class="kw">def</span> count(state_key, player):</span>
-<span id="cb38-5"><a aria-label="5"></a>        board <span class="op">=</span> np.array(state_key)</span>
-<span id="cb38-6"><a aria-label="6"></a>        <span class="cf">if</span> game.is_terminal(board):</span>
-<span id="cb38-7"><a aria-label="7"></a>            <span class="cf">return</span> <span class="dv">1</span></span>
-<span id="cb38-8"><a aria-label="8"></a>        opponent <span class="op">=</span> game.get_opponent(player)</span>
-<span id="cb38-9"><a aria-label="9"></a>        <span class="cf">return</span> <span class="bu">sum</span>(</span>
-<span id="cb38-10"><a aria-label="10"></a>            count(canonical(game.make_move(board, move, player)), opponent)</span>
-<span id="cb38-11"><a aria-label="11"></a>            <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(board)</span>
-<span id="cb38-12"><a aria-label="12"></a>        )</span>
-<span id="cb38-13"><a aria-label="13"></a></span>
-<span id="cb38-14"><a aria-label="14"></a>    <span class="cf">return</span> count(canonical(state), player)</span>
-<span id="cb38-15"><a aria-label="15"></a></span>
-<span id="cb38-16"><a aria-label="16"></a></span>
-<span id="cb38-17"><a aria-label="17"></a>counting_game <span class="op">=</span> TicTacToe()</span>
-<span id="cb38-18"><a aria-label="18"></a>total_sequences <span class="op">=</span> count_valid_sequences(</span>
-<span id="cb38-19"><a aria-label="19"></a>    counting_game, counting_game.initial_state(), <span class="st">"X"</span></span>
-<span id="cb38-20"><a aria-label="20"></a>)</span>
-<span id="cb38-21"><a aria-label="21"></a><span class="bu">print</span>(<span class="ss">f"Complete legal move sequences: </span><span class="sc">{</span>total_sequences<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a aria-label="1"></a><span class="kw">def</span> count_valid_sequences(game, state, player):</span>
+<span id="cb42-2"><a aria-label="2"></a>    <span class="co">"""Count complete histories from this position, ending at the first terminal state."""</span></span>
+<span id="cb42-3"><a aria-label="3"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb42-4"><a aria-label="4"></a>    <span class="kw">def</span> count(state_key, player):</span>
+<span id="cb42-5"><a aria-label="5"></a>        board <span class="op">=</span> np.array(state_key)</span>
+<span id="cb42-6"><a aria-label="6"></a>        <span class="cf">if</span> game.is_terminal(board):</span>
+<span id="cb42-7"><a aria-label="7"></a>            <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="cb42-8"><a aria-label="8"></a>        opponent <span class="op">=</span> game.get_opponent(player)</span>
+<span id="cb42-9"><a aria-label="9"></a>        <span class="cf">return</span> <span class="bu">sum</span>(</span>
+<span id="cb42-10"><a aria-label="10"></a>            count(canonical(game.make_move(board, move, player)), opponent)</span>
+<span id="cb42-11"><a aria-label="11"></a>            <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(board)</span>
+<span id="cb42-12"><a aria-label="12"></a>        )</span>
+<span id="cb42-13"><a aria-label="13"></a></span>
+<span id="cb42-14"><a aria-label="14"></a>    <span class="cf">return</span> count(canonical(state), player)</span>
+<span id="cb42-15"><a aria-label="15"></a></span>
+<span id="cb42-16"><a aria-label="16"></a></span>
+<span id="cb42-17"><a aria-label="17"></a>counting_game <span class="op">=</span> TicTacToe()</span>
+<span id="cb42-18"><a aria-label="18"></a>total_sequences <span class="op">=</span> count_valid_sequences(</span>
+<span id="cb42-19"><a aria-label="19"></a>    counting_game, counting_game.initial_state(), <span class="st">"X"</span></span>
+<span id="cb42-20"><a aria-label="20"></a>)</span>
+<span id="cb42-21"><a aria-label="21"></a><span class="bu">print</span>(<span class="ss">f"Complete legal move sequences: </span><span class="sc">{</span>total_sequences<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Complete legal move sequences: 255,168</code></pre>
@@ -2909,39 +2955,39 @@ Cached: repeated call (1, 0) 0.000003</code></pre>
 </section>
 <section id="verify-the-symmetry-reduced-counts" class="slide level2 scrollable">
 <h2>Verify the Symmetry-Reduced Counts</h2>
-<div id="symmetry-counts" class="cell" data-execution_count="19">
+<div id="symmetry-counts" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Count paths after deduplicating symmetric successors at each position</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a aria-label="1"></a><span class="kw">def</span> symmetry_key(board):</span>
-<span id="cb40-2"><a aria-label="2"></a>    <span class="co">"""Return the smallest board key among its eight square symmetries."""</span></span>
-<span id="cb40-3"><a aria-label="3"></a>    images <span class="op">=</span> []</span>
-<span id="cb40-4"><a aria-label="4"></a>    <span class="cf">for</span> turns <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
-<span id="cb40-5"><a aria-label="5"></a>        images.append(canonical(np.rot90(board, turns)))</span>
-<span id="cb40-6"><a aria-label="6"></a>        images.append(canonical(np.rot90(np.fliplr(board), turns)))</span>
-<span id="cb40-7"><a aria-label="7"></a>    <span class="cf">return</span> <span class="bu">min</span>(images)</span>
-<span id="cb40-8"><a aria-label="8"></a></span>
-<span id="cb40-9"><a aria-label="9"></a></span>
-<span id="cb40-10"><a aria-label="10"></a><span class="kw">def</span> count_symmetry_reduced_paths(game):</span>
-<span id="cb40-11"><a aria-label="11"></a>    <span class="co">"""Return path and position counts in the symmetry-reduced state graph."""</span></span>
-<span id="cb40-12"><a aria-label="12"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb40-13"><a aria-label="13"></a>    <span class="kw">def</span> count(state_key, player):</span>
-<span id="cb40-14"><a aria-label="14"></a>        board <span class="op">=</span> np.array(state_key)</span>
-<span id="cb40-15"><a aria-label="15"></a>        <span class="cf">if</span> game.is_terminal(board):</span>
-<span id="cb40-16"><a aria-label="16"></a>            <span class="cf">return</span> <span class="dv">1</span></span>
-<span id="cb40-17"><a aria-label="17"></a>        child_keys <span class="op">=</span> {</span>
-<span id="cb40-18"><a aria-label="18"></a>            symmetry_key(game.make_move(board, move, player))</span>
-<span id="cb40-19"><a aria-label="19"></a>            <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(board)</span>
-<span id="cb40-20"><a aria-label="20"></a>        }</span>
-<span id="cb40-21"><a aria-label="21"></a>        opponent <span class="op">=</span> game.get_opponent(player)</span>
-<span id="cb40-22"><a aria-label="22"></a>        <span class="cf">return</span> <span class="bu">sum</span>(count(key, opponent) <span class="cf">for</span> key <span class="kw">in</span> child_keys)</span>
-<span id="cb40-23"><a aria-label="23"></a></span>
-<span id="cb40-24"><a aria-label="24"></a>    paths <span class="op">=</span> count(symmetry_key(game.initial_state()), <span class="st">"X"</span>)</span>
-<span id="cb40-25"><a aria-label="25"></a>    <span class="cf">return</span> paths, count.cache_info().currsize</span>
-<span id="cb40-26"><a aria-label="26"></a></span>
-<span id="cb40-27"><a aria-label="27"></a></span>
-<span id="cb40-28"><a aria-label="28"></a>reduced_paths, unique_positions <span class="op">=</span> count_symmetry_reduced_paths(counting_game)</span>
-<span id="cb40-29"><a aria-label="29"></a><span class="bu">print</span>(<span class="ss">f"Symmetry-reduced paths: </span><span class="sc">{</span>reduced_paths<span class="sc">:,}</span><span class="ss">"</span>)</span>
-<span id="cb40-30"><a aria-label="30"></a><span class="bu">print</span>(<span class="ss">f"Symmetry classes of reachable boards: </span><span class="sc">{</span>unique_positions<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a aria-label="1"></a><span class="kw">def</span> symmetry_key(board):</span>
+<span id="cb44-2"><a aria-label="2"></a>    <span class="co">"""Return the smallest board key among its eight square symmetries."""</span></span>
+<span id="cb44-3"><a aria-label="3"></a>    images <span class="op">=</span> []</span>
+<span id="cb44-4"><a aria-label="4"></a>    <span class="cf">for</span> turns <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb44-5"><a aria-label="5"></a>        images.append(canonical(np.rot90(board, turns)))</span>
+<span id="cb44-6"><a aria-label="6"></a>        images.append(canonical(np.rot90(np.fliplr(board), turns)))</span>
+<span id="cb44-7"><a aria-label="7"></a>    <span class="cf">return</span> <span class="bu">min</span>(images)</span>
+<span id="cb44-8"><a aria-label="8"></a></span>
+<span id="cb44-9"><a aria-label="9"></a></span>
+<span id="cb44-10"><a aria-label="10"></a><span class="kw">def</span> count_symmetry_reduced_paths(game):</span>
+<span id="cb44-11"><a aria-label="11"></a>    <span class="co">"""Return path and position counts in the symmetry-reduced state graph."""</span></span>
+<span id="cb44-12"><a aria-label="12"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb44-13"><a aria-label="13"></a>    <span class="kw">def</span> count(state_key, player):</span>
+<span id="cb44-14"><a aria-label="14"></a>        board <span class="op">=</span> np.array(state_key)</span>
+<span id="cb44-15"><a aria-label="15"></a>        <span class="cf">if</span> game.is_terminal(board):</span>
+<span id="cb44-16"><a aria-label="16"></a>            <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="cb44-17"><a aria-label="17"></a>        child_keys <span class="op">=</span> {</span>
+<span id="cb44-18"><a aria-label="18"></a>            symmetry_key(game.make_move(board, move, player))</span>
+<span id="cb44-19"><a aria-label="19"></a>            <span class="cf">for</span> move <span class="kw">in</span> game.get_valid_moves(board)</span>
+<span id="cb44-20"><a aria-label="20"></a>        }</span>
+<span id="cb44-21"><a aria-label="21"></a>        opponent <span class="op">=</span> game.get_opponent(player)</span>
+<span id="cb44-22"><a aria-label="22"></a>        <span class="cf">return</span> <span class="bu">sum</span>(count(key, opponent) <span class="cf">for</span> key <span class="kw">in</span> child_keys)</span>
+<span id="cb44-23"><a aria-label="23"></a></span>
+<span id="cb44-24"><a aria-label="24"></a>    paths <span class="op">=</span> count(symmetry_key(game.initial_state()), <span class="st">"X"</span>)</span>
+<span id="cb44-25"><a aria-label="25"></a>    <span class="cf">return</span> paths, count.cache_info().currsize</span>
+<span id="cb44-26"><a aria-label="26"></a></span>
+<span id="cb44-27"><a aria-label="27"></a></span>
+<span id="cb44-28"><a aria-label="28"></a>reduced_paths, unique_positions <span class="op">=</span> count_symmetry_reduced_paths(counting_game)</span>
+<span id="cb44-29"><a aria-label="29"></a><span class="bu">print</span>(<span class="ss">f"Symmetry-reduced paths: </span><span class="sc">{</span>reduced_paths<span class="sc">:,}</span><span class="ss">"</span>)</span>
+<span id="cb44-30"><a aria-label="30"></a><span class="bu">print</span>(<span class="ss">f"Symmetry classes of reachable boards: </span><span class="sc">{</span>unique_positions<span class="sc">:,}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Symmetry-reduced paths: 26,830
@@ -2997,14 +3043,14 @@ Symmetry classes of reachable boards: 765</code></pre>
 <section id="alpha-beta-implementation-details" class="slide level2 smaller">
 <h2>Alpha-Beta Implementation Details</h2>
 <p>The complete <code>MinimaxAlphaBetaSolverV1</code> definition is in the earlier reference cell. It keeps a local value, passes inherited bounds to children, and breaks only when the cutoff condition holds.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a aria-label="1"></a><span class="co"># MAX node: explanatory excerpt from the complete implementation.</span></span>
-<span id="cb42-2"><a aria-label="2"></a>value <span class="op">=</span> <span class="op">-</span>math.inf</span>
-<span id="cb42-3"><a aria-label="3"></a><span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
-<span id="cb42-4"><a aria-label="4"></a>    <span class="co"># Recursively evaluate the child with the current alpha and beta.</span></span>
-<span id="cb42-5"><a aria-label="5"></a>    value <span class="op">=</span> <span class="bu">max</span>(value, child_value)</span>
-<span id="cb42-6"><a aria-label="6"></a>    alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
-<span id="cb42-7"><a aria-label="7"></a>    <span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
-<span id="cb42-8"><a aria-label="8"></a>        <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a aria-label="1"></a><span class="co"># MAX node: explanatory excerpt from the complete implementation.</span></span>
+<span id="cb46-2"><a aria-label="2"></a>value <span class="op">=</span> <span class="op">-</span>math.inf</span>
+<span id="cb46-3"><a aria-label="3"></a><span class="cf">for</span> move <span class="kw">in</span> <span class="va">self</span>.game.get_valid_moves(state):</span>
+<span id="cb46-4"><a aria-label="4"></a>    <span class="co"># Recursively evaluate the child with the current alpha and beta.</span></span>
+<span id="cb46-5"><a aria-label="5"></a>    value <span class="op">=</span> <span class="bu">max</span>(value, child_value)</span>
+<span id="cb46-6"><a aria-label="6"></a>    alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
+<span id="cb46-7"><a aria-label="7"></a>    <span class="cf">if</span> alpha <span class="op">&gt;=</span> beta:</span>
+<span id="cb46-8"><a aria-label="8"></a>        <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For MIN, initialize the local value to positive infinity, minimize it, and update beta. The <code>best_move</code> variable is updated only on a strict improvement, preserving the first equally good move in the given order.</p>
 <aside class="notes">
 <p>This is an explanatory excerpt, not a second executable definition. The complete class is defined once before the main examples. <code>MinimaxSolverV2</code> counts full minimax calls, and <code>MinimaxAlphaBetaSolverV2</code> subclasses the alpha-beta implementation to add the same kind of recursive-call counter. Calling <code>reset()</code> clears per-game instrumentation; it is separate from choosing a move or restarting a random-number generator.</p>
@@ -3023,132 +3069,132 @@ Symmetry classes of reachable boards: 765</code></pre>
 <section id="alpha-beta-with-memoization" class="slide level2 scrollable">
 <h2>Alpha-Beta with Memoization</h2>
 <p>A cutoff return can be a lower or upper bound rather than an exact value. This implementation keeps the search window in its cache key.</p>
-<div id="ea7c6d1a" class="cell" data-execution_count="20">
+<div id="6c22d5f1" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Window-specific memoization for alpha-beta</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a aria-label="1"></a><span class="kw">class</span> AlphaBetaSolver(Solver):</span>
-<span id="cb43-2"><a aria-label="2"></a>    </span>
-<span id="cb43-3"><a aria-label="3"></a>    <span class="co">"""</span></span>
-<span id="cb43-4"><a aria-label="4"></a><span class="co">    A classical Minimax solver enhanced with Alpha-Beta pruning.</span></span>
-<span id="cb43-5"><a aria-label="5"></a></span>
-<span id="cb43-6"><a aria-label="6"></a><span class="co">    - Assumes "X" is the maximizing player.</span></span>
-<span id="cb43-7"><a aria-label="7"></a><span class="co">    - Uses memoization (lru_cache) to avoid recomputing states.</span></span>
-<span id="cb43-8"><a aria-label="8"></a><span class="co">    - Performs a *full* search of Tic-Tac-Toe (depth=9).</span></span>
-<span id="cb43-9"><a aria-label="9"></a><span class="co">    - Returns the optimal move for the current player.</span></span>
-<span id="cb43-10"><a aria-label="10"></a><span class="co">    """</span></span>
-<span id="cb43-11"><a aria-label="11"></a></span>
-<span id="cb43-12"><a aria-label="12"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb43-13"><a aria-label="13"></a>    <span class="co"># Solver interface</span></span>
-<span id="cb43-14"><a aria-label="14"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb43-15"><a aria-label="15"></a></span>
-<span id="cb43-16"><a aria-label="16"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
-<span id="cb43-17"><a aria-label="17"></a></span>
-<span id="cb43-18"><a aria-label="18"></a>        <span class="co">"""</span></span>
-<span id="cb43-19"><a aria-label="19"></a><span class="co">        Public interface required by Solver.</span></span>
-<span id="cb43-20"><a aria-label="20"></a><span class="co">        Runs Alpha-Beta search from the current state.</span></span>
-<span id="cb43-21"><a aria-label="21"></a><span class="co">        """</span></span>
-<span id="cb43-22"><a aria-label="22"></a></span>
-<span id="cb43-23"><a aria-label="23"></a>        <span class="va">self</span>.game <span class="op">=</span> game</span>
-<span id="cb43-24"><a aria-label="24"></a></span>
-<span id="cb43-25"><a aria-label="25"></a>        maximizing <span class="op">=</span> (player <span class="op">==</span> <span class="st">"X"</span>)   <span class="co"># X maximizes, O minimizes</span></span>
-<span id="cb43-26"><a aria-label="26"></a></span>
-<span id="cb43-27"><a aria-label="27"></a>        <span class="co"># Clear at each move; keys include the search window as well as the state</span></span>
-<span id="cb43-28"><a aria-label="28"></a>        <span class="va">self</span>._alphabeta.cache_clear()</span>
-<span id="cb43-29"><a aria-label="29"></a></span>
-<span id="cb43-30"><a aria-label="30"></a>        value, move <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb43-31"><a aria-label="31"></a>            canonical(state),</span>
-<span id="cb43-32"><a aria-label="32"></a>            player,</span>
-<span id="cb43-33"><a aria-label="33"></a>            maximizing,</span>
-<span id="cb43-34"><a aria-label="34"></a>            <span class="dv">9</span>,               <span class="co"># full-depth search</span></span>
-<span id="cb43-35"><a aria-label="35"></a>            <span class="op">-</span>math.inf,       <span class="co"># alpha</span></span>
-<span id="cb43-36"><a aria-label="36"></a>            math.inf         <span class="co"># beta</span></span>
-<span id="cb43-37"><a aria-label="37"></a>        )</span>
-<span id="cb43-38"><a aria-label="38"></a>        <span class="cf">return</span> move</span>
-<span id="cb43-39"><a aria-label="39"></a></span>
-<span id="cb43-40"><a aria-label="40"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb43-41"><a aria-label="41"></a>    <span class="co"># Internal alpha-beta with memoization</span></span>
-<span id="cb43-42"><a aria-label="42"></a>    <span class="co"># ------------------------------------------------------------</span></span>
-<span id="cb43-43"><a aria-label="43"></a></span>
-<span id="cb43-44"><a aria-label="44"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb43-45"><a aria-label="45"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state_key, player, maximizing, depth, alpha, beta):</span>
-<span id="cb43-46"><a aria-label="46"></a></span>
-<span id="cb43-47"><a aria-label="47"></a>        <span class="co">"""</span></span>
-<span id="cb43-48"><a aria-label="48"></a><span class="co">        Parameters</span></span>
-<span id="cb43-49"><a aria-label="49"></a><span class="co">        ----------</span></span>
-<span id="cb43-50"><a aria-label="50"></a><span class="co">        state_key : tuple-of-tuples board</span></span>
-<span id="cb43-51"><a aria-label="51"></a><span class="co">        player    : player whose turn it is ('X' or 'O')</span></span>
-<span id="cb43-52"><a aria-label="52"></a><span class="co">        maximizing: True if this node is a maximizing node for X</span></span>
-<span id="cb43-53"><a aria-label="53"></a><span class="co">        depth     : remaining depth</span></span>
-<span id="cb43-54"><a aria-label="54"></a><span class="co">        alpha     : inherited MAX alternative threshold</span></span>
-<span id="cb43-55"><a aria-label="55"></a><span class="co">        beta      : inherited MIN alternative threshold</span></span>
-<span id="cb43-56"><a aria-label="56"></a><span class="co">        """</span></span>
-<span id="cb43-57"><a aria-label="57"></a></span>
-<span id="cb43-58"><a aria-label="58"></a>        state <span class="op">=</span> np.array(state_key)</span>
-<span id="cb43-59"><a aria-label="59"></a></span>
-<span id="cb43-60"><a aria-label="60"></a>        <span class="co"># Terminal or horizon case</span></span>
-<span id="cb43-61"><a aria-label="61"></a>        <span class="cf">if</span> <span class="va">self</span>.game.is_terminal(state) <span class="kw">or</span> depth <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb43-62"><a aria-label="62"></a>            <span class="cf">return</span> <span class="va">self</span>.game.evaluate(state), <span class="va">None</span></span>
-<span id="cb43-63"><a aria-label="63"></a></span>
-<span id="cb43-64"><a aria-label="64"></a>        moves <span class="op">=</span> <span class="va">self</span>.game.get_valid_moves(state)</span>
-<span id="cb43-65"><a aria-label="65"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb43-66"><a aria-label="66"></a></span>
-<span id="cb43-67"><a aria-label="67"></a>        <span class="co"># --------------------------------------------------------</span></span>
-<span id="cb43-68"><a aria-label="68"></a>        <span class="co"># MAX (X)</span></span>
-<span id="cb43-69"><a aria-label="69"></a>        <span class="co"># --------------------------------------------------------</span></span>
-<span id="cb43-70"><a aria-label="70"></a></span>
-<span id="cb43-71"><a aria-label="71"></a>        <span class="cf">if</span> maximizing:</span>
-<span id="cb43-72"><a aria-label="72"></a>            value <span class="op">=</span> <span class="op">-</span>math.inf</span>
-<span id="cb43-73"><a aria-label="73"></a></span>
-<span id="cb43-74"><a aria-label="74"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
-<span id="cb43-75"><a aria-label="75"></a>                st2 <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
-<span id="cb43-76"><a aria-label="76"></a></span>
-<span id="cb43-77"><a aria-label="77"></a>                child_val, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb43-78"><a aria-label="78"></a>                    canonical(st2),</span>
-<span id="cb43-79"><a aria-label="79"></a>                    <span class="va">self</span>.game.get_opponent(player),</span>
-<span id="cb43-80"><a aria-label="80"></a>                    <span class="va">False</span>,              <span class="co"># now minimizing</span></span>
-<span id="cb43-81"><a aria-label="81"></a>                    depth <span class="op">-</span> <span class="dv">1</span>,</span>
-<span id="cb43-82"><a aria-label="82"></a>                    alpha,</span>
-<span id="cb43-83"><a aria-label="83"></a>                    beta</span>
-<span id="cb43-84"><a aria-label="84"></a>                )</span>
-<span id="cb43-85"><a aria-label="85"></a></span>
-<span id="cb43-86"><a aria-label="86"></a>                <span class="cf">if</span> child_val <span class="op">&gt;</span> value:</span>
-<span id="cb43-87"><a aria-label="87"></a>                    value <span class="op">=</span> child_val</span>
-<span id="cb43-88"><a aria-label="88"></a>                    best_move <span class="op">=</span> move</span>
-<span id="cb43-89"><a aria-label="89"></a></span>
-<span id="cb43-90"><a aria-label="90"></a>                alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
-<span id="cb43-91"><a aria-label="91"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
-<span id="cb43-92"><a aria-label="92"></a>                    <span class="cf">break</span>  <span class="co"># β-cutoff</span></span>
-<span id="cb43-93"><a aria-label="93"></a></span>
-<span id="cb43-94"><a aria-label="94"></a>            <span class="cf">return</span> value, best_move</span>
-<span id="cb43-95"><a aria-label="95"></a></span>
-<span id="cb43-96"><a aria-label="96"></a>        <span class="co"># --------------------------------------------------------</span></span>
-<span id="cb43-97"><a aria-label="97"></a>        <span class="co"># MIN (O)</span></span>
-<span id="cb43-98"><a aria-label="98"></a>        <span class="co"># --------------------------------------------------------</span></span>
-<span id="cb43-99"><a aria-label="99"></a></span>
-<span id="cb43-100"><a aria-label="100"></a>        <span class="cf">else</span>:</span>
-<span id="cb43-101"><a aria-label="101"></a>            value <span class="op">=</span> math.inf</span>
-<span id="cb43-102"><a aria-label="102"></a></span>
-<span id="cb43-103"><a aria-label="103"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
-<span id="cb43-104"><a aria-label="104"></a>                st2 <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
-<span id="cb43-105"><a aria-label="105"></a></span>
-<span id="cb43-106"><a aria-label="106"></a>                child_val, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
-<span id="cb43-107"><a aria-label="107"></a>                    canonical(st2),</span>
-<span id="cb43-108"><a aria-label="108"></a>                    <span class="va">self</span>.game.get_opponent(player),</span>
-<span id="cb43-109"><a aria-label="109"></a>                    <span class="va">True</span>,               <span class="co"># now maximizing</span></span>
-<span id="cb43-110"><a aria-label="110"></a>                    depth <span class="op">-</span> <span class="dv">1</span>,</span>
-<span id="cb43-111"><a aria-label="111"></a>                    alpha,</span>
-<span id="cb43-112"><a aria-label="112"></a>                    beta</span>
-<span id="cb43-113"><a aria-label="113"></a>                )</span>
-<span id="cb43-114"><a aria-label="114"></a></span>
-<span id="cb43-115"><a aria-label="115"></a>                <span class="cf">if</span> child_val <span class="op">&lt;</span> value:</span>
-<span id="cb43-116"><a aria-label="116"></a>                    value <span class="op">=</span> child_val</span>
-<span id="cb43-117"><a aria-label="117"></a>                    best_move <span class="op">=</span> move</span>
-<span id="cb43-118"><a aria-label="118"></a></span>
-<span id="cb43-119"><a aria-label="119"></a>                beta <span class="op">=</span> <span class="bu">min</span>(beta, value)</span>
-<span id="cb43-120"><a aria-label="120"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
-<span id="cb43-121"><a aria-label="121"></a>                    <span class="cf">break</span>  <span class="co"># α-cutoff</span></span>
-<span id="cb43-122"><a aria-label="122"></a></span>
-<span id="cb43-123"><a aria-label="123"></a>            <span class="cf">return</span> value, best_move</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a aria-label="1"></a><span class="kw">class</span> AlphaBetaSolver(Solver):</span>
+<span id="cb47-2"><a aria-label="2"></a>    </span>
+<span id="cb47-3"><a aria-label="3"></a>    <span class="co">"""</span></span>
+<span id="cb47-4"><a aria-label="4"></a><span class="co">    A classical Minimax solver enhanced with Alpha-Beta pruning.</span></span>
+<span id="cb47-5"><a aria-label="5"></a></span>
+<span id="cb47-6"><a aria-label="6"></a><span class="co">    - Assumes "X" is the maximizing player.</span></span>
+<span id="cb47-7"><a aria-label="7"></a><span class="co">    - Uses memoization (lru_cache) to avoid recomputing states.</span></span>
+<span id="cb47-8"><a aria-label="8"></a><span class="co">    - Performs a *full* search of Tic-Tac-Toe (depth=9).</span></span>
+<span id="cb47-9"><a aria-label="9"></a><span class="co">    - Returns the optimal move for the current player.</span></span>
+<span id="cb47-10"><a aria-label="10"></a><span class="co">    """</span></span>
+<span id="cb47-11"><a aria-label="11"></a></span>
+<span id="cb47-12"><a aria-label="12"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb47-13"><a aria-label="13"></a>    <span class="co"># Solver interface</span></span>
+<span id="cb47-14"><a aria-label="14"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb47-15"><a aria-label="15"></a></span>
+<span id="cb47-16"><a aria-label="16"></a>    <span class="kw">def</span> select_move(<span class="va">self</span>, game, state, player):</span>
+<span id="cb47-17"><a aria-label="17"></a></span>
+<span id="cb47-18"><a aria-label="18"></a>        <span class="co">"""</span></span>
+<span id="cb47-19"><a aria-label="19"></a><span class="co">        Public interface required by Solver.</span></span>
+<span id="cb47-20"><a aria-label="20"></a><span class="co">        Runs Alpha-Beta search from the current state.</span></span>
+<span id="cb47-21"><a aria-label="21"></a><span class="co">        """</span></span>
+<span id="cb47-22"><a aria-label="22"></a></span>
+<span id="cb47-23"><a aria-label="23"></a>        <span class="va">self</span>.game <span class="op">=</span> game</span>
+<span id="cb47-24"><a aria-label="24"></a></span>
+<span id="cb47-25"><a aria-label="25"></a>        maximizing <span class="op">=</span> (player <span class="op">==</span> <span class="st">"X"</span>)   <span class="co"># X maximizes, O minimizes</span></span>
+<span id="cb47-26"><a aria-label="26"></a></span>
+<span id="cb47-27"><a aria-label="27"></a>        <span class="co"># Clear at each move; keys include the search window as well as the state</span></span>
+<span id="cb47-28"><a aria-label="28"></a>        <span class="va">self</span>._alphabeta.cache_clear()</span>
+<span id="cb47-29"><a aria-label="29"></a></span>
+<span id="cb47-30"><a aria-label="30"></a>        value, move <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb47-31"><a aria-label="31"></a>            canonical(state),</span>
+<span id="cb47-32"><a aria-label="32"></a>            player,</span>
+<span id="cb47-33"><a aria-label="33"></a>            maximizing,</span>
+<span id="cb47-34"><a aria-label="34"></a>            <span class="dv">9</span>,               <span class="co"># full-depth search</span></span>
+<span id="cb47-35"><a aria-label="35"></a>            <span class="op">-</span>math.inf,       <span class="co"># alpha</span></span>
+<span id="cb47-36"><a aria-label="36"></a>            math.inf         <span class="co"># beta</span></span>
+<span id="cb47-37"><a aria-label="37"></a>        )</span>
+<span id="cb47-38"><a aria-label="38"></a>        <span class="cf">return</span> move</span>
+<span id="cb47-39"><a aria-label="39"></a></span>
+<span id="cb47-40"><a aria-label="40"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb47-41"><a aria-label="41"></a>    <span class="co"># Internal alpha-beta with memoization</span></span>
+<span id="cb47-42"><a aria-label="42"></a>    <span class="co"># ------------------------------------------------------------</span></span>
+<span id="cb47-43"><a aria-label="43"></a></span>
+<span id="cb47-44"><a aria-label="44"></a>    <span class="at">@lru_cache</span>(maxsize<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb47-45"><a aria-label="45"></a>    <span class="kw">def</span> _alphabeta(<span class="va">self</span>, state_key, player, maximizing, depth, alpha, beta):</span>
+<span id="cb47-46"><a aria-label="46"></a></span>
+<span id="cb47-47"><a aria-label="47"></a>        <span class="co">"""</span></span>
+<span id="cb47-48"><a aria-label="48"></a><span class="co">        Parameters</span></span>
+<span id="cb47-49"><a aria-label="49"></a><span class="co">        ----------</span></span>
+<span id="cb47-50"><a aria-label="50"></a><span class="co">        state_key : tuple-of-tuples board</span></span>
+<span id="cb47-51"><a aria-label="51"></a><span class="co">        player    : player whose turn it is ('X' or 'O')</span></span>
+<span id="cb47-52"><a aria-label="52"></a><span class="co">        maximizing: True if this node is a maximizing node for X</span></span>
+<span id="cb47-53"><a aria-label="53"></a><span class="co">        depth     : remaining depth</span></span>
+<span id="cb47-54"><a aria-label="54"></a><span class="co">        alpha     : inherited MAX alternative threshold</span></span>
+<span id="cb47-55"><a aria-label="55"></a><span class="co">        beta      : inherited MIN alternative threshold</span></span>
+<span id="cb47-56"><a aria-label="56"></a><span class="co">        """</span></span>
+<span id="cb47-57"><a aria-label="57"></a></span>
+<span id="cb47-58"><a aria-label="58"></a>        state <span class="op">=</span> np.array(state_key)</span>
+<span id="cb47-59"><a aria-label="59"></a></span>
+<span id="cb47-60"><a aria-label="60"></a>        <span class="co"># Terminal or horizon case</span></span>
+<span id="cb47-61"><a aria-label="61"></a>        <span class="cf">if</span> <span class="va">self</span>.game.is_terminal(state) <span class="kw">or</span> depth <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb47-62"><a aria-label="62"></a>            <span class="cf">return</span> <span class="va">self</span>.game.evaluate(state), <span class="va">None</span></span>
+<span id="cb47-63"><a aria-label="63"></a></span>
+<span id="cb47-64"><a aria-label="64"></a>        moves <span class="op">=</span> <span class="va">self</span>.game.get_valid_moves(state)</span>
+<span id="cb47-65"><a aria-label="65"></a>        best_move <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb47-66"><a aria-label="66"></a></span>
+<span id="cb47-67"><a aria-label="67"></a>        <span class="co"># --------------------------------------------------------</span></span>
+<span id="cb47-68"><a aria-label="68"></a>        <span class="co"># MAX (X)</span></span>
+<span id="cb47-69"><a aria-label="69"></a>        <span class="co"># --------------------------------------------------------</span></span>
+<span id="cb47-70"><a aria-label="70"></a></span>
+<span id="cb47-71"><a aria-label="71"></a>        <span class="cf">if</span> maximizing:</span>
+<span id="cb47-72"><a aria-label="72"></a>            value <span class="op">=</span> <span class="op">-</span>math.inf</span>
+<span id="cb47-73"><a aria-label="73"></a></span>
+<span id="cb47-74"><a aria-label="74"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
+<span id="cb47-75"><a aria-label="75"></a>                st2 <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
+<span id="cb47-76"><a aria-label="76"></a></span>
+<span id="cb47-77"><a aria-label="77"></a>                child_val, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb47-78"><a aria-label="78"></a>                    canonical(st2),</span>
+<span id="cb47-79"><a aria-label="79"></a>                    <span class="va">self</span>.game.get_opponent(player),</span>
+<span id="cb47-80"><a aria-label="80"></a>                    <span class="va">False</span>,              <span class="co"># now minimizing</span></span>
+<span id="cb47-81"><a aria-label="81"></a>                    depth <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb47-82"><a aria-label="82"></a>                    alpha,</span>
+<span id="cb47-83"><a aria-label="83"></a>                    beta</span>
+<span id="cb47-84"><a aria-label="84"></a>                )</span>
+<span id="cb47-85"><a aria-label="85"></a></span>
+<span id="cb47-86"><a aria-label="86"></a>                <span class="cf">if</span> child_val <span class="op">&gt;</span> value:</span>
+<span id="cb47-87"><a aria-label="87"></a>                    value <span class="op">=</span> child_val</span>
+<span id="cb47-88"><a aria-label="88"></a>                    best_move <span class="op">=</span> move</span>
+<span id="cb47-89"><a aria-label="89"></a></span>
+<span id="cb47-90"><a aria-label="90"></a>                alpha <span class="op">=</span> <span class="bu">max</span>(alpha, value)</span>
+<span id="cb47-91"><a aria-label="91"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
+<span id="cb47-92"><a aria-label="92"></a>                    <span class="cf">break</span>  <span class="co"># β-cutoff</span></span>
+<span id="cb47-93"><a aria-label="93"></a></span>
+<span id="cb47-94"><a aria-label="94"></a>            <span class="cf">return</span> value, best_move</span>
+<span id="cb47-95"><a aria-label="95"></a></span>
+<span id="cb47-96"><a aria-label="96"></a>        <span class="co"># --------------------------------------------------------</span></span>
+<span id="cb47-97"><a aria-label="97"></a>        <span class="co"># MIN (O)</span></span>
+<span id="cb47-98"><a aria-label="98"></a>        <span class="co"># --------------------------------------------------------</span></span>
+<span id="cb47-99"><a aria-label="99"></a></span>
+<span id="cb47-100"><a aria-label="100"></a>        <span class="cf">else</span>:</span>
+<span id="cb47-101"><a aria-label="101"></a>            value <span class="op">=</span> math.inf</span>
+<span id="cb47-102"><a aria-label="102"></a></span>
+<span id="cb47-103"><a aria-label="103"></a>            <span class="cf">for</span> move <span class="kw">in</span> moves:</span>
+<span id="cb47-104"><a aria-label="104"></a>                st2 <span class="op">=</span> <span class="va">self</span>.game.make_move(state, move, player)</span>
+<span id="cb47-105"><a aria-label="105"></a></span>
+<span id="cb47-106"><a aria-label="106"></a>                child_val, _ <span class="op">=</span> <span class="va">self</span>._alphabeta(</span>
+<span id="cb47-107"><a aria-label="107"></a>                    canonical(st2),</span>
+<span id="cb47-108"><a aria-label="108"></a>                    <span class="va">self</span>.game.get_opponent(player),</span>
+<span id="cb47-109"><a aria-label="109"></a>                    <span class="va">True</span>,               <span class="co"># now maximizing</span></span>
+<span id="cb47-110"><a aria-label="110"></a>                    depth <span class="op">-</span> <span class="dv">1</span>,</span>
+<span id="cb47-111"><a aria-label="111"></a>                    alpha,</span>
+<span id="cb47-112"><a aria-label="112"></a>                    beta</span>
+<span id="cb47-113"><a aria-label="113"></a>                )</span>
+<span id="cb47-114"><a aria-label="114"></a></span>
+<span id="cb47-115"><a aria-label="115"></a>                <span class="cf">if</span> child_val <span class="op">&lt;</span> value:</span>
+<span id="cb47-116"><a aria-label="116"></a>                    value <span class="op">=</span> child_val</span>
+<span id="cb47-117"><a aria-label="117"></a>                    best_move <span class="op">=</span> move</span>
+<span id="cb47-118"><a aria-label="118"></a></span>
+<span id="cb47-119"><a aria-label="119"></a>                beta <span class="op">=</span> <span class="bu">min</span>(beta, value)</span>
+<span id="cb47-120"><a aria-label="120"></a>                <span class="cf">if</span> beta <span class="op">&lt;=</span> alpha:</span>
+<span id="cb47-121"><a aria-label="121"></a>                    <span class="cf">break</span>  <span class="co"># α-cutoff</span></span>
+<span id="cb47-122"><a aria-label="122"></a></span>
+<span id="cb47-123"><a aria-label="123"></a>            <span class="cf">return</span> value, best_move</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <aside class="notes">
@@ -3176,7 +3222,7 @@ Symmetry classes of reachable boards: 765</code></pre>
 <h2>Another View of Alpha-Beta</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="../../assets/images/alpha_beta_rn-5_7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img data-src="../../assets/images/alpha_beta_rn-5_7.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
+<p><a href="../../assets/images/alpha_beta_rn-5_7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-42"><img data-src="../../assets/images/alpha_beta_rn-5_7.png" class="quarto-figure quarto-figure-center" height="450"></a></p>
 </figure>
 </div>
 
