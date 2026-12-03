@@ -26,10 +26,6 @@ CSI 4106 Introduction to Artificial Intelligence
 - Explain which information persistent search can reuse across moves and games, and distinguish new computation from accumulated statistics.
 - Explore the search-tree diagrams, exploration settings, simulation budgets, and match comparisons in the Implementation section. Use the appendix for further reading.
 
-## Assignment 4
-
-The posted assignment concerns simulated annealing and genetic algorithms for the travelling salesman problem. These MCTS experiments reinforce controlled comparisons, seeds, and computational budgets; they introduce no additional assignment requirements.
-
 ## Course closing
 
 Consult the course website and Brightspace for final-examination information.
